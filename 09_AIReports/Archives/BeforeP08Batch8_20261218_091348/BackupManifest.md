@@ -1,0 +1,51 @@
+# P08第八批修改前原件
+
+实际归档2026-12-18T09:30:35+08:00；44份原件+旧审核ZIP，均与复制前SHA一致；不包含本轮新文件。
+
+| 项目原相对路径 | 字节 | SHA256 |
+| --- | --- | --- |
+| 03_ModManagement/SourceEvidence.json | 839098 | 78aba19c4231d0d0b66a42d7595199b70aa23846b9ef705de727f2789803c80f |
+| 03_ModManagement/ModCatalog.csv | 330960 | 42728413ccda7b1443a8070f1b3bb8b1ab1b4a5a90185fcbd43706e198849f81 |
+| 03_ModManagement/ModReleaseMatrix.csv | 129460 | ba5907659944dd5a5d32b7b6662661f55ec3eb5179194acbf4790f9670ff84e9 |
+| 03_ModManagement/ModDependencyMatrix.csv | 59623 | 8bd737ca2f2669efc9d5fcf346fb6277ee416b44f279431703f586c976de1759 |
+| 03_ModManagement/ModCompatibilityMatrix.csv | 45642 | e2e72e37074785fc2e41b5c722be8253dea2c36b5d5e59254456fdb42c16eafe |
+| 03_ModManagement/UserModSelectionMatrix.csv | 78827 | abcf37d1cf6ed70b966afbd08dd8c60bf53ea6fe745004a1461030a404afbfcb |
+| 03_ModManagement/RefinedStorageAddonMatrix.csv | 8635 | f0a682ef2921e22ad7b525e2ad870caf1834b823c3a7e1461a43fbdc76abe620 |
+| 03_ModManagement/AccessoriesDependencyAudit.csv | 14146 | 1b5f2ca917a2534134c02feba993d604325886c6c4bcf19408f544ed92c1b505 |
+| 03_ModManagement/Alpha01/ModEnvironmentMatrix.csv | 329433 | 773a14a941a3884717541801c389d2bb156e04d26f170e2bbfdd946a95d16aa1 |
+| 03_ModManagement/UserModSelectionBaseline.md | 3642 | 999e4cb60ebe398e54ef1a158ca2708b3d45bab4d51722d47d2287960c9d6b26 |
+| 03_ModManagement/SelectionDecisionHistory.md | 1700 | e90fa0ec4c06ae76c1696beaf309d41779d2d2a238a93e9fe2dae5dee5302556 |
+| 03_ModManagement/RefinedStorageCompatibilityPlan.md | 5601 | c2e509d77c3d6297a54a26d1bb28f8fe64c1dd9aea7bf7fcfd15d1e2259a8ae2 |
+| 03_ModManagement/BasicEnergySolutionComparison.md | 3629 | eeb7fc74e31657a3e714dbce410b8034606a8b139f3440820bc9c89377ffe3f4 |
+| 03_ModManagement/EarlyStorageRewardProposal.md | 4711 | f762d1c02b5c3ff7304d67d5feec2af9ceb13d58bb39e4b59825a36856bb251c |
+| 03_ModManagement/ChunkLoaderComparison.md | 2551 | adb6045b4aecf74534aaf07b2e3d54c608faa1a525b8534113624cb7b8da6092 |
+| 03_ModManagement/StorageProcessingInvestigation.md | 12378 | 916a5ae1842798c7253ccb842a49cd804e7b4f4d53a3e8625622597b452009b3 |
+| 03_ModManagement/SpecialIntegrationRequirements.md | 3031 | 3d2f7dd7cbe88c65bbe729cc8b8cf2171d258b52aaccd527549b11a9c876ae01 |
+| 03_ModManagement/Categories/Libraries.md | 12285 | b04feeee87f5038bcc5862c7b4e56133f170b1593a12ec289806fb3ff2817caa |
+| 03_ModManagement/ModDependencyReview.md | 15036 | ea5d005796e9888a553f5837c1d959add552a5a6a5979ab3cf28ba1215d57ee2 |
+| 03_ModManagement/ModCompatibilityReview.md | 67113 | 1e76356ae18d221911bf17b91af645a696f18ad065ac9ba15ace8e9380cd5bac |
+| 03_ModManagement/P08SupplementaryRoadmap.md | 1988 | c92b2477081e699ee705ed151e187675b3ee18b4f27db17288726ee73a0eabc5 |
+| 03_ModManagement/Alpha01/CandidateVersionConstraints.md | 18222 | 950f403df39511db519128d4b73d057f54bd783fe43d9f563256e85daad4c231 |
+| 03_ModManagement/Alpha01/DevelopmentEnvironmentCandidates.md | 15876 | f6321c6a6d1532b940cbef0da65208cb2b1b5e2f6a69f57c6829b8f801dd79cd |
+| 03_ModManagement/Alpha01/AlphaCandidateSelection.md | 75842 | 5da7c28b782f2a417848d9521370ad7f648afc08515f7dd5a6f7bc8ae3c4c86e |
+| 03_ModManagement/Alpha01/CandidateMods.md | 20928 | a5876547680bc51accfe46bb64adc3041b20d9a11b2b4696ecd25acb120b53e9 |
+| 03_ModManagement/ModCatalogFields.md | 15738 | 93f5285c8aad46a523ec5f8187ab9a37d1d58c58f6b8ad819976793f1dfbc0f6 |
+| 03_ModManagement/ModSelectionDecisionSummary.md | 8317 | c7cb16e164f501409427b4e099f993aa83db25170e15ac7b05ae99494649a313 |
+| 03_ModManagement/README.md | 4029 | ef1983793356da68e24545db831784df70ddc473ee95f96d1b1466366f1c6d0d |
+| README.md | 13456 | 22ae09b0e159d9a2d80828a5daf67dc39441c2c666dd634df520ca0bff31c630 |
+| WorkHandoff.md | 10206 | 6b89814753a8417716008dd39e33ccd1daf0b833a6e6d1de88d0688dff0cadaf |
+| 00_ProjectManagement/OpenQuestions.md | 3952 | 10bc59d29691220dfb8585bb3e4588e706eaa8011e14daf47c5ae4cd091d6387 |
+| 00_ProjectManagement/VersionHistory.md | 8401 | 3934091992a2e68cade5763cf6986d63f54bf97285f42c935d16fb459db92e22 |
+| 03_ModManagement/ModSourceRegister.md | 294888 | f908127a4e073c91b37e00a5488eefc89991c7be8c5625f96eebee5f797249e6 |
+| 03_ModManagement/CandidateRiskRegister.md | 41630 | aec1ad0a0a5d326a3b86c18706df980f12b41881db3baad3b125d1e26f30c174 |
+| 03_ModManagement/Validation/ModValidationPlan.md | 80363 | 4c532c2396abe205de69ec1884ab1fd3dd97250505e330d2c941fc0558e076b8 |
+| 03_ModManagement/Validation/ModValidationExecutionRoadmap.md | 24930 | 255c899e038b1d8117a1dff24080996fbba9db94734bab7b9ad101aa638be717 |
+| 03_ModManagement/P09InputPackage.md | 5257 | 5aeedc7b60433c48e4b6e04d04f0f26c3122425e5cdd3cf089c485f584931d81 |
+| 09_AIReports/PendingDecisions.md | 58990 | 82a94facb2c08361d79fe76842199fa895ee603a14a914c80fa61bf1e8c29788 |
+| 09_AIReports/P08CompletionReport.md | 16931 | 6539edb889fa26c60c3293ecd5647ad091afc15ba6ea7115660a528804f0038b |
+| 09_AIReports/LatestReport.md | 9498 | 79b16089d3ac411ee90b6d74492429a10ddc624238a236f70547ff5ccf659998 |
+| 09_AIReports/CurrentStatus.md | 1634 | cbd3d6b89091f3a43208302915c4f36d7d41bc4da8501f6ba3a47b5520b838d7 |
+| 09_AIReports/PackageManifest.md | 34752 | ad9400e96223acdd4b6d5ef734fde75225a630f864cf895221b7391182c7fb5c |
+| 09_AIReports/P08_CurrentReview.zip.sha256 | 89 | 1d2a4a811c9e5a1cbdb9281f7e1976cf75a08f193f36fb0a88d83b089f9bb7ef |
+| 03_ModManagement/P08SelectionConclusion.md | 4203 | 0b742fc30c696c76b3630da25abe9936521e1a22faa6e374261a2f0669cc0443 |
+| 09_AIReports/P08_CurrentReview.zip | 2228274 | 42841c350a2ba9d8c860751e4259093562daf88962815bbd3cbce5cca3cf5155 |

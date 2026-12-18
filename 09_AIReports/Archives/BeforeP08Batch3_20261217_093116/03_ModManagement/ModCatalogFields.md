@@ -1,0 +1,101 @@
+# Mod候选与发行矩阵字段说明
+
+P08调查资料V0.1｜2026-12-16 17:18:46 +08:00｜GDD V1.1/需求V1.4/技术V0.4/归属V0.2保持｜仅P08-01～03
+
+
+## 主源关系
+
+ModCatalog.csv每独立项目一行；ModReleaseMatrix.csv每发行文件一行，项目摘要只引用SelectedReleaseID。依赖/兼容表均使用MOD/MR及真实平台ID。不得用中文译名或文件名串判断身份。
+
+## 名称管理
+
+中文名与项目身份分开管理。名称来源依次为官方中文名、官方汉化资源、MC百科等中文社区通用名、其他可靠社区译名、合理暂译；没有可靠译名时保留官方原名并给中文功能说明。TranslationStatus使用Official/Community/Provisional/Untranslated。暂译不能写成官方译名。
+
+文档优先显示“中文译名（官方原名）”；无译名则显示原名与中文功能说明。CSV分别保存ChineseName、OriginalName、ModID、ChineseNameSource、ChineseNameSourceURL、TranslationStatus。项目ID、发行ID、文件名和技术接口名保持原文；ModID未核验时明确待核，不以文件名或slug猜定。相近中文名必须用作者/平台项目ID/官方来源区分，依赖关联使用稳定内部编号和真实平台ID，不使用中文名作为键。此规范适用于P08及后续调查、筛选、比较、安装、测试、版本维护和发布。
+
+| 主表字段 | 含义 |
+| --- | --- |
+| CandidateID | 稳定项目追踪键，不按版本或中文名重建 |
+| ChineseName | 中文名称；Untranslated可留空并由Features给中文功能说明 |
+| OriginalName | 平台正式原名，保持大小写/标点/官方前缀，中文翻译不修改 |
+| ModID | 实际加载器标识；待核验不由slug/文件名推断 |
+| ModIDVerification | 标明来自自身源码还是其他组件引用，未下载JAR不得称字节验证 |
+| ChineseNameSource | 官方/汉化/社区/暂译的具体依据和限制 |
+| ChineseNameSourceURL | 实际译名页；暂译可给作为功能依据的官方页并明确不是译名权威；Untranslated可空 |
+| TranslationStatus | Official/Community/Provisional/Untranslated，与CandidateStatus分开 |
+| DisplayName | 由中文名+官方原名派生，无中文时保留原名+功能说明，不作身份键 |
+| Platform | 按字段名记录本轮来源支持的值/限制；未知明确待核验，不以候选/平台标记代替运行结果 |
+| PlatformProjectID | 真实平台项目身份，不是ModID或内部MOD号 |
+| AuthorOrTeam | 按字段名记录本轮来源支持的值/限制；未知明确待核验，不以候选/平台标记代替运行结果 |
+| Category | 按字段名记录本轮来源支持的值/限制；未知明确待核验，不以候选/平台标记代替运行结果 |
+| RelatedTPC | 按字段名记录本轮来源支持的值/限制；未知明确待核验，不以候选/平台标记代替运行结果 |
+| RelatedFR | 按字段名记录本轮来源支持的值/限制；未知明确待核验，不以候选/平台标记代替运行结果 |
+| RelatedCP | 按字段名记录本轮来源支持的值/限制；未知明确待核验，不以候选/平台标记代替运行结果 |
+| Scope | 按字段名记录本轮来源支持的值/限制；未知明确待核验，不以候选/平台标记代替运行结果 |
+| OfficialProjectURL | 按字段名记录本轮来源支持的值/限制；未知明确待核验，不以候选/平台标记代替运行结果 |
+| OfficialSourceURL | 按字段名记录本轮来源支持的值/限制；未知明确待核验，不以候选/平台标记代替运行结果 |
+| OfficialDownloadSource | 按字段名记录本轮来源支持的值/限制；未知明确待核验，不以候选/平台标记代替运行结果 |
+| TargetMinecraft | 按字段名记录本轮来源支持的值/限制；未知明确待核验，不以候选/平台标记代替运行结果 |
+| TargetLoader | 按字段名记录本轮来源支持的值/限制；未知明确待核验，不以候选/平台标记代替运行结果 |
+| SelectedReleaseID | 关联发行表MR号，不新建独立项目 |
+| SelectedVersion | 按字段名记录本轮来源支持的值/限制；未知明确待核验，不以候选/平台标记代替运行结果 |
+| SelectedFileID | 按字段名记录本轮来源支持的值/限制；未知明确待核验，不以候选/平台标记代替运行结果 |
+| FilePublished | 保留平台原始时间/仅日期，不编造时区与精度 |
+| RequiredDependencies | 平台required和用途基底分别限定，未列出不代表实际无依赖 |
+| OptionalDependencies | optional不强制安装，外部未解ID保持未知 |
+| ClientServerRequirements | 按字段名记录本轮来源支持的值/限制；未知明确待核验，不以候选/平台标记代替运行结果 |
+| JavaEnvironment | 按字段名记录本轮来源支持的值/限制；未知明确待核验，不以候选/平台标记代替运行结果 |
+| License | 按字段名记录本轮来源支持的值/限制；未知明确待核验，不以候选/平台标记代替运行结果 |
+| DistributionConditions | 来源条款和分发方式待核，非法律或无限授权结论 |
+| Features | 按字段名记录本轮来源支持的值/限制；未知明确待核验，不以候选/平台标记代替运行结果 |
+| Configuration | 按字段名记录本轮来源支持的值/限制；未知明确待核验，不以候选/平台标记代替运行结果 |
+| DataDriven | 按字段名记录本轮来源支持的值/限制；未知明确待核验，不以候选/平台标记代替运行结果 |
+| PublicAPI | 按字段名记录本轮来源支持的值/限制；未知明确待核验，不以候选/平台标记代替运行结果 |
+| StaminaAssessment | 按字段名记录本轮来源支持的值/限制；未知明确待核验，不以候选/平台标记代替运行结果 |
+| KnownCompatibilityAndRuleRisks | 按字段名记录本轮来源支持的值/限制；未知明确待核验，不以候选/平台标记代替运行结果 |
+| PendingConditions | 按字段名记录本轮来源支持的值/限制；未知明确待核验，不以候选/平台标记代替运行结果 |
+| RelatedTR | 按字段名记录本轮来源支持的值/限制；未知明确待核验，不以候选/平台标记代替运行结果 |
+| RelatedPV | 按字段名记录本轮来源支持的值/限制；未知明确待核验，不以候选/平台标记代替运行结果 |
+| CandidateStatus | 候选生命周期，本轮不自行升级Approved/Installed/Validated |
+| EvidenceIDs | 按字段名记录本轮来源支持的值/限制；未知明确待核验，不以候选/平台标记代替运行结果 |
+| QueryDate | 按字段名记录本轮来源支持的值/限制；未知明确待核验，不以候选/平台标记代替运行结果 |
+| EvidenceLevel | 项目/文件/源码/运行层次限制，不重写P06 F/E |
+| ConclusionAndLimits | 按字段名记录本轮来源支持的值/限制；未知明确待核验，不以候选/平台标记代替运行结果 |
+
+| 发行字段 | 含义 |
+| --- | --- |
+| ReleaseID | 发行的稳定关联/平台原值/验证限制；无实际执行不升级状态 |
+| CandidateID | 发行的稳定关联/平台原值/验证限制；无实际执行不升级状态 |
+| Platform | 发行的稳定关联/平台原值/验证限制；无实际执行不升级状态 |
+| PlatformProjectID | 发行的稳定关联/平台原值/验证限制；无实际执行不升级状态 |
+| PlatformVersionOrFileID | 发行的稳定关联/平台原值/验证限制；无实际执行不升级状态 |
+| Version | 发行的稳定关联/平台原值/验证限制；无实际执行不升级状态 |
+| Filename | 发行的稳定关联/平台原值/验证限制；无实际执行不升级状态 |
+| ReleaseType | 发行的稳定关联/平台原值/验证限制；无实际执行不升级状态 |
+| Published | 发行的稳定关联/平台原值/验证限制；无实际执行不升级状态 |
+| MinecraftVersions | 发行的稳定关联/平台原值/验证限制；无实际执行不升级状态 |
+| Loaders | 发行的稳定关联/平台原值/验证限制；无实际执行不升级状态 |
+| ClientServerRequirements | 发行的稳定关联/平台原值/验证限制；无实际执行不升级状态 |
+| SHA1 | 平台发布的JAR文件哈希，仅记录未下载/未比对；不等HTTP响应哈希 |
+| SHA512 | 平台发布的JAR文件哈希，仅记录未下载/未比对；不等HTTP响应哈希 |
+| OtherPlatformHash | 平台发布的JAR文件哈希，仅记录未下载/未比对；不等HTTP响应哈希 |
+| HashVerification | 平台发布的JAR文件哈希，仅记录未下载/未比对；不等HTTP响应哈希 |
+| SourceURL | 发行的稳定关联/平台原值/验证限制；无实际执行不升级状态 |
+| EvidenceIDs | 发行的稳定关联/平台原值/验证限制；无实际执行不升级状态 |
+| DependencyDeclaration | 发行的稳定关联/平台原值/验证限制；无实际执行不升级状态 |
+| JavaAndEnvironment | 发行的稳定关联/平台原值/验证限制；无实际执行不升级状态 |
+| VerificationStatus | 发行的稳定关联/平台原值/验证限制；无实际执行不升级状态 |
+| Downloaded | 发行的稳定关联/平台原值/验证限制；无实际执行不升级状态 |
+| Installed | 发行的稳定关联/平台原值/验证限制；无实际执行不升级状态 |
+| RuntimeValidated | 发行的稳定关联/平台原值/验证限制；无实际执行不升级状态 |
+
+
+## CSV约定
+
+UTF-8 BOM、CRLF、所有字段双引号转义。ID/版本/哈希为文本，保持前缀/大小写；不自动改成数值或日期。中文显示及空译名不影响唯一键。项目统计按CandidateID去重，文件统计按ReleaseID，required/optional/DescriptionRequired分开。没有可靠hash用待核验，绝不计算不存在本地JAR的假hash。
+
+## V0.2字段解释补充
+
+P08调查资料V0.2｜2026-12-16 17:52:58 +08:00｜GDD V1.1/需求V1.4/技术V0.4/归属V0.2保持｜P08-04～06
+
+保留46个字段及原27行全部字段。ChineseName为中文名，OriginalName为官方当前名，Features为单独的中文功能说明。OriginalName变更须同平台项目ID与官方来源互证，Odyssey Quests保留Heracles别名及实际heracles标识，不能改发行名。SourceNonTargetRequired只记录非目标分支依赖线索，不视为目标版required已核；SourceEmbedded为嵌入构建线索，不作外置安装。空ToCandidateID配真实外部平台ID或显式未知时代表尚未调查，不是虚构本地候选。所有最新发行都是单项目调查样本，不是联合锁版。
