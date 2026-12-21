@@ -1,238 +1,8 @@
-# 功能验收标准与测试设计
+# 功能验收标准及270条既有测试设计 V1.5
 
-资料版本V1.4｜2026-12-16 10:31:16 +08:00｜当前设计：GDD V1.1（保留V1.0历史基线）｜P05-10静态审查，未运行游戏测试
+当前GDD V1.2/需求V1.5。全部270TC仍未执行，编号与状态不变；9项FR相关46条用例按实际路线最小同步。仅在选择Boss路线时检查Boss资格与指定物，非Boss及无物品路线不强加这些条件；100最终主动仪式及20仅III交接保持。
 
-270条：原247编号完整保留，新增23条已批准规则子用例。193/193功能均有追踪；已确认159建立规则草案，候选16与待定12仍为候选/阻塞，6延期仅后续方向。全部未执行，通过0、运行验收0。工程异常方案没有因测试设计被确定。
-
-| 新增测试编号 | 目标 | 批准依据 |
-| --- | --- | --- |
-| TC-RITUAL-001-04 | 转换恰好到阶段上限 | AD-04-01 |
-| TC-RITUAL-001-05 | 超过阶段所需及原版剩余不扣 | AD-04-01 |
-| TC-RITUAL-002-02 | 指定数量模式及封顶截断 | AD-04-01 |
-| TC-RITUAL-003-03 | 全部模式保留超额 | AD-04-01 |
-| TC-RITUAL-004-03 | 保留原版等级与封顶共同约束 | AD-04-01 |
-| TC-RITUAL-005-03 | 目标RPG模式不跨未突破阶段 | AD-04-01 |
-| TC-LEVEL-006-02 | 封顶特殊任务奖励进入待领取池 | AD-04-02 |
-| TC-LEVEL-006-03 | 待领取持久化及死亡保留 | AD-04-02 |
-| TC-LEVEL-006-04 | 突破后自动结算 | AD-04-03 |
-| TC-LEVEL-006-05 | 大量待领取到新上限停止且不跳突破 | AD-04-03 |
-| TC-LEVEL-006-06 | 待领取与自动结算重复领取防护 | AD-04-02 |
-| TC-BOSS-004-03 | 提前完成Boss挑战 | AD-05-01 |
-| TC-BOSS-001-03 | 仅有交易物品无个人资格不能突破 | AD-05-01 |
-| TC-BOSS-001-04 | 有资格但缺物品不能突破 | AD-05-03 |
-| TC-BOSS-003-03 | 等价任务独立突破路线 | AD-05-01 |
-| TC-BOSS-005-03 | Boss随机掉落递增及最终保底 | AD-05-02 |
-| TC-RITUAL-010-02 | 成功突破耗物且保留永久资格 | AD-05-04 |
-| TC-RITUAL-010-03 | 条件不足时不耗物不改记录 | AD-05-04 |
-| TC-BOSS-004-04 | 死亡重进后资格与突破记录保留 | AD-05-03 |
-| TC-CORE-003-02 | 普通单人路线无特殊力量和主线前置 | AD-08 |
-| TC-CORE-002-02 | 单人首版不依赖M7 | AD-09 |
-| TC-ATTR-003-02 | 前两阶脱战免费属性重配 | AD-01 |
-| TC-LEVEL-006-07 | 100级最终突破后池处理规格保留 | AD-04-03 |
-
-## 功能到TC索引
-
-| 功能编号 | 名称 | 设计状态 | 关联TC | 剩余阻塞 |
-| --- | --- | --- | --- | --- |
-| CORE-001 | 开放探索与自由构筑 | Confirmed | TC-CORE-001-01 | RQ-010：阶段内容尚未实测；主线可选规则见WORLD-009。 |
-| CORE-002 | 单人核心成长可完成 | Confirmed | TC-CORE-002-01；TC-INTEGRATION-001-01；TC-INTEGRATION-002-01；TC-INTEGRATION-003-01；TC-INTEGRATION-004-01；TC-INTEGRATION-005-01；TC-INTEGRATION-006-01；TC-INTEGRATION-007-01；TC-INTEGRATION-008-01；TC-INTEGRATION-009-01；TC-INTEGRATION-010-01；TC-CORE-002-02 | RQ-009：具体替代挑战待定。 |
-| CORE-003 | 普通路线可完成 | Confirmed | TC-CORE-003-01；TC-INTEGRATION-001-01；TC-INTEGRATION-002-01；TC-INTEGRATION-003-01；TC-INTEGRATION-004-01；TC-INTEGRATION-005-01；TC-INTEGRATION-006-01；TC-INTEGRATION-007-01；TC-INTEGRATION-008-01；TC-INTEGRATION-009-01；TC-INTEGRATION-010-01；TC-INTEGRATION-016-01；TC-CORE-003-02 | RQ-009：需逐阶核验普通路线。 |
-| CORE-004 | 推荐节奏与硬门槛区分 | Confirmed | TC-CORE-004-01 | RQ-010：实际硬门槛清单未定。 |
-| CORE-005 | 第一阶快速过渡 | Confirmed | TC-CORE-005-01；TC-INTEGRATION-011-01 | RQ-014：2–4小时是否硬指标未确认。 |
-| CORE-006 | Alpha 0.1开发范围 | Confirmed | TC-CORE-006-01；TC-INTEGRATION-012-01；TC-CORE-002-02 | RQ-010：范围原则已确认；实际内容数量/平衡待测，P05最终验收仍待ChatGPT审核。 |
-| CORE-007 | 目标运行环境 | Confirmed | TC-CORE-007-01 | RQ-013：具体版本、兼容性、性能未验证。 |
-| PLAYER-001 | 角色创建预设与自定义 | Confirmed | TC-PLAYER-001-01 | 预设清单及自定义界面未定；RQ-004。 |
-| PLAYER-002 | 个人成长记录 | Confirmed | TC-PLAYER-002-01；TC-PLAYER-002-02；TC-INTEGRATION-013-01；TC-INTEGRATION-014-01；TC-INTEGRATION-020-01；TC-LEVEL-006-03；TC-LEVEL-006-06；TC-BOSS-004-04 | RQ-002：数据类型/容量及异常保护待后续技术设计，不能据此设置人为待领取上限。 |
-| PLAYER-003 | 死亡保留永久成长 | Confirmed | TC-PLAYER-003-01；TC-PLAYER-003-02；TC-INTEGRATION-014-01；TC-LEVEL-006-03；TC-BOSS-004-04 | RQ-018：原版经验/遗留物另定；不影响这里的永久记录保留。 |
-| PLAYER-004 | 原版经验损失与遗留物 | Pending | TC-PLAYER-004-01 | RQ-018：比例、掉落及回收边界缺失。 |
-| PLAYER-005 | 玩家独立开局身份 | Confirmed | TC-PLAYER-005-01 | 身份选项及叙事效果未定；不新增开局身份；多人隔离见MULTI-002。 |
-| ATTR-001 | 六项基础属性 | Confirmed | TC-ATTR-001-01 | RQ-003：各属性具体效果和初始值未定。 |
-| ATTR-002 | 等级增长与自由分配 | Confirmed | TC-ATTR-002-01；TC-ATTR-003-02 | RQ-003：增长、点数与分配限制待定。 |
-| ATTR-003 | 脱战免费重配属性 | Confirmed | TC-ATTR-003-01；TC-INTEGRATION-018-01；TC-ATTR-003-02 | RQ-019：战斗状态判定边界未定。 |
-| ATTR-004 | 通用生命资源 | Confirmed | TC-ATTR-004-01 | RQ-003：HP公式另列候选，不固定数值。 |
-| ATTR-005 | 共享法则承载预算 | Confirmed | TC-ATTR-005-01 | RQ-003、RQ-007：预算公式与冲突成本待定。 |
-| ATTR-006 | 自由点预算候选 | Proposed | TC-ATTR-006-01 | RQ-003：公式待平衡与确认。 |
-| ATTR-007 | HP候选公式 | Proposed | TC-ATTR-007-01 | RQ-003：有效属性、下限、装备项未定。 |
-| ATTR-008 | 承载力候选公式 | Proposed | TC-ATTR-008-01 | RQ-003：基数与加成待平衡。 |
-| LEVEL-001 | 独立RPG等级经验 | Confirmed | TC-LEVEL-001-01；TC-LEVEL-001-02；TC-INTEGRATION-013-01；TC-INTEGRATION-014-01 | RQ-001：经验曲线未定。 |
-| LEVEL-002 | 百级十阶上限 | Confirmed | TC-LEVEL-002-01；TC-LEVEL-002-02；TC-INTEGRATION-001-01；TC-INTEGRATION-002-01；TC-INTEGRATION-003-01；TC-INTEGRATION-004-01；TC-INTEGRATION-005-01；TC-INTEGRATION-006-01；TC-INTEGRATION-007-01；TC-INTEGRATION-008-01；TC-INTEGRATION-009-01；TC-INTEGRATION-010-01；TC-RITUAL-001-04；TC-RITUAL-001-05；TC-RITUAL-005-03；TC-LEVEL-006-05；TC-LEVEL-006-07 | RQ-002：100级最终突破后的待领取处理仍待终局规格；基础上限规则已定。 |
-| LEVEL-003 | 任务直接奖励RPG经验 | Confirmed | TC-LEVEL-003-01；TC-LEVEL-003-02；TC-LEVEL-006-02 | RQ-002：原则已确认；任务完成/物品交付与异常恢复的详细时序需当期内容开发前确认。 |
-| LEVEL-004 | 允许正常原版经验农场 | Confirmed | TC-LEVEL-004-01 | 农场具体来源不在本轮筛选。 |
-| LEVEL-005 | RPG经验及原版消耗曲线 | Pending | TC-LEVEL-005-01 | RQ-001：需求总量、仪式倍率联动待确认。 |
-| LEVEL-006 | 阶段封顶超额任务经验 | Confirmed | TC-LEVEL-006-01；TC-LEVEL-006-02；TC-LEVEL-006-03；TC-LEVEL-006-04；TC-LEVEL-006-05；TC-LEVEL-006-06；TC-LEVEL-006-07 | RQ-002部分解决：待领取池和自动结算已确认；取整/转换精度、100级最终池处理、技术容量/异常保护仍待对应阶段确认。 |
-| LEVEL-007 | 满级横向成长 | Confirmed | TC-LEVEL-007-01 | 横向内容引用各领域；不新增终局系统。 |
-| RITUAL-001 | 原版经验转化仪式 | Confirmed | TC-RITUAL-001-01；TC-RITUAL-001-02；TC-RITUAL-001-03；TC-INTEGRATION-011-01；TC-INTEGRATION-013-01；TC-RITUAL-001-04；TC-RITUAL-001-05 | RQ-001/RQ-002：倍率、经验取整/转换精度待开发前确认；阶段截断原则已定。 |
-| RITUAL-002 | 指定经验数量转化 | Confirmed | TC-RITUAL-002-01；TC-INTEGRATION-019-01；TC-RITUAL-002-02 | RQ-001/RQ-002：输入精度、最小单位、取整待定；不任意扣超额。 |
-| RITUAL-003 | 全部经验转化 | Confirmed | TC-RITUAL-003-01；TC-RITUAL-003-02；TC-INTEGRATION-019-01；TC-RITUAL-001-05；TC-RITUAL-003-03 | RQ-001/RQ-002：精度/取整/倍率待定，阶段上限截断已确定。 |
-| RITUAL-004 | 保留原版等级转化 | Confirmed | TC-RITUAL-004-01；TC-RITUAL-004-02；TC-INTEGRATION-019-01；TC-RITUAL-004-03 | RQ-001/RQ-002：原版等级/经验点换算、保留边界与取整在开发前确认。 |
-| RITUAL-005 | 目标RPG等级转化 | Confirmed | TC-RITUAL-005-01；TC-RITUAL-005-02；TC-INTEGRATION-019-01；TC-RITUAL-005-03 | RQ-001/RQ-002：经验不足处理、目标超过当前阶段时的提示/目标截断交互及取整待定；不得越阶段。 |
-| RITUAL-006 | 执行前结果预览 | Confirmed | TC-RITUAL-006-01；TC-RITUAL-006-02；TC-RITUAL-006-03；TC-INTEGRATION-013-01；TC-INTEGRATION-019-01；TC-RITUAL-002-02；TC-RITUAL-003-03；TC-RITUAL-004-03 | RQ-001/RQ-002：计算精度及预览过期后的重确认细节待定。 |
-| RITUAL-007 | 普通转换仅消耗原版经验 | Confirmed | TC-RITUAL-007-01；TC-INTEGRATION-019-01 | 不据此推断其他仪式成本。 |
-| RITUAL-008 | 同仪式不同设施同效率 | Confirmed | TC-RITUAL-008-01 | 高级设施其他用途不由此新增。 |
-| RITUAL-009 | 十阶独立仪式与比例 | Confirmed | TC-RITUAL-009-01 | RQ-001：比例数值及公式仍待定。 |
-| RITUAL-010 | 突破仪式执行 | Confirmed | TC-RITUAL-010-01；TC-INTEGRATION-001-01；TC-INTEGRATION-002-01；TC-INTEGRATION-003-01；TC-INTEGRATION-004-01；TC-INTEGRATION-005-01；TC-INTEGRATION-006-01；TC-INTEGRATION-007-01；TC-INTEGRATION-008-01；TC-INTEGRATION-009-01；TC-INTEGRATION-010-01；TC-LEVEL-006-04；TC-BOSS-001-03；TC-BOSS-001-04；TC-RITUAL-010-02；TC-RITUAL-010-03 | RQ-009：本阶法阵、物品/凭证内容；RQ-002：结算精度与异常恢复；正常突破成功原则已定。 |
-| RITUAL-011 | 自由仪式结构约束 | Confirmed | TC-RITUAL-011-01 | RQ-006：材料表及复杂度规则未定。 |
-| RITUAL-012 | 实体仪式符文 | Confirmed | TC-RITUAL-012-01 | RQ-006：实体符文种类与材料未定。 |
-| ELEMENT-001 | 正式十二元素分类 | Confirmed | TC-ELEMENT-001-01 | 相关主题的效果归属待定；RQ-005。 |
-| ELEMENT-002 | 开局元素选择 | Confirmed | TC-ELEMENT-002-01 | 初始主副选择细节未定。 |
-| ELEMENT-003 | 特殊元素后续解锁 | Confirmed | TC-ELEMENT-003-01 | RQ-005：解锁知识和任务清单未定。 |
-| ELEMENT-004 | 独立元素亲和与试炼 | Confirmed | TC-ELEMENT-004-01；TC-ELEMENT-004-02 | RQ-005：亲和成长、上限及试炼待定。 |
-| ELEMENT-005 | 主副元素顺序配置 | Confirmed | TC-ELEMENT-005-01；TC-ELEMENT-005-02；TC-INTEGRATION-018-01 | RQ-005、RQ-019：顺序差异与脱战判定待定。 |
-| ELEMENT-006 | 附着与伤害独立结算 | Confirmed | TC-ELEMENT-006-01 | RQ-005：附着强度、持续、覆盖规则未定。 |
-| ELEMENT-007 | 消耗附着的元素反应 | Confirmed | TC-ELEMENT-007-01 | RQ-005：完整反应表待确认。 |
-| ELEMENT-008 | 传播与多元素连锁边界 | Confirmed | TC-ELEMENT-008-01 | RQ-005：传播、数量和层数上限待定。 |
-| ELEMENT-009 | 稳定复合与实验研究 | Confirmed | TC-ELEMENT-009-01 | RQ-005：完整配方及解锁条件待定。 |
-| ELEMENT-010 | 复合属性候选库 | Proposed | TC-ELEMENT-010-01 | RQ-005：24项名称和完整配方均待确认。 |
-| ELEMENT-011 | 反应与亲和数值 | Pending | TC-ELEMENT-011-01 | RQ-005。 |
-| ELEMENT-012 | 秘传隐藏性质 | Confirmed | TC-ELEMENT-012-01 | 具体秘传内容未定，不补造名单。 |
-| CLASS-001 | 多学派与分支学习 | Confirmed | TC-CLASS-001-01 | RQ-004：完整既有学派表缺失。 |
-| CLASS-002 | 单核心学派激活 | Confirmed | TC-CLASS-002-01；TC-CLASS-002-02；TC-INTEGRATION-018-01 | RQ-020：核心学派与隐藏职业激活关系待澄清。 |
-| CLASS-003 | 多条件职业成长 | Confirmed | TC-CLASS-003-01 | RQ-004：各职业具体条件未定。 |
-| CLASS-004 | 隐藏职业任务试炼 | Confirmed | TC-CLASS-004-01 | RQ-004：既有案例条件未复核。 |
-| CLASS-005 | 多隐藏职业学习与单激活 | Confirmed | TC-CLASS-005-01 | RQ-020：与核心学派激活的共用或并列关系未明。 |
-| CLASS-006 | 诅咒组合隐藏方向 | Confirmed | TC-CLASS-006-01 | RQ-004、RQ-007：案例和任务条件待复核。 |
-| CLASS-007 | 既有职业全集核验 | Pending | TC-CLASS-007-01 | RQ-004、RQ-016：历史完整表缺失。 |
-| CLASS-008 | 职业六阶候选 | Proposed | TC-CLASS-008-01 | RQ-004：名称、区间、条件未确认。 |
-| SKILL-001 | 永久技能学习 | Confirmed | TC-SKILL-001-01；TC-INTEGRATION-014-01 | RQ-004：技能节点表缺失。 |
-| SKILL-002 | 技能激活预算 | Confirmed | TC-SKILL-002-01 | RQ-003、RQ-004：成本与预算待定。 |
-| SKILL-003 | 脱战重配技能 | Confirmed | TC-SKILL-003-01；TC-SKILL-003-02；TC-INTEGRATION-018-01 | RQ-019：脱战判定未定；不擅自推定技能重配收费规则。 |
-| SKILL-004 | 通用技能可用性 | Confirmed | TC-SKILL-004-01 | RQ-004：通用与专属技能划分待复核。 |
-| SKILL-005 | 满级36点激活预算候选 | Proposed | TC-SKILL-005-01 | RQ-003：成长曲线与满级值待平衡。 |
-| SKILL-006 | 技能节点与成本表 | Pending | TC-SKILL-006-01 | RQ-004、RQ-016：缺少历史完整节点表。 |
-| MAGIC-001 | 通用MP资源 | Confirmed | TC-MAGIC-001-01 | RQ-003：MP初始值、恢复和边界未定。 |
-| MAGIC-002 | 完整法术结构消耗 | Confirmed | TC-MAGIC-002-01 | RQ-006：成本公式及边界待定。 |
-| MAGIC-003 | 特殊构筑专用资源 | Confirmed | TC-MAGIC-003-01 | RQ-007：资源种类、适用构筑及代偿待定。 |
-| MAGIC-004 | 普遍魔力与局部循环 | Confirmed | TC-MAGIC-004-01 | RQ-012：局部模型参数未定。 |
-| MAGIC-005 | 普通施法不过度枯竭区域 | Confirmed | TC-MAGIC-005-01 | RQ-012：严重枯竭的判定阈值未定。 |
-| MAGIC-006 | MP候选公式 | Proposed | TC-MAGIC-006-01 | RQ-003：公式与恢复机制待确认。 |
-| MAGIC-007 | 深度魔力网络与净化扩展 | Deferred | TC-MAGIC-007-01 | 延期，不定义拓扑或净化玩法；赎罪不在本清单。 |
-| SPELL-001 | 预设法术使用 | Confirmed | TC-SPELL-001-01；TC-INTEGRATION-011-01 | RQ-006、RQ-010：模板清单及数量未定。 |
-| SPELL-002 | 既有法术改造 | Confirmed | TC-SPELL-002-01；TC-SPELL-002-02；TC-INTEGRATION-012-01 | RQ-006：模块参数及成本未定。 |
-| SPELL-003 | 自由创造法术 | Confirmed | TC-SPELL-003-01；TC-INTEGRATION-012-01 | RQ-006：创作界面和可用模块待定。 |
-| SPELL-004 | 法术结构组合 | Confirmed | TC-SPELL-004-01；TC-INTEGRATION-012-01 | RQ-006：结构语义、模块及复杂度上限待定。 |
-| SPELL-005 | 普通法术不随机失败 | Confirmed | TC-SPELL-005-01；TC-SPELL-005-02 | 不据此推断资源不足或结构不合法也能施放。 |
-| SPELL-006 | 修饰与循环防套利 | Confirmed | TC-SPELL-006-01 | RQ-006：具体限制及判定待定。 |
-| SPELL-007 | 多种施法媒介 | Confirmed | TC-SPELL-007-01 | RQ-006：媒介清单与徒手范围未定。 |
-| SPELL-008 | 八类施法方式枚举 | Pending | TC-SPELL-008-01 | RQ-006、RQ-016：不得自行补齐八类。 |
-| SPELL-009 | 法术熟练与知识成长 | Confirmed | TC-SPELL-009-01 | RQ-006：成长曲线和效果待定。 |
-| SPELL-010 | 法术快捷入口 | Pending | TC-SPELL-010-01 | RQ-021：斜线表示并存还是替代，现文档未明。 |
-| SPELL-011 | 法术名称自定义 | Confirmed | TC-SPELL-011-01 | 命名输入限制未定，不新增命名玩法。 |
-| SPELL-012 | 法术颜色自定义 | Confirmed | TC-SPELL-012-01 | RQ-006：颜色范围和预警约束待细化。 |
-| SPELL-013 | 有限粒子自定义 | Confirmed | TC-SPELL-013-01 | RQ-006、RQ-013：粒子限制与性能待定。 |
-| SPELL-014 | 手动施法连招 | Confirmed | TC-SPELL-014-01 | RQ-006：时序、输入及取消边界待定。 |
-| SPELL-015 | 状态联动施法 | Confirmed | TC-SPELL-015-01 | RQ-006：具体联动表未定。 |
-| SPELL-016 | 法术内部组合执行 | Confirmed | TC-SPELL-016-01 | 结构能力定义引用spell_structure，不重复建模块。 |
-| SPELL-017 | 法术模块和复杂度参数 | Pending | TC-SPELL-017-01 | RQ-006。 |
-| SPELL-018 | 高阶法则法术修饰 | Confirmed | TC-SPELL-018-01 | RQ-003、RQ-006：修饰内容及成本未定。 |
-| RESEARCH-001 | 开放知识网络 | Confirmed | TC-RESEARCH-001-01 | 知识节点及关联图尚未给出。 |
-| RESEARCH-002 | 研究材料与证据 | Confirmed | TC-RESEARCH-002-01 | 样本及材料清单未定。 |
-| RESEARCH-003 | 不完整与矛盾文献处理 | Confirmed | TC-RESEARCH-003-01 | 解密和验证的具体内容未定，不补造小游戏。 |
-| RESEARCH-004 | 研究流程记录 | Confirmed | TC-RESEARCH-004-01；TC-INTEGRATION-012-01 | 节点条件与日志界面未定。 |
-| RESEARCH-005 | 研究不失败且保留进度 | Confirmed | TC-RESEARCH-005-01；TC-RESEARCH-005-02 | 已获得知识与物理材料消耗须分开。 |
-| RESEARCH-006 | 实验异常记录 | Confirmed | TC-RESEARCH-006-01 | 异常类型及展示未定。 |
-| RESEARCH-007 | 玩家完成关键验证 | Confirmed | TC-RESEARCH-007-01；TC-INTEGRATION-012-01；TC-INTEGRATION-015-01 | 具体验证交互未定。 |
-| RESEARCH-008 | 永久知识解锁 | Confirmed | TC-RESEARCH-008-01；TC-RESEARCH-008-02；TC-INTEGRATION-012-01；TC-INTEGRATION-014-01 | 永久记录引用player_records。 |
-| RESEARCH-009 | 基础与模块化研究设施 | Confirmed | TC-RESEARCH-009-01；TC-INTEGRATION-012-01 | 设施模块清单和材料待定。 |
-| RESEARCH-010 | 观察采集辅助自动化 | Confirmed | TC-RESEARCH-010-01 | 自动化方式本轮不选型。 |
-| RESEARCH-011 | 诅咒契约网络独立关联 | Confirmed | TC-RESEARCH-011-01 | RQ-007：具体关联节点未定。 |
-| RESEARCH-012 | 永久符文知识 | Confirmed | TC-RESEARCH-012-01 | RQ-006：符文全集未定。 |
-| RESEARCH-013 | 四高阶法则研究 | Confirmed | TC-RESEARCH-013-01 | RQ-003：承载成本与具体能力未定。 |
-| RESEARCH-014 | 辅助生产研究 | Confirmed | TC-RESEARCH-014-01 | 完整生产炼金扩展引用research_expansion。 |
-| RESEARCH-015 | 完整魔法生产炼金扩展 | Deferred | TC-RESEARCH-015-01 | 延期；无新增配方或流程。 |
-| CURSE-001 | 自选与游玩获得诅咒 | Confirmed | TC-CURSE-001-01；TC-CURSE-001-02；TC-INTEGRATION-016-01 | RQ-007：获取条件与案例待定。 |
-| CURSE-002 | 诅咒死亡保留 | Confirmed | TC-CURSE-002-01 | 与永久学习保留不同，此项仅定义诅咒持续性。 |
-| CURSE-003 | 多重诅咒负载 | Confirmed | TC-CURSE-003-01 | RQ-007：数量、负载及稳定算法未定。 |
-| CURSE-004 | 选择前代价展示 | Confirmed | TC-CURSE-004-01 | RQ-007：效果和代价内容待定。 |
-| CURSE-005 | 诅咒紧急安全处理 | Confirmed | TC-CURSE-005-01 | RQ-007：安全处理方式未定，不擅自设计。 |
-| CURSE-006 | 解除诅咒结局 | Confirmed | TC-CURSE-006-01 | RQ-007：解除条件及代价待定。 |
-| CURSE-007 | 抑制诅咒结局 | Confirmed | TC-CURSE-007-01 | RQ-007：抑制强度和持续方式未定。 |
-| CURSE-008 | 接受诅咒结局 | Confirmed | TC-CURSE-008-01 | RQ-007：接受路线效果未定。 |
-| CURSE-009 | 反转诅咒结局 | Confirmed | TC-CURSE-009-01 | RQ-007：反转条件及效果待定。 |
-| CURSE-010 | 单一诅咒成长 | Confirmed | TC-CURSE-010-01 | RQ-007：成长节点未定。 |
-| CURSE-011 | 后期诅咒融合异变 | Confirmed | TC-CURSE-011-01 | RQ-007：融合异变关系与结果未定。 |
-| CURSE-012 | 诅咒分类互动候选 | Proposed | TC-CURSE-012-01 | RQ-007：分类、挑战级别与互动表未确认。 |
-| CURSE-013 | 既有诅咒案例效果 | Pending | TC-CURSE-013-01 | RQ-007：七例详细规则缺失。 |
-| CONTRACT-001 | 契约对象范围 | Confirmed | TC-CONTRACT-001-01 | RQ-007：具体对象名单未定。 |
-| CONTRACT-002 | 预设契约 | Confirmed | TC-CONTRACT-002-01；TC-INTEGRATION-016-01 | RQ-007：预设条款与任务未定。 |
-| CONTRACT-003 | 研究所得自定义条款 | Confirmed | TC-CONTRACT-003-01 | RQ-007：条款语法与合法性条件未定。 |
-| CONTRACT-004 | 多契约与冲突 | Confirmed | TC-CONTRACT-004-01 | RQ-007：冲突和稳定算法未定。 |
-| CONTRACT-005 | 有限多资源债务代偿 | Confirmed | TC-CONTRACT-005-01 | RQ-007：资源和债务计算待定。 |
-| CONTRACT-006 | 契约解除 | Confirmed | TC-CONTRACT-006-01 | RQ-007：解除和债务关系未定。 |
-| CONTRACT-007 | 契约深化 | Confirmed | TC-CONTRACT-007-01 | RQ-007：深化条件未定。 |
-| CONTRACT-008 | 契约重构 | Confirmed | TC-CONTRACT-008-01 | RQ-007：重构边界未定。 |
-| CONTRACT-009 | 契约力量独立化 | Confirmed | TC-CONTRACT-009-01 | RQ-007：独立化的结果与代价未定。 |
-| CONTRACT-010 | 自我契约成长 | Confirmed | TC-CONTRACT-010-01 | RQ-007：自我契约完整条款未定。 |
-| CONTRACT-011 | 契约与诅咒联动 | Confirmed | TC-CONTRACT-011-01 | RQ-007：具体联动表与任务未定。 |
-| CONTRACT-012 | 条款债务违约细则 | Pending | TC-CONTRACT-012-01 | RQ-007。 |
-| CONTRACT-013 | 预设与研究禁术获取 | Confirmed | TC-CONTRACT-013-01；TC-INTEGRATION-016-01 | RQ-007：禁术和知识来源清单未定。 |
-| CONTRACT-014 | 禁忌有限代偿资源 | Confirmed | TC-CONTRACT-014-01 | RQ-007：资源、风险及强度未定。 |
-| CONTRACT-015 | 禁忌失控临时负面边界 | Confirmed | TC-CONTRACT-015-01；TC-CONTRACT-015-02 | RQ-007：失控概率、持续及效果待定。 |
-| COMBAT-001 | 基础攻击 | Confirmed | TC-COMBAT-001-01；TC-INTEGRATION-011-01 | 具体攻击参数及输入未定。 |
-| COMBAT-002 | 格挡 | Confirmed | TC-COMBAT-002-01 | RQ-003：减伤与触发条件未定。 |
-| COMBAT-003 | 闪避 | Confirmed | TC-COMBAT-003-01 | RQ-003：距离、窗口及冷却未定。 |
-| COMBAT-004 | 完美格挡 | Confirmed | TC-COMBAT-004-01 | RQ-003：窗口和反馈未定。 |
-| COMBAT-005 | 反制 | Confirmed | TC-COMBAT-005-01 | RQ-003：反制类型与效果未定。 |
-| COMBAT-006 | 物理魔法与元素抗性 | Confirmed | TC-COMBAT-006-01 | RQ-003：公式、穿透与上下限未定。 |
-| COMBAT-007 | 暴击与韧性 | Confirmed | TC-COMBAT-007-01 | RQ-003：暴击、韧性具体公式未定。 |
-| COMBAT-008 | 控制递减 | Confirmed | TC-COMBAT-008-01 | RQ-003：分类、窗口、递减公式未定。 |
-| COMBAT-009 | 软上限与少量乘区 | Confirmed | TC-COMBAT-009-01 | RQ-003：乘区定义和软上限未定。 |
-| COMBAT-010 | 职业连招 | Confirmed | TC-COMBAT-010-01 | RQ-004：连招对应技能表缺失。 |
-| EQUIP-001 | 自由装备使用 | Confirmed | TC-EQUIP-001-01；TC-EQUIP-001-02 | RQ-004：职业收益条件未定。 |
-| EQUIP-002 | 固定装备词条 | Confirmed | TC-EQUIP-002-01 | RQ-008：固定词条与有限重构边界待定。 |
-| EQUIP-003 | 装备替换成长 | Confirmed | TC-EQUIP-003-01 | 掉落及属性数值未定。 |
-| EQUIP-004 | 指定装备进阶 | Confirmed | TC-EQUIP-004-01 | RQ-008：进阶路线和材料待定。 |
-| EQUIP-005 | 装备功能特化 | Confirmed | TC-EQUIP-005-01 | RQ-008：特化条目与平衡待定。 |
-| EQUIP-006 | 词条套装联动 | Confirmed | TC-EQUIP-006-01 | RQ-008：套装与固定词条清单未定。 |
-| EQUIP-007 | 终局横向法则适配 | Confirmed | TC-EQUIP-007-01 | RQ-008：适配效果和代价未定。 |
-| EQUIP-008 | 七品质候选 | Proposed | TC-EQUIP-008-01 | RQ-008：品质名称与职责未定案。 |
-| EQUIP-009 | 有限词条重构边界 | Pending | TC-EQUIP-009-01 | RQ-008：候选关系待确认，不自行消除冲突。 |
-| WORLD-001 | 普通基地正常魔法活动 | Confirmed | TC-WORLD-001-01；TC-INTEGRATION-011-01 | RQ-012：正常区域及异常区域边界未定。 |
-| WORLD-002 | 区域元素差异 | Confirmed | TC-WORLD-002-01 | RQ-012：数据模型及数值另列候选。 |
-| WORLD-003 | 环境有限共鸣 | Confirmed | TC-WORLD-003-01 | RQ-012：共鸣影响范围与上限未定。 |
-| WORLD-004 | 探索证据与替代来源 | Confirmed | TC-WORLD-004-01 | RQ-012：替代取得条件未定。 |
-| WORLD-005 | 可选特殊节点内容 | Confirmed | TC-WORLD-005-01 | RQ-012：节点及相关内容清单未定。 |
-| WORLD-006 | 区域信息查看 | Confirmed | TC-WORLD-006-01 | RQ-012、RQ-021：载体关系与自动记录待定。 |
-| WORLD-007 | 区域固定难度分布 | Confirmed | TC-WORLD-007-01 | RQ-010：区域分布及具体难度未定。 |
-| WORLD-008 | 遗迹地下城与维度探索 | Confirmed | TC-WORLD-008-01 | RQ-009、RQ-010、RQ-012：地点及预算待定。 |
-| WORLD-009 | 可选主线与分层叙事 | Confirmed | TC-WORLD-009-01；TC-CORE-003-02 | RQ-010：仅约束纳入Alpha；主线剧情内容、真相仍不定案。 |
-| WORLD-010 | 八条基础公理约束 | Confirmed | TC-WORLD-010-01 | 公理具体可验证表现未完整展开，不新增解释。 |
-| WORLD-011 | 有限规则重构 | Confirmed | TC-WORLD-011-01；TC-WORLD-011-02 | RQ-012：具体可重构规则和持续边界未定。 |
-| WORLD-012 | 区域十二元素数据候选 | Proposed | TC-WORLD-012-01 | RQ-012：数据粒度、浓度稳定污染流速等未定。 |
-| WORLD-013 | 元素环境映射候选 | Proposed | TC-WORLD-013-01 | RQ-012：完整环境映射需后续核验。 |
-| WORLD-014 | 地脉规模性质来源候选 | Proposed | TC-WORLD-014-01 | RQ-012：详细拓扑和开发保持延期。 |
-| WORLD-015 | 候选位面框架 | Proposed | TC-WORLD-015-01 | RQ-012：进入条件、映射及剧情真相未定。 |
-| WORLD-016 | 十阶内容预算候选 | Proposed | TC-WORLD-016-01 | RQ-010、RQ-014：数量和137–202小时总估计未实测。 |
-| WORLD-017 | V0.13文明势力NPC扩展 | Deferred | TC-WORLD-017-01 | 保持延期，不进一步拆解NPC玩法。 |
-| WORLD-018 | 动态环境事件扩展 | Deferred | TC-WORLD-018-01 | 具体扩展范围待未来确认。 |
-| WORLD-019 | 完整生存基地生活扩展 | Deferred | TC-WORLD-019-01 | 延期；不补造生存玩法。 |
-| WORLD-020 | 额外剧情维度终局扩展 | Deferred | TC-WORLD-020-01 | 未来内容不在本轮细化。 |
-| BOSS-001 | 阶段突破资格汇总 | Confirmed | TC-BOSS-001-01；TC-BOSS-001-02；TC-INTEGRATION-001-01；TC-INTEGRATION-002-01；TC-INTEGRATION-003-01；TC-INTEGRATION-004-01；TC-INTEGRATION-005-01；TC-INTEGRATION-006-01；TC-INTEGRATION-007-01；TC-INTEGRATION-008-01；TC-INTEGRATION-009-01；TC-INTEGRATION-010-01；TC-INTEGRATION-011-01；TC-LEVEL-006-04；TC-LEVEL-006-05；TC-BOSS-001-03；TC-BOSS-001-04；TC-BOSS-003-03；TC-RITUAL-010-03；TC-CORE-003-02 | RQ-009部分解决：原则已定；具体挑战、物品/凭证内容及有效资格判定子集待定。 |
-| BOSS-002 | 指定挑战与资格记录 | Confirmed | TC-BOSS-002-01；TC-INTEGRATION-001-01；TC-INTEGRATION-002-01；TC-INTEGRATION-003-01；TC-INTEGRATION-004-01；TC-INTEGRATION-005-01；TC-INTEGRATION-006-01；TC-INTEGRATION-007-01；TC-INTEGRATION-008-01；TC-INTEGRATION-009-01；TC-INTEGRATION-010-01；TC-BOSS-004-03；TC-BOSS-001-03；TC-BOSS-003-03；TC-BOSS-005-03 | RQ-009：有效挑战标准、任务凭证绑定范围与当期内容待定；资格永久原则已定。 |
-| BOSS-003 | 等难度替代挑战 | Confirmed | TC-BOSS-003-01；TC-BOSS-003-02；TC-INTEGRATION-001-01；TC-INTEGRATION-002-01；TC-INTEGRATION-003-01；TC-INTEGRATION-004-01；TC-INTEGRATION-005-01；TC-INTEGRATION-006-01；TC-INTEGRATION-007-01；TC-INTEGRATION-008-01；TC-INTEGRATION-009-01；TC-INTEGRATION-010-01；TC-BOSS-003-03 | RQ-009：等难度任务、个人任务资格与凭证内容待定。 |
-| BOSS-004 | 提前完成挑战保留 | Confirmed | TC-BOSS-004-01；TC-BOSS-004-02；TC-INTEGRATION-001-01；TC-INTEGRATION-002-01；TC-INTEGRATION-003-01；TC-INTEGRATION-004-01；TC-INTEGRATION-005-01；TC-INTEGRATION-006-01；TC-INTEGRATION-007-01；TC-INTEGRATION-008-01；TC-INTEGRATION-009-01；TC-INTEGRATION-010-01；TC-INTEGRATION-014-01；TC-BOSS-004-03；TC-BOSS-001-04；TC-RITUAL-010-02；TC-BOSS-004-04 | RQ-009：挑战对应范围与重复事件判定细节待定，不改变永久资格原则。 |
-| BOSS-005 | 关键成长奖励保底 | Confirmed | TC-BOSS-005-01；TC-BOSS-005-02；TC-INTEGRATION-001-01；TC-INTEGRATION-002-01；TC-INTEGRATION-003-01；TC-INTEGRATION-004-01；TC-INTEGRATION-005-01；TC-INTEGRATION-006-01；TC-INTEGRATION-007-01；TC-INTEGRATION-008-01；TC-INTEGRATION-009-01；TC-INTEGRATION-010-01；TC-INTEGRATION-017-01；TC-BOSS-005-03；TC-RITUAL-010-02 | RQ-009部分解决：概率/递增/保底次数、记录归属及重置规则待Boss奖励系统设计确认，不默认个人/存档归属或特定次数。 |
-| BOSS-006 | 百级最终突破 | Confirmed | TC-BOSS-006-01；TC-BOSS-006-02；TC-INTEGRATION-010-01；TC-LEVEL-006-07 | RQ-009：最终挑战及奖励未定。 |
-| BOSS-007 | Boss多解机制 | Confirmed | TC-BOSS-007-01 | RQ-009：具体机制与窗口待定。 |
-| BOSS-008 | 多来源Boss承担阶段职责 | Confirmed | TC-BOSS-008-01 | RQ-009、RQ-013：本轮不筛选具体BossMod。 |
-| BOSS-009 | 十阶Boss候选名单 | Proposed | TC-BOSS-009-01 | RQ-009：完整候选逐阶见原文，数值和适配未验证。 |
-| BOSS-010 | 阶段目标挑战奖励衔接 | Confirmed | TC-BOSS-010-01；TC-INTEGRATION-016-01 | RQ-009、RQ-010：阶段内容未实测。 |
-| MULTI-001 | 合作多人无PvP | Confirmed | TC-MULTI-001-01 | 友伤等具体判定边界未明确，不据此擅自定案。 |
-| MULTI-002 | 多人个人成长独立 | Confirmed | TC-MULTI-002-01；TC-MULTI-002-02；TC-INTEGRATION-015-01；TC-INTEGRATION-020-01 | 与player_independence的关系为多人隔离验证，不重复定义存档。 |
-| MULTI-003 | 共享理论蓝图记录 | Confirmed | TC-MULTI-003-01；TC-INTEGRATION-015-01 | 共享范围和操作待细化。 |
-| MULTI-004 | 个人能力独立验证 | Confirmed | TC-MULTI-004-01；TC-MULTI-004-02；TC-INTEGRATION-015-01 | 各类能力验证条件未齐全。 |
-| MULTI-005 | Boss及对应事件人数缩放 | Confirmed | TC-MULTI-005-01 | RQ-011：有效参战人数、加入退出及缩放公式待定。 |
-| MULTI-006 | 个人关键奖励与贡献资格 | Confirmed | TC-MULTI-006-01；TC-MULTI-006-02；TC-INTEGRATION-017-01 | RQ-011：领取规则和资格算法待定。 |
-| MULTI-007 | 辅助防御治疗贡献判定 | Proposed | TC-MULTI-007-01 | RQ-011：类别、阈值和防蹭奖励算法待定。 |
-| MULTI-008 | 普通战利品分配 | Pending | TC-MULTI-008-01 | RQ-011。 |
-| MULTI-009 | 重连保留个人资格 | Confirmed | TC-MULTI-009-01；TC-MULTI-009-02；TC-INTEGRATION-017-01 | RQ-011：掉线期间贡献、跨战斗结算边界待定。 |
-| MULTI-010 | 重复挑战与防重复领取 | Confirmed | TC-MULTI-010-01；TC-MULTI-010-02；TC-INTEGRATION-017-01；TC-INTEGRATION-020-01 | RQ-011：周期、重打与领奖边界待定。 |
-| MULTI-011 | 区域规则重构权限 | Confirmed | TC-MULTI-011-01 | RQ-011：授权主体、恢复方式、冲突处理未定。 |
-
-
-
-<a id="TC-CORE-001-01"></a>
-
-### TC-CORE-001-01
+## TC-CORE-001-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -256,9 +26,7 @@
 | 主归属领域 | CORE |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-CORE-002-01"></a>
-
-### TC-CORE-002-01
+## TC-CORE-002-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -282,9 +50,7 @@
 | 主归属领域 | CORE |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-CORE-003-01"></a>
-
-### TC-CORE-003-01
+## TC-CORE-003-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -308,9 +74,7 @@
 | 主归属领域 | CORE |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-CORE-004-01"></a>
-
-### TC-CORE-004-01
+## TC-CORE-004-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -334,9 +98,7 @@
 | 主归属领域 | CORE |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-CORE-005-01"></a>
-
-### TC-CORE-005-01
+## TC-CORE-005-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -360,9 +122,7 @@
 | 主归属领域 | CORE |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-CORE-006-01"></a>
-
-### TC-CORE-006-01
+## TC-CORE-006-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -386,9 +146,7 @@
 | 主归属领域 | CORE |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-CORE-007-01"></a>
-
-### TC-CORE-007-01
+## TC-CORE-007-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -412,9 +170,7 @@
 | 主归属领域 | CORE |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-PLAYER-001-01"></a>
-
-### TC-PLAYER-001-01
+## TC-PLAYER-001-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -438,9 +194,7 @@
 | 主归属领域 | PLAYER |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-PLAYER-002-01"></a>
-
-### TC-PLAYER-002-01
+## TC-PLAYER-002-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -464,9 +218,7 @@
 | 主归属领域 | PLAYER |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-PLAYER-003-01"></a>
-
-### TC-PLAYER-003-01
+## TC-PLAYER-003-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -490,9 +242,7 @@
 | 主归属领域 | PLAYER |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-PLAYER-004-01"></a>
-
-### TC-PLAYER-004-01
+## TC-PLAYER-004-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -516,9 +266,7 @@
 | 主归属领域 | PLAYER |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-PLAYER-005-01"></a>
-
-### TC-PLAYER-005-01
+## TC-PLAYER-005-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -542,9 +290,7 @@
 | 主归属领域 | PLAYER |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-ATTR-001-01"></a>
-
-### TC-ATTR-001-01
+## TC-ATTR-001-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -568,9 +314,7 @@
 | 主归属领域 | ATTR |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-ATTR-002-01"></a>
-
-### TC-ATTR-002-01
+## TC-ATTR-002-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -594,9 +338,7 @@
 | 主归属领域 | ATTR |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-ATTR-003-01"></a>
-
-### TC-ATTR-003-01
+## TC-ATTR-003-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -620,9 +362,7 @@
 | 主归属领域 | ATTR |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-ATTR-004-01"></a>
-
-### TC-ATTR-004-01
+## TC-ATTR-004-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -646,9 +386,7 @@
 | 主归属领域 | ATTR |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-ATTR-005-01"></a>
-
-### TC-ATTR-005-01
+## TC-ATTR-005-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -672,9 +410,7 @@
 | 主归属领域 | ATTR |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-ATTR-006-01"></a>
-
-### TC-ATTR-006-01
+## TC-ATTR-006-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -698,9 +434,7 @@
 | 主归属领域 | ATTR |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-ATTR-007-01"></a>
-
-### TC-ATTR-007-01
+## TC-ATTR-007-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -724,9 +458,7 @@
 | 主归属领域 | ATTR |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-ATTR-008-01"></a>
-
-### TC-ATTR-008-01
+## TC-ATTR-008-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -750,9 +482,7 @@
 | 主归属领域 | ATTR |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-LEVEL-001-01"></a>
-
-### TC-LEVEL-001-01
+## TC-LEVEL-001-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -776,19 +506,17 @@
 | 主归属领域 | LEVEL |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-LEVEL-002-01"></a>
-
-### TC-LEVEL-002-01
+## TC-LEVEL-002-01
 
 | 字段 | 内容 |
 | --- | --- |
 | 关联功能需求编号 | LEVEL-002 |
 | 唯一测试编号 | TC-LEVEL-002-01 |
 | 测试目标 | 百级十阶上限的已确认规则验收草案 |
-| 设计依据 | 功能主记录 LEVEL-002；01_GameDesign/08_PlayerGrowth/PlayerGrowth.md:L13（RPG经验）；00_ProjectManagement/DesignDecisions_P05-10.md（P05-10已批准规则） |
-| 前置条件 | 未来已具备相应功能与隔离测试副本；仅满足当前阶段已确认数据/能力条件。相关条件：数据：LEVEL-001；流程：BOSS-001。缺参数或内容时保持阻塞，不使用任意默认值。 |
+| 设计依据 | 功能主记录 LEVEL-002；01_GameDesign/08_PlayerGrowth/PlayerGrowth.md:L13（RPG经验）；00_ProjectManagement/DesignDecisions_P05-10.md（P05-10已批准规则）；GDD V1.2/需求V1.5正式发布；P09-11-DC-01 |
+| 前置条件 | 按本阶段所选完整批准路线准备条件；Boss路线检查必要个人资格和指定物，非Boss不强加Boss或未配置材料。未来已具备相应功能与隔离测试副本；仅满足当前阶段已确认数据/能力条件。相关条件：数据：LEVEL-001；流程：BOSS-001。缺参数或内容时保持阻塞，不使用任意默认值。 |
 | 测试操作 | 1. 准备所需内容及前态记录。2. 检查10至100各阶段封顶前后，未突破时尝试继续升级。3. 逐项比对预期并记录差异，当前不执行这些步骤。 |
-| 预期结果 | RPG上限100级、每10级阶段上限；不能凭普通转换或大量待领取经验跳过阶段突破；成功突破后按新上限自动结算待领取经验，100级最终突破不增加等级。 |
+| 预期结果 | RPG上限100级、每10级阶段上限；不能凭普通转换或大量待领取经验跳过阶段突破；成功突破后按新上限自动结算待领取经验，100级最终突破不增加等级。 V1.5共同边界：Boss/试炼完成不直接写阶段或最终突破；仅主动指定仪式成功结算才开阶/记录final；100仍需主动最终仪式且无101。具体未定规则仍阻塞，测试未执行。 |
 | 边界条件 | 每十级上限，100级最终突破后仍不超过100 |
 | 异常情况 | 跨上限请求或超额奖励按待定规则处理，不静默吞经验 |
 | 适用游玩阶段 | 建议：全程 |
@@ -802,9 +530,7 @@
 | 主归属领域 | LEVEL |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-LEVEL-003-01"></a>
-
-### TC-LEVEL-003-01
+## TC-LEVEL-003-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -828,9 +554,7 @@
 | 主归属领域 | LEVEL |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-LEVEL-004-01"></a>
-
-### TC-LEVEL-004-01
+## TC-LEVEL-004-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -854,9 +578,7 @@
 | 主归属领域 | LEVEL |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-LEVEL-005-01"></a>
-
-### TC-LEVEL-005-01
+## TC-LEVEL-005-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -880,19 +602,17 @@
 | 主归属领域 | LEVEL |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-LEVEL-006-01"></a>
-
-### TC-LEVEL-006-01
+## TC-LEVEL-006-01
 
 | 字段 | 内容 |
 | --- | --- |
 | 关联功能需求编号 | LEVEL-006 |
 | 唯一测试编号 | TC-LEVEL-006-01 |
 | 测试目标 | 阶段封顶超额任务经验的已确认规则验收草案 |
-| 设计依据 | 功能主记录 LEVEL-006；01_GameDesign/08_PlayerGrowth/PlayerGrowth.md:L13（RPG经验）；00_ProjectManagement/DesignDecisions_P05-10.md（P05-10已批准规则） |
-| 前置条件 | 未来已具备相应功能与隔离测试副本；仅满足当前阶段已确认数据/能力条件。缺参数或内容时保持阻塞，不使用任意默认值。 |
+| 设计依据 | 功能主记录 LEVEL-006；01_GameDesign/08_PlayerGrowth/PlayerGrowth.md:L13（RPG经验）；00_ProjectManagement/DesignDecisions_P05-10.md（P05-10已批准规则）；GDD V1.2/需求V1.5正式发布；P09-11-DC-01 |
+| 前置条件 | 按本阶段所选完整批准路线准备条件；Boss路线检查必要个人资格和指定物，非Boss不强加Boss或未配置材料。未来已具备相应功能与隔离测试副本；仅满足当前阶段已确认数据/能力条件。缺参数或内容时保持阻塞，不使用任意默认值。 |
 | 测试操作 | 以已确认曲线参数分别准备封顶任务奖励、待领取池、10/20突破与新阶段上限场景，核对保存及自动结算；未实现前不执行。 |
-| 预期结果 | 特殊任务直接奖励的RPG经验超出当前阶段允许获得的部分进入待领取RPG经验池。不设人为储存上限，死亡不损失，持久化保存，无需再次转换，不能绕过突破，不能重复领取。无人工上限不等于已选定无限精度数据类型、物理存储容量或异常处置。阶段突破成功后自动结算待领取RPG经验；结算至新阶段等级上限即停止，剩余继续保留。大量经验不能跳过任何一次阶段突破。20突破只验证III权限/等级上限交接及结算边界，无需开发III内容。100级最终突破后待领取经验如何处理仍属终局待定规格，不新增等级。 |
+| 预期结果 | 特殊任务直接奖励的RPG经验超出当前阶段允许获得的部分进入待领取RPG经验池。不设人为储存上限，死亡不损失，持久化保存，无需再次转换，不能绕过突破，不能重复领取。无人工上限不等于已选定无限精度数据类型、物理存储容量或异常处置。阶段突破成功后自动结算待领取RPG经验；结算至新阶段等级上限即停止，剩余继续保留。大量经验不能跳过任何一次阶段突破。20突破只验证III权限/等级上限交接及结算边界，无需开发III内容。100级最终突破后待领取经验如何处理仍属终局待定规格，不新增等级。 V1.5共同边界：Boss/试炼完成不直接写阶段或最终突破；仅主动指定仪式成功结算才开阶/记录final；100仍需主动最终仪式且无101。具体未定规则仍阻塞，测试未执行。 |
 | 边界条件 | 任务奖励与转换边界分别处理 |
 | 异常情况 | 池及自动结算原则已确认；数据类型/容量及中断恢复仍未选技术方案，不得静默丢奖励。 |
 | 适用游玩阶段 | 建议：各阶封顶 |
@@ -906,9 +626,7 @@
 | 主归属领域 | LEVEL |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-LEVEL-007-01"></a>
-
-### TC-LEVEL-007-01
+## TC-LEVEL-007-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -932,9 +650,7 @@
 | 主归属领域 | LEVEL |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-RITUAL-001-01"></a>
-
-### TC-RITUAL-001-01
+## TC-RITUAL-001-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -958,9 +674,7 @@
 | 主归属领域 | RITUAL |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-RITUAL-002-01"></a>
-
-### TC-RITUAL-002-01
+## TC-RITUAL-002-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -984,9 +698,7 @@
 | 主归属领域 | RITUAL |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-RITUAL-003-01"></a>
-
-### TC-RITUAL-003-01
+## TC-RITUAL-003-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -1010,9 +722,7 @@
 | 主归属领域 | RITUAL |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-RITUAL-004-01"></a>
-
-### TC-RITUAL-004-01
+## TC-RITUAL-004-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -1036,9 +746,7 @@
 | 主归属领域 | RITUAL |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-RITUAL-005-01"></a>
-
-### TC-RITUAL-005-01
+## TC-RITUAL-005-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -1062,9 +770,7 @@
 | 主归属领域 | RITUAL |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-RITUAL-006-01"></a>
-
-### TC-RITUAL-006-01
+## TC-RITUAL-006-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -1088,9 +794,7 @@
 | 主归属领域 | RITUAL |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-RITUAL-007-01"></a>
-
-### TC-RITUAL-007-01
+## TC-RITUAL-007-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -1114,9 +818,7 @@
 | 主归属领域 | RITUAL |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-RITUAL-008-01"></a>
-
-### TC-RITUAL-008-01
+## TC-RITUAL-008-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -1140,9 +842,7 @@
 | 主归属领域 | RITUAL |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-RITUAL-009-01"></a>
-
-### TC-RITUAL-009-01
+## TC-RITUAL-009-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -1166,19 +866,17 @@
 | 主归属领域 | RITUAL |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-RITUAL-010-01"></a>
-
-### TC-RITUAL-010-01
+## TC-RITUAL-010-01
 
 | 字段 | 内容 |
 | --- | --- |
 | 关联功能需求编号 | RITUAL-010 |
 | 唯一测试编号 | TC-RITUAL-010-01 |
 | 测试目标 | 突破仪式执行的已确认规则验收草案 |
-| 设计依据 | 功能主记录 RITUAL-010；01_GameDesign/08_PlayerGrowth/PlayerGrowth.md:L16（突破）；00_ProjectManagement/DesignDecisions_P05-10.md（P05-10已批准规则） |
-| 前置条件 | 未来已具备相应功能与隔离测试副本；仅满足当前阶段已确认数据/能力条件。相关条件：数据：BOSS-002、BOSS-005、LEVEL-002；流程：BOSS-001。缺参数或内容时保持阻塞，不使用任意默认值。 |
-| 测试操作 | 1. 准备所需内容及前态记录。2. 取得本阶等级、资格、物品后执行突破仪式，逐项核对结果。3. 逐项比对预期并记录差异，当前不执行这些步骤。 |
-| 预期结果 | 普通突破仪式由玩家主动执行，条件全部满足时正常情况下必定成功，无随机失败。条件不足不得消耗关键物品或错误修改突破记录。第十阶100级后的最终试炼保留独立设计。仅成功突破时消耗对应关键物品；资格不随消耗删除，已完成突破永久记录。丢失关键物品不丢失个人资格，但仍需合法重新取得物品。成功后触发AD-04-03待领取自动结算。 |
+| 设计依据 | 功能主记录 RITUAL-010；01_GameDesign/08_PlayerGrowth/PlayerGrowth.md:L16（突破）；00_ProjectManagement/DesignDecisions_P05-10.md（P05-10已批准规则）；GDD V1.2/需求V1.5正式发布；P09-11-DC-01 |
+| 前置条件 | 按本阶段所选完整批准路线准备条件；Boss路线检查必要个人资格和指定物，非Boss不强加Boss或未配置材料。未来已具备相应功能与隔离测试副本；仅满足当前阶段已确认数据/能力条件。相关条件：数据：BOSS-002、BOSS-005、LEVEL-002；流程：BOSS-001。缺参数或内容时保持阻塞，不使用任意默认值。 |
+| 测试操作 | 1. 准备所需内容及前态记录。2. 满足本阶等级及所选完整路线实际条件后主动执行指定突破仪式（Boss路线须资格/指定物，其他路线不强加），逐项核对结果。3. 逐项比对预期并记录差异，当前不执行这些步骤。 |
+| 预期结果 | 普通突破仪式由玩家主动执行，条件全部满足时正常情况下必定成功，无随机失败。条件不足不得消耗关键物品或错误修改突破记录。第十阶100级最终试炼内容仍保留独立设计，试炼或最终条件完成只形成验证依据；玩家仍须主动执行指定最终突破仪式，服务端验证并成功结算后才记录永久最终突破，Boss死亡或试炼完成事件不得直接写入最终突破标记。仅成功突破时消耗所选完整路线实际配置的对应关键物品；未配置物品条件的路线不额外消耗材料；资格不随消耗删除，已完成突破永久记录。丢失关键物品不丢失个人资格；所选路线要求该物品时仍需合法重新取得。成功后触发AD-04-03待领取自动结算。 V1.5共同边界：Boss/试炼完成不直接写阶段或最终突破；仅主动指定仪式成功结算才开阶/记录final；100仍需主动最终仪式且无101。具体未定规则仍阻塞，测试未执行。 |
 | 边界条件 | 缺任一条件、条件齐全、最终100级分别检查 |
 | 异常情况 | 不能要求本次仪式已完成才允许执行自身 |
 | 适用游玩阶段 | 建议：各阶末 |
@@ -1192,9 +890,7 @@
 | 主归属领域 | RITUAL |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-RITUAL-011-01"></a>
-
-### TC-RITUAL-011-01
+## TC-RITUAL-011-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -1218,9 +914,7 @@
 | 主归属领域 | RITUAL |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-RITUAL-012-01"></a>
-
-### TC-RITUAL-012-01
+## TC-RITUAL-012-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -1244,9 +938,7 @@
 | 主归属领域 | RITUAL |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-ELEMENT-001-01"></a>
-
-### TC-ELEMENT-001-01
+## TC-ELEMENT-001-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -1270,9 +962,7 @@
 | 主归属领域 | ELEMENT |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-ELEMENT-002-01"></a>
-
-### TC-ELEMENT-002-01
+## TC-ELEMENT-002-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -1296,9 +986,7 @@
 | 主归属领域 | ELEMENT |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-ELEMENT-003-01"></a>
-
-### TC-ELEMENT-003-01
+## TC-ELEMENT-003-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -1322,9 +1010,7 @@
 | 主归属领域 | ELEMENT |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-ELEMENT-004-01"></a>
-
-### TC-ELEMENT-004-01
+## TC-ELEMENT-004-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -1348,9 +1034,7 @@
 | 主归属领域 | ELEMENT |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-ELEMENT-005-01"></a>
-
-### TC-ELEMENT-005-01
+## TC-ELEMENT-005-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -1374,9 +1058,7 @@
 | 主归属领域 | ELEMENT |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-ELEMENT-006-01"></a>
-
-### TC-ELEMENT-006-01
+## TC-ELEMENT-006-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -1400,9 +1082,7 @@
 | 主归属领域 | ELEMENT |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-ELEMENT-007-01"></a>
-
-### TC-ELEMENT-007-01
+## TC-ELEMENT-007-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -1426,9 +1106,7 @@
 | 主归属领域 | ELEMENT |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-ELEMENT-008-01"></a>
-
-### TC-ELEMENT-008-01
+## TC-ELEMENT-008-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -1452,9 +1130,7 @@
 | 主归属领域 | ELEMENT |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-ELEMENT-009-01"></a>
-
-### TC-ELEMENT-009-01
+## TC-ELEMENT-009-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -1478,9 +1154,7 @@
 | 主归属领域 | ELEMENT |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-ELEMENT-010-01"></a>
-
-### TC-ELEMENT-010-01
+## TC-ELEMENT-010-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -1504,9 +1178,7 @@
 | 主归属领域 | ELEMENT |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-ELEMENT-011-01"></a>
-
-### TC-ELEMENT-011-01
+## TC-ELEMENT-011-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -1530,9 +1202,7 @@
 | 主归属领域 | ELEMENT |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-ELEMENT-012-01"></a>
-
-### TC-ELEMENT-012-01
+## TC-ELEMENT-012-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -1556,9 +1226,7 @@
 | 主归属领域 | ELEMENT |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-CLASS-001-01"></a>
-
-### TC-CLASS-001-01
+## TC-CLASS-001-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -1582,9 +1250,7 @@
 | 主归属领域 | CLASS |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-CLASS-002-01"></a>
-
-### TC-CLASS-002-01
+## TC-CLASS-002-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -1608,9 +1274,7 @@
 | 主归属领域 | CLASS |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-CLASS-003-01"></a>
-
-### TC-CLASS-003-01
+## TC-CLASS-003-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -1634,9 +1298,7 @@
 | 主归属领域 | CLASS |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-CLASS-004-01"></a>
-
-### TC-CLASS-004-01
+## TC-CLASS-004-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -1660,9 +1322,7 @@
 | 主归属领域 | CLASS |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-CLASS-005-01"></a>
-
-### TC-CLASS-005-01
+## TC-CLASS-005-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -1686,9 +1346,7 @@
 | 主归属领域 | CLASS |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-CLASS-006-01"></a>
-
-### TC-CLASS-006-01
+## TC-CLASS-006-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -1712,9 +1370,7 @@
 | 主归属领域 | CLASS |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-CLASS-007-01"></a>
-
-### TC-CLASS-007-01
+## TC-CLASS-007-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -1738,9 +1394,7 @@
 | 主归属领域 | CLASS |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-CLASS-008-01"></a>
-
-### TC-CLASS-008-01
+## TC-CLASS-008-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -1764,9 +1418,7 @@
 | 主归属领域 | CLASS |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-SKILL-001-01"></a>
-
-### TC-SKILL-001-01
+## TC-SKILL-001-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -1790,9 +1442,7 @@
 | 主归属领域 | SKILL |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-SKILL-002-01"></a>
-
-### TC-SKILL-002-01
+## TC-SKILL-002-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -1816,9 +1466,7 @@
 | 主归属领域 | SKILL |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-SKILL-003-01"></a>
-
-### TC-SKILL-003-01
+## TC-SKILL-003-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -1842,9 +1490,7 @@
 | 主归属领域 | SKILL |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-SKILL-004-01"></a>
-
-### TC-SKILL-004-01
+## TC-SKILL-004-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -1868,9 +1514,7 @@
 | 主归属领域 | SKILL |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-SKILL-005-01"></a>
-
-### TC-SKILL-005-01
+## TC-SKILL-005-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -1894,9 +1538,7 @@
 | 主归属领域 | SKILL |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-SKILL-006-01"></a>
-
-### TC-SKILL-006-01
+## TC-SKILL-006-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -1920,9 +1562,7 @@
 | 主归属领域 | SKILL |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-MAGIC-001-01"></a>
-
-### TC-MAGIC-001-01
+## TC-MAGIC-001-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -1946,9 +1586,7 @@
 | 主归属领域 | MAGIC |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-MAGIC-002-01"></a>
-
-### TC-MAGIC-002-01
+## TC-MAGIC-002-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -1972,9 +1610,7 @@
 | 主归属领域 | MAGIC |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-MAGIC-003-01"></a>
-
-### TC-MAGIC-003-01
+## TC-MAGIC-003-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -1998,9 +1634,7 @@
 | 主归属领域 | MAGIC |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-MAGIC-004-01"></a>
-
-### TC-MAGIC-004-01
+## TC-MAGIC-004-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -2024,9 +1658,7 @@
 | 主归属领域 | MAGIC |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-MAGIC-005-01"></a>
-
-### TC-MAGIC-005-01
+## TC-MAGIC-005-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -2050,9 +1682,7 @@
 | 主归属领域 | MAGIC |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-MAGIC-006-01"></a>
-
-### TC-MAGIC-006-01
+## TC-MAGIC-006-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -2076,9 +1706,7 @@
 | 主归属领域 | MAGIC |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-MAGIC-007-01"></a>
-
-### TC-MAGIC-007-01
+## TC-MAGIC-007-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -2102,9 +1730,7 @@
 | 主归属领域 | MAGIC |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-SPELL-001-01"></a>
-
-### TC-SPELL-001-01
+## TC-SPELL-001-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -2128,9 +1754,7 @@
 | 主归属领域 | SPELL |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-SPELL-002-01"></a>
-
-### TC-SPELL-002-01
+## TC-SPELL-002-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -2154,9 +1778,7 @@
 | 主归属领域 | SPELL |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-SPELL-003-01"></a>
-
-### TC-SPELL-003-01
+## TC-SPELL-003-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -2180,9 +1802,7 @@
 | 主归属领域 | SPELL |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-SPELL-004-01"></a>
-
-### TC-SPELL-004-01
+## TC-SPELL-004-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -2206,9 +1826,7 @@
 | 主归属领域 | SPELL |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-SPELL-005-01"></a>
-
-### TC-SPELL-005-01
+## TC-SPELL-005-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -2232,9 +1850,7 @@
 | 主归属领域 | SPELL |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-SPELL-006-01"></a>
-
-### TC-SPELL-006-01
+## TC-SPELL-006-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -2258,9 +1874,7 @@
 | 主归属领域 | SPELL |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-SPELL-007-01"></a>
-
-### TC-SPELL-007-01
+## TC-SPELL-007-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -2284,9 +1898,7 @@
 | 主归属领域 | SPELL |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-SPELL-008-01"></a>
-
-### TC-SPELL-008-01
+## TC-SPELL-008-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -2310,9 +1922,7 @@
 | 主归属领域 | SPELL |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-SPELL-009-01"></a>
-
-### TC-SPELL-009-01
+## TC-SPELL-009-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -2336,9 +1946,7 @@
 | 主归属领域 | SPELL |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-SPELL-010-01"></a>
-
-### TC-SPELL-010-01
+## TC-SPELL-010-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -2362,9 +1970,7 @@
 | 主归属领域 | SPELL |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-SPELL-011-01"></a>
-
-### TC-SPELL-011-01
+## TC-SPELL-011-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -2388,9 +1994,7 @@
 | 主归属领域 | SPELL |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-SPELL-012-01"></a>
-
-### TC-SPELL-012-01
+## TC-SPELL-012-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -2414,9 +2018,7 @@
 | 主归属领域 | SPELL |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-SPELL-013-01"></a>
-
-### TC-SPELL-013-01
+## TC-SPELL-013-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -2440,9 +2042,7 @@
 | 主归属领域 | SPELL |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-SPELL-014-01"></a>
-
-### TC-SPELL-014-01
+## TC-SPELL-014-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -2466,9 +2066,7 @@
 | 主归属领域 | SPELL |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-SPELL-015-01"></a>
-
-### TC-SPELL-015-01
+## TC-SPELL-015-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -2492,9 +2090,7 @@
 | 主归属领域 | SPELL |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-SPELL-016-01"></a>
-
-### TC-SPELL-016-01
+## TC-SPELL-016-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -2518,9 +2114,7 @@
 | 主归属领域 | SPELL |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-SPELL-017-01"></a>
-
-### TC-SPELL-017-01
+## TC-SPELL-017-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -2544,9 +2138,7 @@
 | 主归属领域 | SPELL |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-SPELL-018-01"></a>
-
-### TC-SPELL-018-01
+## TC-SPELL-018-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -2570,9 +2162,7 @@
 | 主归属领域 | SPELL |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-RESEARCH-001-01"></a>
-
-### TC-RESEARCH-001-01
+## TC-RESEARCH-001-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -2596,9 +2186,7 @@
 | 主归属领域 | RESEARCH |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-RESEARCH-002-01"></a>
-
-### TC-RESEARCH-002-01
+## TC-RESEARCH-002-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -2622,9 +2210,7 @@
 | 主归属领域 | RESEARCH |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-RESEARCH-003-01"></a>
-
-### TC-RESEARCH-003-01
+## TC-RESEARCH-003-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -2648,9 +2234,7 @@
 | 主归属领域 | RESEARCH |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-RESEARCH-004-01"></a>
-
-### TC-RESEARCH-004-01
+## TC-RESEARCH-004-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -2674,9 +2258,7 @@
 | 主归属领域 | RESEARCH |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-RESEARCH-005-01"></a>
-
-### TC-RESEARCH-005-01
+## TC-RESEARCH-005-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -2700,9 +2282,7 @@
 | 主归属领域 | RESEARCH |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-RESEARCH-006-01"></a>
-
-### TC-RESEARCH-006-01
+## TC-RESEARCH-006-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -2726,9 +2306,7 @@
 | 主归属领域 | RESEARCH |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-RESEARCH-007-01"></a>
-
-### TC-RESEARCH-007-01
+## TC-RESEARCH-007-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -2752,9 +2330,7 @@
 | 主归属领域 | RESEARCH |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-RESEARCH-008-01"></a>
-
-### TC-RESEARCH-008-01
+## TC-RESEARCH-008-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -2778,9 +2354,7 @@
 | 主归属领域 | RESEARCH |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-RESEARCH-009-01"></a>
-
-### TC-RESEARCH-009-01
+## TC-RESEARCH-009-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -2804,9 +2378,7 @@
 | 主归属领域 | RESEARCH |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-RESEARCH-010-01"></a>
-
-### TC-RESEARCH-010-01
+## TC-RESEARCH-010-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -2830,9 +2402,7 @@
 | 主归属领域 | RESEARCH |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-RESEARCH-011-01"></a>
-
-### TC-RESEARCH-011-01
+## TC-RESEARCH-011-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -2856,9 +2426,7 @@
 | 主归属领域 | RESEARCH |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-RESEARCH-012-01"></a>
-
-### TC-RESEARCH-012-01
+## TC-RESEARCH-012-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -2882,9 +2450,7 @@
 | 主归属领域 | RESEARCH |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-RESEARCH-013-01"></a>
-
-### TC-RESEARCH-013-01
+## TC-RESEARCH-013-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -2908,9 +2474,7 @@
 | 主归属领域 | RESEARCH |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-RESEARCH-014-01"></a>
-
-### TC-RESEARCH-014-01
+## TC-RESEARCH-014-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -2934,9 +2498,7 @@
 | 主归属领域 | RESEARCH |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-RESEARCH-015-01"></a>
-
-### TC-RESEARCH-015-01
+## TC-RESEARCH-015-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -2960,9 +2522,7 @@
 | 主归属领域 | RESEARCH |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-CURSE-001-01"></a>
-
-### TC-CURSE-001-01
+## TC-CURSE-001-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -2986,9 +2546,7 @@
 | 主归属领域 | CURSE |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-CURSE-002-01"></a>
-
-### TC-CURSE-002-01
+## TC-CURSE-002-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -3012,9 +2570,7 @@
 | 主归属领域 | CURSE |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-CURSE-003-01"></a>
-
-### TC-CURSE-003-01
+## TC-CURSE-003-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -3038,9 +2594,7 @@
 | 主归属领域 | CURSE |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-CURSE-004-01"></a>
-
-### TC-CURSE-004-01
+## TC-CURSE-004-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -3064,9 +2618,7 @@
 | 主归属领域 | CURSE |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-CURSE-005-01"></a>
-
-### TC-CURSE-005-01
+## TC-CURSE-005-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -3090,9 +2642,7 @@
 | 主归属领域 | CURSE |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-CURSE-006-01"></a>
-
-### TC-CURSE-006-01
+## TC-CURSE-006-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -3116,9 +2666,7 @@
 | 主归属领域 | CURSE |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-CURSE-007-01"></a>
-
-### TC-CURSE-007-01
+## TC-CURSE-007-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -3142,9 +2690,7 @@
 | 主归属领域 | CURSE |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-CURSE-008-01"></a>
-
-### TC-CURSE-008-01
+## TC-CURSE-008-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -3168,9 +2714,7 @@
 | 主归属领域 | CURSE |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-CURSE-009-01"></a>
-
-### TC-CURSE-009-01
+## TC-CURSE-009-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -3194,9 +2738,7 @@
 | 主归属领域 | CURSE |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-CURSE-010-01"></a>
-
-### TC-CURSE-010-01
+## TC-CURSE-010-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -3220,9 +2762,7 @@
 | 主归属领域 | CURSE |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-CURSE-011-01"></a>
-
-### TC-CURSE-011-01
+## TC-CURSE-011-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -3246,9 +2786,7 @@
 | 主归属领域 | CURSE |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-CURSE-012-01"></a>
-
-### TC-CURSE-012-01
+## TC-CURSE-012-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -3272,9 +2810,7 @@
 | 主归属领域 | CURSE |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-CURSE-013-01"></a>
-
-### TC-CURSE-013-01
+## TC-CURSE-013-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -3298,9 +2834,7 @@
 | 主归属领域 | CURSE |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-CONTRACT-001-01"></a>
-
-### TC-CONTRACT-001-01
+## TC-CONTRACT-001-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -3324,9 +2858,7 @@
 | 主归属领域 | CONTRACT |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-CONTRACT-002-01"></a>
-
-### TC-CONTRACT-002-01
+## TC-CONTRACT-002-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -3350,9 +2882,7 @@
 | 主归属领域 | CONTRACT |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-CONTRACT-003-01"></a>
-
-### TC-CONTRACT-003-01
+## TC-CONTRACT-003-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -3376,9 +2906,7 @@
 | 主归属领域 | CONTRACT |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-CONTRACT-004-01"></a>
-
-### TC-CONTRACT-004-01
+## TC-CONTRACT-004-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -3402,9 +2930,7 @@
 | 主归属领域 | CONTRACT |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-CONTRACT-005-01"></a>
-
-### TC-CONTRACT-005-01
+## TC-CONTRACT-005-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -3428,9 +2954,7 @@
 | 主归属领域 | CONTRACT |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-CONTRACT-006-01"></a>
-
-### TC-CONTRACT-006-01
+## TC-CONTRACT-006-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -3454,9 +2978,7 @@
 | 主归属领域 | CONTRACT |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-CONTRACT-007-01"></a>
-
-### TC-CONTRACT-007-01
+## TC-CONTRACT-007-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -3480,9 +3002,7 @@
 | 主归属领域 | CONTRACT |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-CONTRACT-008-01"></a>
-
-### TC-CONTRACT-008-01
+## TC-CONTRACT-008-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -3506,9 +3026,7 @@
 | 主归属领域 | CONTRACT |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-CONTRACT-009-01"></a>
-
-### TC-CONTRACT-009-01
+## TC-CONTRACT-009-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -3532,9 +3050,7 @@
 | 主归属领域 | CONTRACT |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-CONTRACT-010-01"></a>
-
-### TC-CONTRACT-010-01
+## TC-CONTRACT-010-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -3558,9 +3074,7 @@
 | 主归属领域 | CONTRACT |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-CONTRACT-011-01"></a>
-
-### TC-CONTRACT-011-01
+## TC-CONTRACT-011-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -3584,9 +3098,7 @@
 | 主归属领域 | CONTRACT |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-CONTRACT-012-01"></a>
-
-### TC-CONTRACT-012-01
+## TC-CONTRACT-012-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -3610,9 +3122,7 @@
 | 主归属领域 | CONTRACT |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-CONTRACT-013-01"></a>
-
-### TC-CONTRACT-013-01
+## TC-CONTRACT-013-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -3636,9 +3146,7 @@
 | 主归属领域 | CONTRACT |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-CONTRACT-014-01"></a>
-
-### TC-CONTRACT-014-01
+## TC-CONTRACT-014-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -3662,9 +3170,7 @@
 | 主归属领域 | CONTRACT |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-CONTRACT-015-01"></a>
-
-### TC-CONTRACT-015-01
+## TC-CONTRACT-015-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -3688,9 +3194,7 @@
 | 主归属领域 | CONTRACT |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-COMBAT-001-01"></a>
-
-### TC-COMBAT-001-01
+## TC-COMBAT-001-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -3714,9 +3218,7 @@
 | 主归属领域 | COMBAT |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-COMBAT-002-01"></a>
-
-### TC-COMBAT-002-01
+## TC-COMBAT-002-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -3740,9 +3242,7 @@
 | 主归属领域 | COMBAT |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-COMBAT-003-01"></a>
-
-### TC-COMBAT-003-01
+## TC-COMBAT-003-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -3766,9 +3266,7 @@
 | 主归属领域 | COMBAT |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-COMBAT-004-01"></a>
-
-### TC-COMBAT-004-01
+## TC-COMBAT-004-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -3792,9 +3290,7 @@
 | 主归属领域 | COMBAT |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-COMBAT-005-01"></a>
-
-### TC-COMBAT-005-01
+## TC-COMBAT-005-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -3818,9 +3314,7 @@
 | 主归属领域 | COMBAT |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-COMBAT-006-01"></a>
-
-### TC-COMBAT-006-01
+## TC-COMBAT-006-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -3844,9 +3338,7 @@
 | 主归属领域 | COMBAT |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-COMBAT-007-01"></a>
-
-### TC-COMBAT-007-01
+## TC-COMBAT-007-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -3870,9 +3362,7 @@
 | 主归属领域 | COMBAT |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-COMBAT-008-01"></a>
-
-### TC-COMBAT-008-01
+## TC-COMBAT-008-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -3896,9 +3386,7 @@
 | 主归属领域 | COMBAT |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-COMBAT-009-01"></a>
-
-### TC-COMBAT-009-01
+## TC-COMBAT-009-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -3922,9 +3410,7 @@
 | 主归属领域 | COMBAT |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-COMBAT-010-01"></a>
-
-### TC-COMBAT-010-01
+## TC-COMBAT-010-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -3948,9 +3434,7 @@
 | 主归属领域 | COMBAT |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-EQUIP-001-01"></a>
-
-### TC-EQUIP-001-01
+## TC-EQUIP-001-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -3974,9 +3458,7 @@
 | 主归属领域 | EQUIP |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-EQUIP-002-01"></a>
-
-### TC-EQUIP-002-01
+## TC-EQUIP-002-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -4000,9 +3482,7 @@
 | 主归属领域 | EQUIP |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-EQUIP-003-01"></a>
-
-### TC-EQUIP-003-01
+## TC-EQUIP-003-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -4026,9 +3506,7 @@
 | 主归属领域 | EQUIP |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-EQUIP-004-01"></a>
-
-### TC-EQUIP-004-01
+## TC-EQUIP-004-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -4052,9 +3530,7 @@
 | 主归属领域 | EQUIP |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-EQUIP-005-01"></a>
-
-### TC-EQUIP-005-01
+## TC-EQUIP-005-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -4078,9 +3554,7 @@
 | 主归属领域 | EQUIP |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-EQUIP-006-01"></a>
-
-### TC-EQUIP-006-01
+## TC-EQUIP-006-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -4104,9 +3578,7 @@
 | 主归属领域 | EQUIP |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-EQUIP-007-01"></a>
-
-### TC-EQUIP-007-01
+## TC-EQUIP-007-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -4130,9 +3602,7 @@
 | 主归属领域 | EQUIP |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-EQUIP-008-01"></a>
-
-### TC-EQUIP-008-01
+## TC-EQUIP-008-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -4156,9 +3626,7 @@
 | 主归属领域 | EQUIP |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-EQUIP-009-01"></a>
-
-### TC-EQUIP-009-01
+## TC-EQUIP-009-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -4182,9 +3650,7 @@
 | 主归属领域 | EQUIP |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-WORLD-001-01"></a>
-
-### TC-WORLD-001-01
+## TC-WORLD-001-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -4208,9 +3674,7 @@
 | 主归属领域 | WORLD |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-WORLD-002-01"></a>
-
-### TC-WORLD-002-01
+## TC-WORLD-002-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -4234,9 +3698,7 @@
 | 主归属领域 | WORLD |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-WORLD-003-01"></a>
-
-### TC-WORLD-003-01
+## TC-WORLD-003-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -4260,9 +3722,7 @@
 | 主归属领域 | WORLD |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-WORLD-004-01"></a>
-
-### TC-WORLD-004-01
+## TC-WORLD-004-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -4286,9 +3746,7 @@
 | 主归属领域 | WORLD |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-WORLD-005-01"></a>
-
-### TC-WORLD-005-01
+## TC-WORLD-005-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -4312,9 +3770,7 @@
 | 主归属领域 | WORLD |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-WORLD-006-01"></a>
-
-### TC-WORLD-006-01
+## TC-WORLD-006-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -4338,9 +3794,7 @@
 | 主归属领域 | WORLD |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-WORLD-007-01"></a>
-
-### TC-WORLD-007-01
+## TC-WORLD-007-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -4364,9 +3818,7 @@
 | 主归属领域 | WORLD |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-WORLD-008-01"></a>
-
-### TC-WORLD-008-01
+## TC-WORLD-008-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -4390,9 +3842,7 @@
 | 主归属领域 | WORLD |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-WORLD-009-01"></a>
-
-### TC-WORLD-009-01
+## TC-WORLD-009-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -4416,9 +3866,7 @@
 | 主归属领域 | WORLD |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-WORLD-010-01"></a>
-
-### TC-WORLD-010-01
+## TC-WORLD-010-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -4442,9 +3890,7 @@
 | 主归属领域 | WORLD |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-WORLD-011-01"></a>
-
-### TC-WORLD-011-01
+## TC-WORLD-011-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -4468,9 +3914,7 @@
 | 主归属领域 | WORLD |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-WORLD-012-01"></a>
-
-### TC-WORLD-012-01
+## TC-WORLD-012-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -4494,9 +3938,7 @@
 | 主归属领域 | WORLD |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-WORLD-013-01"></a>
-
-### TC-WORLD-013-01
+## TC-WORLD-013-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -4520,9 +3962,7 @@
 | 主归属领域 | WORLD |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-WORLD-014-01"></a>
-
-### TC-WORLD-014-01
+## TC-WORLD-014-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -4546,9 +3986,7 @@
 | 主归属领域 | WORLD |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-WORLD-015-01"></a>
-
-### TC-WORLD-015-01
+## TC-WORLD-015-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -4572,9 +4010,7 @@
 | 主归属领域 | WORLD |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-WORLD-016-01"></a>
-
-### TC-WORLD-016-01
+## TC-WORLD-016-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -4598,9 +4034,7 @@
 | 主归属领域 | WORLD |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-WORLD-017-01"></a>
-
-### TC-WORLD-017-01
+## TC-WORLD-017-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -4624,9 +4058,7 @@
 | 主归属领域 | WORLD |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-WORLD-018-01"></a>
-
-### TC-WORLD-018-01
+## TC-WORLD-018-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -4650,9 +4082,7 @@
 | 主归属领域 | WORLD |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-WORLD-019-01"></a>
-
-### TC-WORLD-019-01
+## TC-WORLD-019-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -4676,9 +4106,7 @@
 | 主归属领域 | WORLD |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-WORLD-020-01"></a>
-
-### TC-WORLD-020-01
+## TC-WORLD-020-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -4702,21 +4130,19 @@
 | 主归属领域 | WORLD |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-BOSS-001-01"></a>
-
-### TC-BOSS-001-01
+## TC-BOSS-001-01
 
 | 字段 | 内容 |
 | --- | --- |
 | 关联功能需求编号 | BOSS-001 |
 | 唯一测试编号 | TC-BOSS-001-01 |
 | 测试目标 | 阶段突破资格汇总的已确认规则验收草案 |
-| 设计依据 | 功能主记录 BOSS-001；01_GameDesign/08_PlayerGrowth/PlayerGrowth.md:L16（突破）；00_ProjectManagement/DesignDecisions_P05-10.md（P05-10已批准规则） |
-| 前置条件 | 未来已具备相应功能与隔离测试副本；仅满足当前阶段已确认数据/能力条件。相关条件：数据：BOSS-002、BOSS-005；功能：LEVEL-002；流程：RITUAL-010；约束：CORE-002、CORE-003、CORE-004。缺参数或内容时保持阻塞，不使用任意默认值。 |
-| 测试操作 | 1. 准备所需内容及前态记录。2. 分别准备封顶、有效资格、必要物品，再完成仪式核对下一阶。3. 逐项比对预期并记录差异，当前不执行这些步骤。 |
-| 预期结果 | 普通突破同时要求当前阶段封顶、个人有效挑战资格、对应关键物品或等价任务凭证、玩家主动执行指定仪式。Boss与等价特殊任务是两条可选路线；允许提前挑战，资格永久保存。交易/赠送/持有物品不能替代个人资格。 |
-| 边界条件 | 四条件区分进入仪式与仪式完成，不反作同一流程先决 |
-| 异常情况 | 缺一条件不能突破，物品来源不能锁在下一阶 |
+| 设计依据 | 功能主记录 BOSS-001；01_GameDesign/08_PlayerGrowth/PlayerGrowth.md:L16（突破）；00_ProjectManagement/DesignDecisions_P05-10.md（P05-10已批准规则）；GDD V1.2/需求V1.5正式发布；P09-11-DC-01 |
+| 前置条件 | 按本阶段所选完整批准路线准备条件；Boss路线检查必要个人资格和指定物，非Boss不强加Boss或未配置材料。未来已具备相应功能与隔离测试副本；仅满足当前阶段已确认数据/能力条件。相关条件：数据：BOSS-002、BOSS-005；功能：LEVEL-002；流程：RITUAL-010；约束：CORE-002、CORE-003、CORE-004。缺参数或内容时保持阻塞，不使用任意默认值。 |
+| 测试操作 | 1. 准备所需内容及前态记录。2. 分别准备封顶及所选路线实际要求的资格/物品或其他批准条件，再主动完成指定仪式核对下一阶。3. 逐项比对预期并记录差异，当前不执行这些步骤。 |
+| 预期结果 | 阶段突破要求当前阶段封顶、玩家主动执行指定仪式，并完整满足所选已批准路线的实际条件；Boss路线须对应个人可信挑战资格及指定Boss突破掉落物；非Boss路线不要求Boss资格或Boss掉落物，未配置物品条件的路线不额外消耗材料。Boss与等价特殊任务路线继续保留，也允许已批准的基础、材料或综合条件等独立路线，统一以AND/OR条件模型验证其中一条完整路线，不跨路线拼接条件；允许提前挑战，个人资格永久保存。配置个人挑战资格条件的路线中，交易/赠送/持有物品不能替代必要的个人资格；物品必须本人掉落及交易转移限制仍待确认。 V1.5共同边界：Boss/试炼完成不直接写阶段或最终突破；仅主动指定仪式成功结算才开阶/记录final；100仍需主动最终仪式且无101。具体未定规则仍阻塞，测试未执行。 |
+| 边界条件 | 所选路线的实际条件区分进入仪式与仪式完成，不反作同一流程先决；Boss资格/物品只对配置它们的路线适用 |
+| 异常情况 | 缺少所选路线任一实际必要条件不能突破；配置物品时来源不能锁在下一阶；无物品路线不额外耗物 |
 | 适用游玩阶段 | 建议：各阶末 |
 | 单人或多人适用范围 | 单人及合作多人 |
 | 验证方式 | 未来使用隔离存档/可复核快照进行场景验证，结合设计条件审查；本轮不运行游戏 |
@@ -4728,19 +4154,17 @@
 | 主归属领域 | BOSS |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-BOSS-002-01"></a>
-
-### TC-BOSS-002-01
+## TC-BOSS-002-01
 
 | 字段 | 内容 |
 | --- | --- |
 | 关联功能需求编号 | BOSS-002 |
 | 唯一测试编号 | TC-BOSS-002-01 |
 | 测试目标 | 指定挑战与资格记录的已确认规则验收草案 |
-| 设计依据 | 功能主记录 BOSS-002；01_GameDesign/08_PlayerGrowth/PlayerGrowth.md:L16（突破）；00_ProjectManagement/DesignDecisions_P05-10.md（P05-10已批准规则） |
-| 前置条件 | 未来已具备相应功能与隔离测试副本；仅满足当前阶段已确认数据/能力条件。相关条件：数据：PLAYER-002；流程：BOSS-005；条件：BOSS-003。缺参数或内容时保持阻塞，不使用任意默认值。 |
+| 设计依据 | 功能主记录 BOSS-002；01_GameDesign/08_PlayerGrowth/PlayerGrowth.md:L16（突破）；00_ProjectManagement/DesignDecisions_P05-10.md（P05-10已批准规则）；GDD V1.2/需求V1.5正式发布；P09-11-DC-01 |
+| 前置条件 | 按本阶段所选完整批准路线准备条件；Boss路线检查必要个人资格和指定物，非Boss不强加Boss或未配置材料。未来已具备相应功能与隔离测试副本；仅满足当前阶段已确认数据/能力条件。相关条件：数据：PLAYER-002；流程：BOSS-005；条件：BOSS-003。缺参数或内容时保持阻塞，不使用任意默认值。 |
 | 测试操作 | 1. 准备所需内容及前态记录。2. 完成已有有效Boss或同难度任务后读取个人资格。3. 逐项比对预期并记录差异，当前不执行这些步骤。 |
-| 预期结果 | Boss挑战或等价特殊任务授予个人有效挑战资格，允许提前完成且永久保存；交易或赠送关键物品不能代替个人资格。 |
+| 预期结果 | Boss挑战或等价特殊任务授予个人有效挑战资格，允许提前完成且永久保存；交易或赠送关键物品不能代替个人资格。 V1.5共同边界：Boss/试炼完成不直接写阶段或最终突破；仅主动指定仪式成功结算才开阶/记录final；100仍需主动最终仪式且无101。具体未定规则仍阻塞，测试未执行。 |
 | 边界条件 | 允许低于封顶时提前完成并留记录 |
 | 异常情况 | 经验增长不能代替挑战，未参战资格算法留确认 |
 | 适用游玩阶段 | 建议：各阶末 |
@@ -4754,19 +4178,17 @@
 | 主归属领域 | BOSS |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-BOSS-003-01"></a>
-
-### TC-BOSS-003-01
+## TC-BOSS-003-01
 
 | 字段 | 内容 |
 | --- | --- |
 | 关联功能需求编号 | BOSS-003 |
 | 唯一测试编号 | TC-BOSS-003-01 |
 | 测试目标 | 等难度替代挑战的已确认规则验收草案 |
-| 设计依据 | 功能主记录 BOSS-003；01_GameDesign/08_PlayerGrowth/PlayerGrowth.md:L16（突破）；00_ProjectManagement/DesignDecisions_P05-10.md（P05-10已批准规则） |
-| 前置条件 | 未来已具备相应功能与隔离测试副本；仅满足当前阶段已确认数据/能力条件。相关条件：流程：BOSS-002。缺参数或内容时保持阻塞，不使用任意默认值。 |
+| 设计依据 | 功能主记录 BOSS-003；01_GameDesign/08_PlayerGrowth/PlayerGrowth.md:L16（突破）；00_ProjectManagement/DesignDecisions_P05-10.md（P05-10已批准规则）；GDD V1.2/需求V1.5正式发布；P09-11-DC-01 |
+| 前置条件 | 按本阶段所选完整批准路线准备条件；Boss路线检查必要个人资格和指定物，非Boss不强加Boss或未配置材料。未来已具备相应功能与隔离测试副本；仅满足当前阶段已确认数据/能力条件。相关条件：流程：BOSS-002。缺参数或内容时保持阻塞，不使用任意默认值。 |
 | 测试操作 | 1. 准备所需内容及前态记录。2. 分别仅走指定Boss和同难度任务，核对同阶段资格。3. 逐项比对预期并记录差异，当前不执行这些步骤。 |
-| 预期结果 | 保留Boss与等价特殊任务两条普通突破路线；任务路线按其规则提供对应凭证，不强制使用Boss随机掉落机制。 |
+| 预期结果 | 保留Boss与等价特殊任务两类独立突破路线，并支持已批准的基础、材料或综合条件路线；不默认所有阶段具有Boss前置或统一材料要求，替代路线必须完整满足其中一条；任务路线按其规则提供对应凭证，不强制使用Boss随机掉落机制。 V1.5共同边界：Boss/试炼完成不直接写阶段或最终突破；仅主动指定仪式成功结算才开阶/记录final；100仍需主动最终仪式且无101。具体未定规则仍阻塞，测试未执行。 |
 | 边界条件 | OR不是两个都完成；单人可以完成核心 |
 | 异常情况 | 替代难度/条件未给齐时不虚构任务 |
 | 适用游玩阶段 | 建议：各阶末 |
@@ -4780,19 +4202,17 @@
 | 主归属领域 | BOSS |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-BOSS-004-01"></a>
-
-### TC-BOSS-004-01
+## TC-BOSS-004-01
 
 | 字段 | 内容 |
 | --- | --- |
 | 关联功能需求编号 | BOSS-004 |
 | 唯一测试编号 | TC-BOSS-004-01 |
 | 测试目标 | 提前完成挑战保留的已确认规则验收草案 |
-| 设计依据 | 功能主记录 BOSS-004；01_GameDesign/08_PlayerGrowth/PlayerGrowth.md:L16（突破）；00_ProjectManagement/DesignDecisions_P05-10.md（P05-10已批准规则） |
-| 前置条件 | 未来已具备相应功能与隔离测试副本；仅满足当前阶段已确认数据/能力条件。相关条件：数据：PLAYER-002；约束：BOSS-002。缺参数或内容时保持阻塞，不使用任意默认值。 |
+| 设计依据 | 功能主记录 BOSS-004；01_GameDesign/08_PlayerGrowth/PlayerGrowth.md:L16（突破）；00_ProjectManagement/DesignDecisions_P05-10.md（P05-10已批准规则）；GDD V1.2/需求V1.5正式发布；P09-11-DC-01 |
+| 前置条件 | 按本阶段所选完整批准路线准备条件；Boss路线检查必要个人资格和指定物，非Boss不强加Boss或未配置材料。未来已具备相应功能与隔离测试副本；仅满足当前阶段已确认数据/能力条件。相关条件：数据：PLAYER-002；约束：BOSS-002。缺参数或内容时保持阻塞，不使用任意默认值。 |
 | 测试操作 | 1. 准备所需内容及前态记录。2. 提前完成挑战，升级到封顶后读取资格并尝试突破。3. 逐项比对预期并记录差异，当前不执行这些步骤。 |
-| 预期结果 | 允许提前完成挑战；个人有效资格永久保存，死亡、重新进入游戏、关键物品丢失或成功突破消耗物品均不删除有效资格及已有突破记录。 |
+| 预期结果 | 允许提前完成挑战；个人有效资格永久保存，死亡、重新进入游戏、关键物品丢失或成功突破消耗物品均不删除有效资格及已有突破记录。 V1.5共同边界：Boss/试炼完成不直接写阶段或最终突破；仅主动指定仪式成功结算才开阶/记录final；100仍需主动最终仪式且无101。具体未定规则仍阻塞，测试未执行。 |
 | 边界条件 | 不因当时未到封顶要求重打 |
 | 异常情况 | 重进/重连不得清除已有效取得资格 |
 | 适用游玩阶段 | 建议：全程 |
@@ -4806,19 +4226,17 @@
 | 主归属领域 | BOSS |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-BOSS-005-01"></a>
-
-### TC-BOSS-005-01
+## TC-BOSS-005-01
 
 | 字段 | 内容 |
 | --- | --- |
 | 关联功能需求编号 | BOSS-005 |
 | 唯一测试编号 | TC-BOSS-005-01 |
 | 测试目标 | 关键成长奖励保底的已确认规则验收草案 |
-| 设计依据 | 功能主记录 BOSS-005；01_GameDesign/08_PlayerGrowth/PlayerGrowth.md:L16（突破）；00_ProjectManagement/DesignDecisions_P05-10.md（P05-10已批准规则） |
-| 前置条件 | 未来已具备相应功能与隔离测试副本；仅满足当前阶段已确认数据/能力条件。相关条件：流程：BOSS-002。缺参数或内容时保持阻塞，不使用任意默认值。 |
+| 设计依据 | 功能主记录 BOSS-005；01_GameDesign/08_PlayerGrowth/PlayerGrowth.md:L16（突破）；00_ProjectManagement/DesignDecisions_P05-10.md（P05-10已批准规则）；GDD V1.2/需求V1.5正式发布；P09-11-DC-01 |
+| 前置条件 | 按本阶段所选完整批准路线准备条件；Boss路线检查必要个人资格和指定物，非Boss不强加Boss或未配置材料。未来已具备相应功能与隔离测试副本；仅满足当前阶段已确认数据/能力条件。相关条件：流程：BOSS-002。缺参数或内容时保持阻塞，不使用任意默认值。 |
 | 测试操作 | 1. 准备所需内容及前态记录。2. 按已确认保底机制完成有效挑战，跟踪必要奖励可取得性。3. 逐项比对预期并记录差异，当前不执行这些步骤。 |
-| 预期结果 | Boss突破关键物品保留随机掉落；连续符合有效奖励条件但未获得时概率递增并最终保底。基础概率、递增、次数、记录归属和重置规则待对应奖励系统设计确认。等价任务凭证按任务路线提供，不强制套用Boss随机机制。仅成功突破时消耗对应关键物品；资格不随消耗删除，已完成突破永久记录。丢失关键物品不丢失个人资格，但仍需合法重新取得物品。 |
+| 预期结果 | Boss突破关键物品保留随机掉落；连续符合有效奖励条件但未获得时概率递增并最终保底。基础概率、递增、次数、记录归属和重置规则待对应奖励系统设计确认。等价任务凭证按任务路线提供，不强制套用Boss随机机制。仅成功突破时消耗所选完整路线实际配置的对应关键物品；未配置物品条件的路线不额外消耗材料；资格不随消耗删除，已完成突破永久记录。丢失关键物品不丢失个人资格；所选路线要求该物品时仍需合法重新取得。 V1.5共同边界：Boss/试炼完成不直接写阶段或最终突破；仅主动指定仪式成功结算才开阶/记录final；100仍需主动最终仪式且无101。具体未定规则仍阻塞，测试未执行。 |
 | 边界条件 | 保底形式和次数待定，不默认每次首杀必直接掉物品 |
 | 异常情况 | 不能无限随机缺关键物品，普通掉落另判 |
 | 适用游玩阶段 | 建议：各阶末 |
@@ -4832,19 +4250,17 @@
 | 主归属领域 | BOSS |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-BOSS-006-01"></a>
-
-### TC-BOSS-006-01
+## TC-BOSS-006-01
 
 | 字段 | 内容 |
 | --- | --- |
 | 关联功能需求编号 | BOSS-006 |
 | 唯一测试编号 | TC-BOSS-006-01 |
 | 测试目标 | 百级最终突破的功能条件草案 |
-| 设计依据 | 功能主记录 BOSS-006；02_ProgressionDesign/ProgressionDesign.md:L53（X：本源超越） |
-| 前置条件 | 未来已具备相应功能与隔离测试副本；仅满足当前阶段已确认数据/能力条件。相关条件：数据：BOSS-005；功能：BOSS-002、LEVEL-002；流程：RITUAL-010；约束：CORE-003。缺参数或内容时保持阻塞，不使用任意默认值。 |
+| 设计依据 | 功能主记录 BOSS-006；02_ProgressionDesign/ProgressionDesign.md:L53（X：本源超越）；GDD V1.2/需求V1.5正式发布；P09-11-DC-01 |
+| 前置条件 | 按本阶段所选完整批准路线准备条件；Boss路线检查必要个人资格和指定物，非Boss不强加Boss或未配置材料。未来已具备相应功能与隔离测试副本；仅满足当前阶段已确认数据/能力条件。相关条件：数据：BOSS-005；功能：BOSS-002、LEVEL-002；流程：RITUAL-010；约束：CORE-003。缺参数或内容时保持阻塞，不使用任意默认值。 |
 | 测试操作 | 1. 准备所需内容及前态记录。2. 100级完成已有最终试炼和仪式，读取等级与终局状态。3. 逐项比对预期并记录差异，当前不执行这些步骤。 |
-| 预期结果 | 完成最终试炼后等级仍为100，未精通全部元素或四法则不被自动拒绝。 |
+| 预期结果 | 完成最终试炼后等级仍为100，未精通全部元素或四法则不被自动拒绝。 V1.5共同边界：Boss/试炼完成不直接写阶段或最终突破；仅主动指定仪式成功结算才开阶/记录final；100仍需主动最终仪式且无101。具体未定规则仍阻塞，测试未执行。 |
 | 边界条件 | 不增加基础等级，不强制全收集或全系统毕业 |
 | 异常情况 | 不能生成101级或要求完成所有主线 |
 | 适用游玩阶段 | 建议：X末 |
@@ -4858,9 +4274,7 @@
 | 主归属领域 | BOSS |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-BOSS-007-01"></a>
-
-### TC-BOSS-007-01
+## TC-BOSS-007-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -4884,9 +4298,7 @@
 | 主归属领域 | BOSS |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-BOSS-008-01"></a>
-
-### TC-BOSS-008-01
+## TC-BOSS-008-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -4910,9 +4322,7 @@
 | 主归属领域 | BOSS |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-BOSS-009-01"></a>
-
-### TC-BOSS-009-01
+## TC-BOSS-009-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -4936,9 +4346,7 @@
 | 主归属领域 | BOSS |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-BOSS-010-01"></a>
-
-### TC-BOSS-010-01
+## TC-BOSS-010-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -4962,9 +4370,7 @@
 | 主归属领域 | BOSS |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-MULTI-001-01"></a>
-
-### TC-MULTI-001-01
+## TC-MULTI-001-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -4988,9 +4394,7 @@
 | 主归属领域 | MULTI |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-MULTI-002-01"></a>
-
-### TC-MULTI-002-01
+## TC-MULTI-002-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -5014,9 +4418,7 @@
 | 主归属领域 | MULTI |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-MULTI-003-01"></a>
-
-### TC-MULTI-003-01
+## TC-MULTI-003-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -5040,9 +4442,7 @@
 | 主归属领域 | MULTI |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-MULTI-004-01"></a>
-
-### TC-MULTI-004-01
+## TC-MULTI-004-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -5066,9 +4466,7 @@
 | 主归属领域 | MULTI |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-MULTI-005-01"></a>
-
-### TC-MULTI-005-01
+## TC-MULTI-005-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -5092,9 +4490,7 @@
 | 主归属领域 | MULTI |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-MULTI-006-01"></a>
-
-### TC-MULTI-006-01
+## TC-MULTI-006-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -5118,9 +4514,7 @@
 | 主归属领域 | MULTI |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-MULTI-007-01"></a>
-
-### TC-MULTI-007-01
+## TC-MULTI-007-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -5144,9 +4538,7 @@
 | 主归属领域 | MULTI |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-MULTI-008-01"></a>
-
-### TC-MULTI-008-01
+## TC-MULTI-008-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -5170,9 +4562,7 @@
 | 主归属领域 | MULTI |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-MULTI-009-01"></a>
-
-### TC-MULTI-009-01
+## TC-MULTI-009-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -5196,9 +4586,7 @@
 | 主归属领域 | MULTI |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-MULTI-010-01"></a>
-
-### TC-MULTI-010-01
+## TC-MULTI-010-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -5222,9 +4610,7 @@
 | 主归属领域 | MULTI |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-MULTI-011-01"></a>
-
-### TC-MULTI-011-01
+## TC-MULTI-011-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -5248,9 +4634,7 @@
 | 主归属领域 | MULTI |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-PLAYER-002-02"></a>
-
-### TC-PLAYER-002-02
+## TC-PLAYER-002-02
 
 | 字段 | 内容 |
 | --- | --- |
@@ -5274,9 +4658,7 @@
 | 主归属领域 | PLAYER |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-PLAYER-003-02"></a>
-
-### TC-PLAYER-003-02
+## TC-PLAYER-003-02
 
 | 字段 | 内容 |
 | --- | --- |
@@ -5300,9 +4682,7 @@
 | 主归属领域 | PLAYER |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-LEVEL-001-02"></a>
-
-### TC-LEVEL-001-02
+## TC-LEVEL-001-02
 
 | 字段 | 内容 |
 | --- | --- |
@@ -5326,19 +4706,17 @@
 | 主归属领域 | LEVEL |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-LEVEL-002-02"></a>
-
-### TC-LEVEL-002-02
+## TC-LEVEL-002-02
 
 | 字段 | 内容 |
 | --- | --- |
 | 关联功能需求编号 | LEVEL-002 |
 | 唯一测试编号 | TC-LEVEL-002-02 |
 | 测试目标 | 阶段上限相邻边界 |
-| 设计依据 | 功能主记录 LEVEL-002；01_GameDesign/08_PlayerGrowth/PlayerGrowth.md:L13（RPG经验）；00_ProjectManagement/DesignDecisions_P05-10.md（P05-10已批准规则） |
-| 前置条件 | 未来已具备相应功能与隔离测试副本；仅满足当前阶段已确认数据/能力条件。缺参数或内容时保持阻塞，不使用任意默认值。 |
+| 设计依据 | 功能主记录 LEVEL-002；01_GameDesign/08_PlayerGrowth/PlayerGrowth.md:L13（RPG经验）；00_ProjectManagement/DesignDecisions_P05-10.md（P05-10已批准规则）；GDD V1.2/需求V1.5正式发布；P09-11-DC-01 |
+| 前置条件 | 按本阶段所选完整批准路线准备条件；Boss路线检查必要个人资格和指定物，非Boss不强加Boss或未配置材料。未来已具备相应功能与隔离测试副本；仅满足当前阶段已确认数据/能力条件。缺参数或内容时保持阻塞，不使用任意默认值。 |
 | 测试操作 | 对10、20至100级边界分别准备尚未突破/已突破状态，检查合法成长请求。 |
-| 预期结果 | 未突破不能越过本阶上限；100级最终突破不生成101级。 |
+| 预期结果 | 未突破不能越过本阶上限；100级最终突破不生成101级。 V1.5共同边界：Boss/试炼完成不直接写阶段或最终突破；仅主动指定仪式成功结算才开阶/记录final；100仍需主动最终仪式且无101。具体未定规则仍阻塞，测试未执行。 |
 | 边界条件 | 各上限前、恰好封顶、企图越界；原经验数值须待批准。 |
 | 异常情况 | 封顶超额经验按RQ-002确认后验证，不能悄悄吞掉。 |
 | 适用游玩阶段 | 建议：全程 |
@@ -5352,9 +4730,7 @@
 | 主归属领域 | LEVEL |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-LEVEL-003-02"></a>
-
-### TC-LEVEL-003-02
+## TC-LEVEL-003-02
 
 | 字段 | 内容 |
 | --- | --- |
@@ -5378,9 +4754,7 @@
 | 主归属领域 | LEVEL |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-RITUAL-001-02"></a>
-
-### TC-RITUAL-001-02
+## TC-RITUAL-001-02
 
 | 字段 | 内容 |
 | --- | --- |
@@ -5404,9 +4778,7 @@
 | 主归属领域 | RITUAL |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-RITUAL-001-03"></a>
-
-### TC-RITUAL-001-03
+## TC-RITUAL-001-03
 
 | 字段 | 内容 |
 | --- | --- |
@@ -5430,9 +4802,7 @@
 | 主归属领域 | RITUAL |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-RITUAL-006-02"></a>
-
-### TC-RITUAL-006-02
+## TC-RITUAL-006-02
 
 | 字段 | 内容 |
 | --- | --- |
@@ -5456,9 +4826,7 @@
 | 主归属领域 | RITUAL |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-RITUAL-006-03"></a>
-
-### TC-RITUAL-006-03
+## TC-RITUAL-006-03
 
 | 字段 | 内容 |
 | --- | --- |
@@ -5482,9 +4850,7 @@
 | 主归属领域 | RITUAL |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-RITUAL-003-02"></a>
-
-### TC-RITUAL-003-02
+## TC-RITUAL-003-02
 
 | 字段 | 内容 |
 | --- | --- |
@@ -5508,9 +4874,7 @@
 | 主归属领域 | RITUAL |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-RITUAL-004-02"></a>
-
-### TC-RITUAL-004-02
+## TC-RITUAL-004-02
 
 | 字段 | 内容 |
 | --- | --- |
@@ -5534,9 +4898,7 @@
 | 主归属领域 | RITUAL |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-RITUAL-005-02"></a>
-
-### TC-RITUAL-005-02
+## TC-RITUAL-005-02
 
 | 字段 | 内容 |
 | --- | --- |
@@ -5560,19 +4922,17 @@
 | 主归属领域 | RITUAL |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-BOSS-001-02"></a>
-
-### TC-BOSS-001-02
+## TC-BOSS-001-02
 
 | 字段 | 内容 |
 | --- | --- |
 | 关联功能需求编号 | BOSS-001 |
 | 唯一测试编号 | TC-BOSS-001-02 |
 | 测试目标 | 突破四条件逐项缺失 |
-| 设计依据 | 功能主记录 BOSS-001；01_GameDesign/08_PlayerGrowth/PlayerGrowth.md:L16（突破）；00_ProjectManagement/DesignDecisions_P05-10.md（P05-10已批准规则） |
-| 前置条件 | 未来已具备相应功能与隔离测试副本；仅满足当前阶段已确认数据/能力条件。缺参数或内容时保持阻塞，不使用任意默认值。 |
-| 测试操作 | 逐项去掉封顶状态、有效资格、必要物品，再分别观察仪式前判定；条件齐后再检查完成状态。 |
-| 预期结果 | 缺任一必要条件不完成突破；仪式执行前不要求本次仪式完成结果已存在。 |
+| 设计依据 | 功能主记录 BOSS-001；01_GameDesign/08_PlayerGrowth/PlayerGrowth.md:L16（突破）；00_ProjectManagement/DesignDecisions_P05-10.md（P05-10已批准规则）；GDD V1.2/需求V1.5正式发布；P09-11-DC-01 |
+| 前置条件 | 按本阶段所选完整批准路线准备条件；Boss路线检查必要个人资格和指定物，非Boss不强加Boss或未配置材料。未来已具备相应功能与隔离测试副本；仅满足当前阶段已确认数据/能力条件。缺参数或内容时保持阻塞，不使用任意默认值。 |
+| 测试操作 | 逐项去掉封顶状态及所选路线实际要求的条件（Boss路线含个人资格和指定物），分别观察仪式前判定；未配置Boss/物品的路线不据此拒绝；条件齐后再检查完成状态。 |
+| 预期结果 | 缺任一必要条件不完成突破；仪式执行前不要求本次仪式完成结果已存在。 V1.5共同边界：Boss/试炼完成不直接写阶段或最终突破；仅主动指定仪式成功结算才开阶/记录final；100仍需主动最终仪式且无101。具体未定规则仍阻塞，测试未执行。 |
 | 边界条件 | 进入判定与执行完成两个状态分开。 |
 | 异常情况 | 物品来源若在下一阶应记录可达性阻塞，不虚构掉落。 |
 | 适用游玩阶段 | 建议：各阶末 |
@@ -5586,19 +4946,17 @@
 | 主归属领域 | BOSS |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-BOSS-004-02"></a>
-
-### TC-BOSS-004-02
+## TC-BOSS-004-02
 
 | 字段 | 内容 |
 | --- | --- |
 | 关联功能需求编号 | BOSS-004 |
 | 唯一测试编号 | TC-BOSS-004-02 |
 | 测试目标 | 提前资格保存至封顶 |
-| 设计依据 | 功能主记录 BOSS-004；01_GameDesign/08_PlayerGrowth/PlayerGrowth.md:L16（突破）；00_ProjectManagement/DesignDecisions_P05-10.md（P05-10已批准规则） |
-| 前置条件 | 未来已具备相应功能与隔离测试副本；仅满足当前阶段已确认数据/能力条件。缺参数或内容时保持阻塞，不使用任意默认值。 |
+| 设计依据 | 功能主记录 BOSS-004；01_GameDesign/08_PlayerGrowth/PlayerGrowth.md:L16（突破）；00_ProjectManagement/DesignDecisions_P05-10.md（P05-10已批准规则）；GDD V1.2/需求V1.5正式发布；P09-11-DC-01 |
+| 前置条件 | 按本阶段所选完整批准路线准备条件；Boss路线检查必要个人资格和指定物，非Boss不强加Boss或未配置材料。未来已具备相应功能与隔离测试副本；仅满足当前阶段已确认数据/能力条件。缺参数或内容时保持阻塞，不使用任意默认值。 |
 | 测试操作 | 在未到上限时完成有效挑战，正常退出重进并升级到上限后读取资格。 |
-| 预期结果 | 已取得有效资格保留，不无条件要求重打。 |
+| 预期结果 | 已取得有效资格保留，不无条件要求重打。 V1.5共同边界：Boss/试炼完成不直接写阶段或最终突破；仅主动指定仪式成功结算才开阶/记录final；100仍需主动最终仪式且无101。具体未定规则仍阻塞，测试未执行。 |
 | 边界条件 | 挑战早于封顶，跨多次保存。 |
 | 异常情况 | 资格有效期/跨战斗边界未定时单列，不能默认永久失效。 |
 | 适用游玩阶段 | 建议：全程 |
@@ -5612,20 +4970,18 @@
 | 主归属领域 | BOSS |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-BOSS-003-02"></a>
-
-### TC-BOSS-003-02
+## TC-BOSS-003-02
 
 | 字段 | 内容 |
 | --- | --- |
 | 关联功能需求编号 | BOSS-003 |
 | 唯一测试编号 | TC-BOSS-003-02 |
 | 测试目标 | 替代挑战OR条件 |
-| 设计依据 | 功能主记录 BOSS-003；01_GameDesign/08_PlayerGrowth/PlayerGrowth.md:L16（突破）；00_ProjectManagement/DesignDecisions_P05-10.md（P05-10已批准规则） |
-| 前置条件 | 未来已具备相应功能与隔离测试副本；仅满足当前阶段已确认数据/能力条件。缺参数或内容时保持阻塞，不使用任意默认值。 |
+| 设计依据 | 功能主记录 BOSS-003；01_GameDesign/08_PlayerGrowth/PlayerGrowth.md:L16（突破）；00_ProjectManagement/DesignDecisions_P05-10.md（P05-10已批准规则）；GDD V1.2/需求V1.5正式发布；P09-11-DC-01 |
+| 前置条件 | 按本阶段所选完整批准路线准备条件；Boss路线检查必要个人资格和指定物，非Boss不强加Boss或未配置材料。未来已具备相应功能与隔离测试副本；仅满足当前阶段已确认数据/能力条件。缺参数或内容时保持阻塞，不使用任意默认值。 |
 | 测试操作 | 用两个副本分别只完成指定Boss或只完成有效同难度任务，核对资格。 |
-| 预期结果 | 满足任一已定义有效路线可取得对应资格，不要求两种都完成。 |
-| 边界条件 | 两条路线的单人可达性分别核对。 |
+| 预期结果 | 满足任一已定义有效路线可取得对应资格，不要求两种都完成。 V1.5共同边界：Boss/试炼完成不直接写阶段或最终突破；仅主动指定仪式成功结算才开阶/记录final；100仍需主动最终仪式且无101。具体未定规则仍阻塞，测试未执行。 |
+| 边界条件 | 两条路线的单人可达性分别核对。 这两条为已有路线测试样本，不代表各阶只能二选一或全部有Boss；其他已批准路线按实际配置验证。 |
 | 异常情况 | 同难度标准缺失时保留阻塞，不自造任务。 |
 | 适用游玩阶段 | 建议：各阶末 |
 | 单人或多人适用范围 | 单人及合作多人 |
@@ -5638,19 +4994,17 @@
 | 主归属领域 | BOSS |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-BOSS-005-02"></a>
-
-### TC-BOSS-005-02
+## TC-BOSS-005-02
 
 | 字段 | 内容 |
 | --- | --- |
 | 关联功能需求编号 | BOSS-005 |
 | 唯一测试编号 | TC-BOSS-005-02 |
 | 测试目标 | 关键奖励保底不等于任意普通掉落 |
-| 设计依据 | 功能主记录 BOSS-005；01_GameDesign/08_PlayerGrowth/PlayerGrowth.md:L16（突破）；00_ProjectManagement/DesignDecisions_P05-10.md（P05-10已批准规则） |
-| 前置条件 | 未来已具备相应功能与隔离测试副本；仅满足当前阶段已确认数据/能力条件。缺参数或内容时保持阻塞，不使用任意默认值。 |
+| 设计依据 | 功能主记录 BOSS-005；01_GameDesign/08_PlayerGrowth/PlayerGrowth.md:L16（突破）；00_ProjectManagement/DesignDecisions_P05-10.md（P05-10已批准规则）；GDD V1.2/需求V1.5正式发布；P09-11-DC-01 |
+| 前置条件 | 按本阶段所选完整批准路线准备条件；Boss路线检查必要个人资格和指定物，非Boss不强加Boss或未配置材料。未来已具备相应功能与隔离测试副本；仅满足当前阶段已确认数据/能力条件。缺参数或内容时保持阻塞，不使用任意默认值。 |
 | 测试操作 | 按已确认保底方式追踪有效挑战到必要物品可取得的过程。 |
-| 预期结果 | 在已批准机制范围内可取得关键物品，不受无限随机失败阻断；不规定每次首杀直接掉落。 |
+| 预期结果 | 在已批准机制范围内可取得关键物品，不受无限随机失败阻断；不规定每次首杀直接掉落。 V1.5共同边界：Boss/试炼完成不直接写阶段或最终突破；仅主动指定仪式成功结算才开阶/记录final；100仍需主动最终仪式且无101。具体未定规则仍阻塞，测试未执行。 |
 | 边界条件 | 个人关键奖励和普通战利品分开。 |
 | 异常情况 | 重复领取规则和未领取状态要能区分。 |
 | 适用游玩阶段 | 建议：各阶末 |
@@ -5664,19 +5018,17 @@
 | 主归属领域 | BOSS |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-BOSS-006-02"></a>
-
-### TC-BOSS-006-02
+## TC-BOSS-006-02
 
 | 字段 | 内容 |
 | --- | --- |
 | 关联功能需求编号 | BOSS-006 |
 | 唯一测试编号 | TC-BOSS-006-02 |
 | 测试目标 | 100级最终结果与横向成长 |
-| 设计依据 | 功能主记录 BOSS-006；02_ProgressionDesign/ProgressionDesign.md:L53（X：本源超越） |
-| 前置条件 | 未来已具备相应功能与隔离测试副本；仅满足当前阶段已确认数据/能力条件。缺参数或内容时保持阻塞，不使用任意默认值。 |
+| 设计依据 | 功能主记录 BOSS-006；02_ProgressionDesign/ProgressionDesign.md:L53（X：本源超越）；GDD V1.2/需求V1.5正式发布；P09-11-DC-01 |
+| 前置条件 | 按本阶段所选完整批准路线准备条件；Boss路线检查必要个人资格和指定物，非Boss不强加Boss或未配置材料。未来已具备相应功能与隔离测试副本；仅满足当前阶段已确认数据/能力条件。缺参数或内容时保持阻塞，不使用任意默认值。 |
 | 测试操作 | 100级完成最终突破后，再进行一个已有横向成长活动，比较基础等级。 |
-| 预期结果 | 最终突破与横向成长均不将基础等级提高到101及以上。 |
+| 预期结果 | 最终突破与横向成长均不将基础等级提高到101及以上。 V1.5共同边界：Boss/试炼完成不直接写阶段或最终突破；仅主动指定仪式成功结算才开阶/记录final；100仍需主动最终仪式且无101。具体未定规则仍阻塞，测试未执行。 |
 | 边界条件 | 不要求全四法则或全收集。 |
 | 异常情况 | 最终任务/奖励未定时不宣布终局可玩。 |
 | 适用游玩阶段 | 建议：X末 |
@@ -5690,9 +5042,7 @@
 | 主归属领域 | BOSS |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-ELEMENT-005-02"></a>
-
-### TC-ELEMENT-005-02
+## TC-ELEMENT-005-02
 
 | 字段 | 内容 |
 | --- | --- |
@@ -5716,9 +5066,7 @@
 | 主归属领域 | ELEMENT |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-ELEMENT-004-02"></a>
-
-### TC-ELEMENT-004-02
+## TC-ELEMENT-004-02
 
 | 字段 | 内容 |
 | --- | --- |
@@ -5742,9 +5090,7 @@
 | 主归属领域 | ELEMENT |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-CLASS-002-02"></a>
-
-### TC-CLASS-002-02
+## TC-CLASS-002-02
 
 | 字段 | 内容 |
 | --- | --- |
@@ -5768,9 +5114,7 @@
 | 主归属领域 | CLASS |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-SKILL-003-02"></a>
-
-### TC-SKILL-003-02
+## TC-SKILL-003-02
 
 | 字段 | 内容 |
 | --- | --- |
@@ -5794,9 +5138,7 @@
 | 主归属领域 | SKILL |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-SPELL-005-02"></a>
-
-### TC-SPELL-005-02
+## TC-SPELL-005-02
 
 | 字段 | 内容 |
 | --- | --- |
@@ -5820,9 +5162,7 @@
 | 主归属领域 | SPELL |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-SPELL-002-02"></a>
-
-### TC-SPELL-002-02
+## TC-SPELL-002-02
 
 | 字段 | 内容 |
 | --- | --- |
@@ -5846,9 +5186,7 @@
 | 主归属领域 | SPELL |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-RESEARCH-005-02"></a>
-
-### TC-RESEARCH-005-02
+## TC-RESEARCH-005-02
 
 | 字段 | 内容 |
 | --- | --- |
@@ -5872,9 +5210,7 @@
 | 主归属领域 | RESEARCH |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-RESEARCH-008-02"></a>
-
-### TC-RESEARCH-008-02
+## TC-RESEARCH-008-02
 
 | 字段 | 内容 |
 | --- | --- |
@@ -5898,9 +5234,7 @@
 | 主归属领域 | RESEARCH |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-EQUIP-001-02"></a>
-
-### TC-EQUIP-001-02
+## TC-EQUIP-001-02
 
 | 字段 | 内容 |
 | --- | --- |
@@ -5924,9 +5258,7 @@
 | 主归属领域 | EQUIP |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-CURSE-001-02"></a>
-
-### TC-CURSE-001-02
+## TC-CURSE-001-02
 
 | 字段 | 内容 |
 | --- | --- |
@@ -5950,9 +5282,7 @@
 | 主归属领域 | CURSE |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-CONTRACT-015-02"></a>
-
-### TC-CONTRACT-015-02
+## TC-CONTRACT-015-02
 
 | 字段 | 内容 |
 | --- | --- |
@@ -5976,9 +5306,7 @@
 | 主归属领域 | CONTRACT |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-MULTI-002-02"></a>
-
-### TC-MULTI-002-02
+## TC-MULTI-002-02
 
 | 字段 | 内容 |
 | --- | --- |
@@ -6002,9 +5330,7 @@
 | 主归属领域 | MULTI |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-MULTI-004-02"></a>
-
-### TC-MULTI-004-02
+## TC-MULTI-004-02
 
 | 字段 | 内容 |
 | --- | --- |
@@ -6028,9 +5354,7 @@
 | 主归属领域 | MULTI |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-MULTI-006-02"></a>
-
-### TC-MULTI-006-02
+## TC-MULTI-006-02
 
 | 字段 | 内容 |
 | --- | --- |
@@ -6054,9 +5378,7 @@
 | 主归属领域 | MULTI |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-MULTI-009-02"></a>
-
-### TC-MULTI-009-02
+## TC-MULTI-009-02
 
 | 字段 | 内容 |
 | --- | --- |
@@ -6080,9 +5402,7 @@
 | 主归属领域 | MULTI |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-MULTI-010-02"></a>
-
-### TC-MULTI-010-02
+## TC-MULTI-010-02
 
 | 字段 | 内容 |
 | --- | --- |
@@ -6106,9 +5426,7 @@
 | 主归属领域 | MULTI |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-WORLD-011-02"></a>
-
-### TC-WORLD-011-02
+## TC-WORLD-011-02
 
 | 字段 | 内容 |
 | --- | --- |
@@ -6132,19 +5450,17 @@
 | 主归属领域 | WORLD |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-INTEGRATION-001-01"></a>
-
-### TC-INTEGRATION-001-01
+## TC-INTEGRATION-001-01
 
 | 字段 | 内容 |
 | --- | --- |
 | 关联功能需求编号 | CORE-002；CORE-003；LEVEL-002；BOSS-001；BOSS-002；BOSS-003；BOSS-004；BOSS-005；RITUAL-010 |
 | 唯一测试编号 | TC-INTEGRATION-001-01 |
 | 测试目标 | I阶10级突破的普通单人可达性 |
-| 设计依据 | 功能主记录 CORE-002；CORE-003；LEVEL-002；BOSS-001；BOSS-002；BOSS-003；BOSS-004；BOSS-005；RITUAL-010；00_ProjectManagement/ProjectOverview.md:L24（统一约束）；00_ProjectManagement/SystemDependencies.md:L19（系统关联与依赖）；01_GameDesign/08_PlayerGrowth/PlayerGrowth.md:L13（RPG经验）；01_GameDesign/08_PlayerGrowth/PlayerGrowth.md:L16（突破）；00_ProjectManagement/DesignDecisions_P05-10.md（P05-10已批准规则） |
-| 前置条件 | 未来已具备相应功能与隔离测试副本；仅满足当前阶段已确认数据/能力条件。缺参数或内容时保持阻塞，不使用任意默认值。 |
-| 测试操作 | 为I阶建立本阶物品、有效挑战或同难度任务、资格与法阵的内容来源表；检查不依赖下一阶，未来再走完整突破流程。 |
-| 预期结果 | 在本阶取得有效资格和必要物品，完成仪式后进入下一阶。指定Boss与同难度任务为OR，普通单人路线不强迫特殊力量。满足全部条件后主动执行普通突破必定成功，仅成功时耗物，永久保留资格和突破记录，并自动结算待领取经验至新阶段上限，余量保留；20突破不要求III实际内容。 |
+| 设计依据 | 功能主记录 CORE-002；CORE-003；LEVEL-002；BOSS-001；BOSS-002；BOSS-003；BOSS-004；BOSS-005；RITUAL-010；00_ProjectManagement/ProjectOverview.md:L24（统一约束）；00_ProjectManagement/SystemDependencies.md:L19（系统关联与依赖）；01_GameDesign/08_PlayerGrowth/PlayerGrowth.md:L13（RPG经验）；01_GameDesign/08_PlayerGrowth/PlayerGrowth.md:L16（突破）；00_ProjectManagement/DesignDecisions_P05-10.md（P05-10已批准规则）；GDD V1.2/需求V1.5正式发布；P09-11-DC-01 |
+| 前置条件 | 按本阶段所选完整批准路线准备条件；Boss路线检查必要个人资格和指定物，非Boss不强加Boss或未配置材料。未来已具备相应功能与隔离测试副本；仅满足当前阶段已确认数据/能力条件。缺参数或内容时保持阻塞，不使用任意默认值。 |
+| 测试操作 | 为I阶按实际批准的完整路线建立条件和指定法阵来源表；只在该路线要求时列物品及Boss/任务个人资格；检查不依赖下一阶，未来再走完整突破流程。 |
+| 预期结果 | 在本阶完整满足所选已批准路线条件，主动指定仪式成功后进入下一阶。配置了Boss、同难度任务或其他合法替代路线时，完整满足其中一条，不跨路线拼接；非Boss无统一Boss资格/物品，普通单人不强迫特殊力量。满足全部条件后主动执行普通突破必定成功，仅成功时耗物，永久保留资格和突破记录，并自动结算待领取经验至新阶段上限，余量保留；20突破不要求III实际内容。 V1.5共同边界：Boss/试炼完成不直接写阶段或最终突破；仅主动指定仪式成功结算才开阶/记录final；100仍需主动最终仪式且无101。具体未定规则仍阻塞，测试未执行。 |
 | 边界条件 | 提前挑战保留；不能要求本次仪式已完成才允许进入；其余推荐功能不变成硬等级锁。 |
 | 异常情况 | 物品若只能在突破后取得、奖励未保底或仅多人可完成，记录阻塞；当前不虚构可达证据。 |
 | 适用游玩阶段 | I阶末 |
@@ -6158,19 +5474,17 @@
 | 主归属领域 | INTEGRATION |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-INTEGRATION-002-01"></a>
-
-### TC-INTEGRATION-002-01
+## TC-INTEGRATION-002-01
 
 | 字段 | 内容 |
 | --- | --- |
 | 关联功能需求编号 | CORE-002；CORE-003；LEVEL-002；BOSS-001；BOSS-002；BOSS-003；BOSS-004；BOSS-005；RITUAL-010 |
 | 唯一测试编号 | TC-INTEGRATION-002-01 |
 | 测试目标 | II阶20级突破的普通单人可达性 |
-| 设计依据 | 功能主记录 CORE-002；CORE-003；LEVEL-002；BOSS-001；BOSS-002；BOSS-003；BOSS-004；BOSS-005；RITUAL-010；00_ProjectManagement/ProjectOverview.md:L24（统一约束）；00_ProjectManagement/SystemDependencies.md:L19（系统关联与依赖）；01_GameDesign/08_PlayerGrowth/PlayerGrowth.md:L13（RPG经验）；01_GameDesign/08_PlayerGrowth/PlayerGrowth.md:L16（突破）；00_ProjectManagement/DesignDecisions_P05-10.md（P05-10已批准规则） |
-| 前置条件 | 未来已具备相应功能与隔离测试副本；仅满足当前阶段已确认数据/能力条件。缺参数或内容时保持阻塞，不使用任意默认值。 |
-| 测试操作 | 为II阶建立本阶物品、有效挑战或同难度任务、资格与法阵的内容来源表；检查不依赖下一阶，未来再走完整突破流程。 |
-| 预期结果 | 在本阶取得有效资格和必要物品，完成仪式后进入下一阶。指定Boss与同难度任务为OR，普通单人路线不强迫特殊力量。满足全部条件后主动执行普通突破必定成功，仅成功时耗物，永久保留资格和突破记录，并自动结算待领取经验至新阶段上限，余量保留；20突破不要求III实际内容。 |
+| 设计依据 | 功能主记录 CORE-002；CORE-003；LEVEL-002；BOSS-001；BOSS-002；BOSS-003；BOSS-004；BOSS-005；RITUAL-010；00_ProjectManagement/ProjectOverview.md:L24（统一约束）；00_ProjectManagement/SystemDependencies.md:L19（系统关联与依赖）；01_GameDesign/08_PlayerGrowth/PlayerGrowth.md:L13（RPG经验）；01_GameDesign/08_PlayerGrowth/PlayerGrowth.md:L16（突破）；00_ProjectManagement/DesignDecisions_P05-10.md（P05-10已批准规则）；GDD V1.2/需求V1.5正式发布；P09-11-DC-01 |
+| 前置条件 | 按本阶段所选完整批准路线准备条件；Boss路线检查必要个人资格和指定物，非Boss不强加Boss或未配置材料。未来已具备相应功能与隔离测试副本；仅满足当前阶段已确认数据/能力条件。缺参数或内容时保持阻塞，不使用任意默认值。 |
+| 测试操作 | 为II阶按实际批准的完整路线建立条件和指定法阵来源表；只在该路线要求时列物品及Boss/任务个人资格；检查不依赖下一阶，未来再走完整突破流程。 |
+| 预期结果 | 在本阶完整满足所选已批准路线条件，主动指定仪式成功后进入下一阶。配置了Boss、同难度任务或其他合法替代路线时，完整满足其中一条，不跨路线拼接；非Boss无统一Boss资格/物品，普通单人不强迫特殊力量。满足全部条件后主动执行普通突破必定成功，仅成功时耗物，永久保留资格和突破记录，并自动结算待领取经验至新阶段上限，余量保留；20突破不要求III实际内容。 V1.5共同边界：Boss/试炼完成不直接写阶段或最终突破；仅主动指定仪式成功结算才开阶/记录final；100仍需主动最终仪式且无101。具体未定规则仍阻塞，测试未执行。 |
 | 边界条件 | 提前挑战保留；不能要求本次仪式已完成才允许进入；其余推荐功能不变成硬等级锁。 |
 | 异常情况 | 物品若只能在突破后取得、奖励未保底或仅多人可完成，记录阻塞；当前不虚构可达证据。 |
 | 适用游玩阶段 | II阶末 |
@@ -6184,19 +5498,17 @@
 | 主归属领域 | INTEGRATION |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-INTEGRATION-003-01"></a>
-
-### TC-INTEGRATION-003-01
+## TC-INTEGRATION-003-01
 
 | 字段 | 内容 |
 | --- | --- |
 | 关联功能需求编号 | CORE-002；CORE-003；LEVEL-002；BOSS-001；BOSS-002；BOSS-003；BOSS-004；BOSS-005；RITUAL-010 |
 | 唯一测试编号 | TC-INTEGRATION-003-01 |
 | 测试目标 | III阶30级突破的普通单人可达性 |
-| 设计依据 | 功能主记录 CORE-002；CORE-003；LEVEL-002；BOSS-001；BOSS-002；BOSS-003；BOSS-004；BOSS-005；RITUAL-010；00_ProjectManagement/ProjectOverview.md:L24（统一约束）；00_ProjectManagement/SystemDependencies.md:L19（系统关联与依赖）；01_GameDesign/08_PlayerGrowth/PlayerGrowth.md:L13（RPG经验）；01_GameDesign/08_PlayerGrowth/PlayerGrowth.md:L16（突破）；00_ProjectManagement/DesignDecisions_P05-10.md（P05-10已批准规则） |
-| 前置条件 | 未来已具备相应功能与隔离测试副本；仅满足当前阶段已确认数据/能力条件。缺参数或内容时保持阻塞，不使用任意默认值。 |
-| 测试操作 | 为III阶建立本阶物品、有效挑战或同难度任务、资格与法阵的内容来源表；检查不依赖下一阶，未来再走完整突破流程。 |
-| 预期结果 | 在本阶取得有效资格和必要物品，完成仪式后进入下一阶。指定Boss与同难度任务为OR，普通单人路线不强迫特殊力量。 |
+| 设计依据 | 功能主记录 CORE-002；CORE-003；LEVEL-002；BOSS-001；BOSS-002；BOSS-003；BOSS-004；BOSS-005；RITUAL-010；00_ProjectManagement/ProjectOverview.md:L24（统一约束）；00_ProjectManagement/SystemDependencies.md:L19（系统关联与依赖）；01_GameDesign/08_PlayerGrowth/PlayerGrowth.md:L13（RPG经验）；01_GameDesign/08_PlayerGrowth/PlayerGrowth.md:L16（突破）；00_ProjectManagement/DesignDecisions_P05-10.md（P05-10已批准规则）；GDD V1.2/需求V1.5正式发布；P09-11-DC-01 |
+| 前置条件 | 按本阶段所选完整批准路线准备条件；Boss路线检查必要个人资格和指定物，非Boss不强加Boss或未配置材料。未来已具备相应功能与隔离测试副本；仅满足当前阶段已确认数据/能力条件。缺参数或内容时保持阻塞，不使用任意默认值。 |
+| 测试操作 | 为III阶按实际批准的完整路线建立条件和指定法阵来源表；只在该路线要求时列物品及Boss/任务个人资格；检查不依赖下一阶，未来再走完整突破流程。 |
+| 预期结果 | 在本阶完整满足所选已批准路线条件，主动指定仪式成功后进入下一阶。配置了Boss、同难度任务或其他合法替代路线时，完整满足其中一条，不跨路线拼接；非Boss无统一Boss资格/物品，普通单人不强迫特殊力量。 V1.5共同边界：Boss/试炼完成不直接写阶段或最终突破；仅主动指定仪式成功结算才开阶/记录final；100仍需主动最终仪式且无101。具体未定规则仍阻塞，测试未执行。 |
 | 边界条件 | 提前挑战保留；不能要求本次仪式已完成才允许进入；其余推荐功能不变成硬等级锁。 |
 | 异常情况 | 物品若只能在突破后取得、奖励未保底或仅多人可完成，记录阻塞；当前不虚构可达证据。 |
 | 适用游玩阶段 | III阶末 |
@@ -6210,19 +5522,17 @@
 | 主归属领域 | INTEGRATION |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-INTEGRATION-004-01"></a>
-
-### TC-INTEGRATION-004-01
+## TC-INTEGRATION-004-01
 
 | 字段 | 内容 |
 | --- | --- |
 | 关联功能需求编号 | CORE-002；CORE-003；LEVEL-002；BOSS-001；BOSS-002；BOSS-003；BOSS-004；BOSS-005；RITUAL-010 |
 | 唯一测试编号 | TC-INTEGRATION-004-01 |
 | 测试目标 | IV阶40级突破的普通单人可达性 |
-| 设计依据 | 功能主记录 CORE-002；CORE-003；LEVEL-002；BOSS-001；BOSS-002；BOSS-003；BOSS-004；BOSS-005；RITUAL-010；00_ProjectManagement/ProjectOverview.md:L24（统一约束）；00_ProjectManagement/SystemDependencies.md:L19（系统关联与依赖）；01_GameDesign/08_PlayerGrowth/PlayerGrowth.md:L13（RPG经验）；01_GameDesign/08_PlayerGrowth/PlayerGrowth.md:L16（突破）；00_ProjectManagement/DesignDecisions_P05-10.md（P05-10已批准规则） |
-| 前置条件 | 未来已具备相应功能与隔离测试副本；仅满足当前阶段已确认数据/能力条件。缺参数或内容时保持阻塞，不使用任意默认值。 |
-| 测试操作 | 为IV阶建立本阶物品、有效挑战或同难度任务、资格与法阵的内容来源表；检查不依赖下一阶，未来再走完整突破流程。 |
-| 预期结果 | 在本阶取得有效资格和必要物品，完成仪式后进入下一阶。指定Boss与同难度任务为OR，普通单人路线不强迫特殊力量。 |
+| 设计依据 | 功能主记录 CORE-002；CORE-003；LEVEL-002；BOSS-001；BOSS-002；BOSS-003；BOSS-004；BOSS-005；RITUAL-010；00_ProjectManagement/ProjectOverview.md:L24（统一约束）；00_ProjectManagement/SystemDependencies.md:L19（系统关联与依赖）；01_GameDesign/08_PlayerGrowth/PlayerGrowth.md:L13（RPG经验）；01_GameDesign/08_PlayerGrowth/PlayerGrowth.md:L16（突破）；00_ProjectManagement/DesignDecisions_P05-10.md（P05-10已批准规则）；GDD V1.2/需求V1.5正式发布；P09-11-DC-01 |
+| 前置条件 | 按本阶段所选完整批准路线准备条件；Boss路线检查必要个人资格和指定物，非Boss不强加Boss或未配置材料。未来已具备相应功能与隔离测试副本；仅满足当前阶段已确认数据/能力条件。缺参数或内容时保持阻塞，不使用任意默认值。 |
+| 测试操作 | 为IV阶按实际批准的完整路线建立条件和指定法阵来源表；只在该路线要求时列物品及Boss/任务个人资格；检查不依赖下一阶，未来再走完整突破流程。 |
+| 预期结果 | 在本阶完整满足所选已批准路线条件，主动指定仪式成功后进入下一阶。配置了Boss、同难度任务或其他合法替代路线时，完整满足其中一条，不跨路线拼接；非Boss无统一Boss资格/物品，普通单人不强迫特殊力量。 V1.5共同边界：Boss/试炼完成不直接写阶段或最终突破；仅主动指定仪式成功结算才开阶/记录final；100仍需主动最终仪式且无101。具体未定规则仍阻塞，测试未执行。 |
 | 边界条件 | 提前挑战保留；不能要求本次仪式已完成才允许进入；其余推荐功能不变成硬等级锁。 |
 | 异常情况 | 物品若只能在突破后取得、奖励未保底或仅多人可完成，记录阻塞；当前不虚构可达证据。 |
 | 适用游玩阶段 | IV阶末 |
@@ -6236,19 +5546,17 @@
 | 主归属领域 | INTEGRATION |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-INTEGRATION-005-01"></a>
-
-### TC-INTEGRATION-005-01
+## TC-INTEGRATION-005-01
 
 | 字段 | 内容 |
 | --- | --- |
 | 关联功能需求编号 | CORE-002；CORE-003；LEVEL-002；BOSS-001；BOSS-002；BOSS-003；BOSS-004；BOSS-005；RITUAL-010 |
 | 唯一测试编号 | TC-INTEGRATION-005-01 |
 | 测试目标 | V阶50级突破的普通单人可达性 |
-| 设计依据 | 功能主记录 CORE-002；CORE-003；LEVEL-002；BOSS-001；BOSS-002；BOSS-003；BOSS-004；BOSS-005；RITUAL-010；00_ProjectManagement/ProjectOverview.md:L24（统一约束）；00_ProjectManagement/SystemDependencies.md:L19（系统关联与依赖）；01_GameDesign/08_PlayerGrowth/PlayerGrowth.md:L13（RPG经验）；01_GameDesign/08_PlayerGrowth/PlayerGrowth.md:L16（突破）；00_ProjectManagement/DesignDecisions_P05-10.md（P05-10已批准规则） |
-| 前置条件 | 未来已具备相应功能与隔离测试副本；仅满足当前阶段已确认数据/能力条件。缺参数或内容时保持阻塞，不使用任意默认值。 |
-| 测试操作 | 为V阶建立本阶物品、有效挑战或同难度任务、资格与法阵的内容来源表；检查不依赖下一阶，未来再走完整突破流程。 |
-| 预期结果 | 在本阶取得有效资格和必要物品，完成仪式后进入下一阶。指定Boss与同难度任务为OR，普通单人路线不强迫特殊力量。 |
+| 设计依据 | 功能主记录 CORE-002；CORE-003；LEVEL-002；BOSS-001；BOSS-002；BOSS-003；BOSS-004；BOSS-005；RITUAL-010；00_ProjectManagement/ProjectOverview.md:L24（统一约束）；00_ProjectManagement/SystemDependencies.md:L19（系统关联与依赖）；01_GameDesign/08_PlayerGrowth/PlayerGrowth.md:L13（RPG经验）；01_GameDesign/08_PlayerGrowth/PlayerGrowth.md:L16（突破）；00_ProjectManagement/DesignDecisions_P05-10.md（P05-10已批准规则）；GDD V1.2/需求V1.5正式发布；P09-11-DC-01 |
+| 前置条件 | 按本阶段所选完整批准路线准备条件；Boss路线检查必要个人资格和指定物，非Boss不强加Boss或未配置材料。未来已具备相应功能与隔离测试副本；仅满足当前阶段已确认数据/能力条件。缺参数或内容时保持阻塞，不使用任意默认值。 |
+| 测试操作 | 为V阶按实际批准的完整路线建立条件和指定法阵来源表；只在该路线要求时列物品及Boss/任务个人资格；检查不依赖下一阶，未来再走完整突破流程。 |
+| 预期结果 | 在本阶完整满足所选已批准路线条件，主动指定仪式成功后进入下一阶。配置了Boss、同难度任务或其他合法替代路线时，完整满足其中一条，不跨路线拼接；非Boss无统一Boss资格/物品，普通单人不强迫特殊力量。 V1.5共同边界：Boss/试炼完成不直接写阶段或最终突破；仅主动指定仪式成功结算才开阶/记录final；100仍需主动最终仪式且无101。具体未定规则仍阻塞，测试未执行。 |
 | 边界条件 | 提前挑战保留；不能要求本次仪式已完成才允许进入；其余推荐功能不变成硬等级锁。 |
 | 异常情况 | 物品若只能在突破后取得、奖励未保底或仅多人可完成，记录阻塞；当前不虚构可达证据。 |
 | 适用游玩阶段 | V阶末 |
@@ -6262,19 +5570,17 @@
 | 主归属领域 | INTEGRATION |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-INTEGRATION-006-01"></a>
-
-### TC-INTEGRATION-006-01
+## TC-INTEGRATION-006-01
 
 | 字段 | 内容 |
 | --- | --- |
 | 关联功能需求编号 | CORE-002；CORE-003；LEVEL-002；BOSS-001；BOSS-002；BOSS-003；BOSS-004；BOSS-005；RITUAL-010 |
 | 唯一测试编号 | TC-INTEGRATION-006-01 |
 | 测试目标 | VI阶60级突破的普通单人可达性 |
-| 设计依据 | 功能主记录 CORE-002；CORE-003；LEVEL-002；BOSS-001；BOSS-002；BOSS-003；BOSS-004；BOSS-005；RITUAL-010；00_ProjectManagement/ProjectOverview.md:L24（统一约束）；00_ProjectManagement/SystemDependencies.md:L19（系统关联与依赖）；01_GameDesign/08_PlayerGrowth/PlayerGrowth.md:L13（RPG经验）；01_GameDesign/08_PlayerGrowth/PlayerGrowth.md:L16（突破）；00_ProjectManagement/DesignDecisions_P05-10.md（P05-10已批准规则） |
-| 前置条件 | 未来已具备相应功能与隔离测试副本；仅满足当前阶段已确认数据/能力条件。缺参数或内容时保持阻塞，不使用任意默认值。 |
-| 测试操作 | 为VI阶建立本阶物品、有效挑战或同难度任务、资格与法阵的内容来源表；检查不依赖下一阶，未来再走完整突破流程。 |
-| 预期结果 | 在本阶取得有效资格和必要物品，完成仪式后进入下一阶。指定Boss与同难度任务为OR，普通单人路线不强迫特殊力量。 |
+| 设计依据 | 功能主记录 CORE-002；CORE-003；LEVEL-002；BOSS-001；BOSS-002；BOSS-003；BOSS-004；BOSS-005；RITUAL-010；00_ProjectManagement/ProjectOverview.md:L24（统一约束）；00_ProjectManagement/SystemDependencies.md:L19（系统关联与依赖）；01_GameDesign/08_PlayerGrowth/PlayerGrowth.md:L13（RPG经验）；01_GameDesign/08_PlayerGrowth/PlayerGrowth.md:L16（突破）；00_ProjectManagement/DesignDecisions_P05-10.md（P05-10已批准规则）；GDD V1.2/需求V1.5正式发布；P09-11-DC-01 |
+| 前置条件 | 按本阶段所选完整批准路线准备条件；Boss路线检查必要个人资格和指定物，非Boss不强加Boss或未配置材料。未来已具备相应功能与隔离测试副本；仅满足当前阶段已确认数据/能力条件。缺参数或内容时保持阻塞，不使用任意默认值。 |
+| 测试操作 | 为VI阶按实际批准的完整路线建立条件和指定法阵来源表；只在该路线要求时列物品及Boss/任务个人资格；检查不依赖下一阶，未来再走完整突破流程。 |
+| 预期结果 | 在本阶完整满足所选已批准路线条件，主动指定仪式成功后进入下一阶。配置了Boss、同难度任务或其他合法替代路线时，完整满足其中一条，不跨路线拼接；非Boss无统一Boss资格/物品，普通单人不强迫特殊力量。 V1.5共同边界：Boss/试炼完成不直接写阶段或最终突破；仅主动指定仪式成功结算才开阶/记录final；100仍需主动最终仪式且无101。具体未定规则仍阻塞，测试未执行。 |
 | 边界条件 | 提前挑战保留；不能要求本次仪式已完成才允许进入；其余推荐功能不变成硬等级锁。 |
 | 异常情况 | 物品若只能在突破后取得、奖励未保底或仅多人可完成，记录阻塞；当前不虚构可达证据。 |
 | 适用游玩阶段 | VI阶末 |
@@ -6288,19 +5594,17 @@
 | 主归属领域 | INTEGRATION |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-INTEGRATION-007-01"></a>
-
-### TC-INTEGRATION-007-01
+## TC-INTEGRATION-007-01
 
 | 字段 | 内容 |
 | --- | --- |
 | 关联功能需求编号 | CORE-002；CORE-003；LEVEL-002；BOSS-001；BOSS-002；BOSS-003；BOSS-004；BOSS-005；RITUAL-010 |
 | 唯一测试编号 | TC-INTEGRATION-007-01 |
 | 测试目标 | VII阶70级突破的普通单人可达性 |
-| 设计依据 | 功能主记录 CORE-002；CORE-003；LEVEL-002；BOSS-001；BOSS-002；BOSS-003；BOSS-004；BOSS-005；RITUAL-010；00_ProjectManagement/ProjectOverview.md:L24（统一约束）；00_ProjectManagement/SystemDependencies.md:L19（系统关联与依赖）；01_GameDesign/08_PlayerGrowth/PlayerGrowth.md:L13（RPG经验）；01_GameDesign/08_PlayerGrowth/PlayerGrowth.md:L16（突破）；00_ProjectManagement/DesignDecisions_P05-10.md（P05-10已批准规则） |
-| 前置条件 | 未来已具备相应功能与隔离测试副本；仅满足当前阶段已确认数据/能力条件。缺参数或内容时保持阻塞，不使用任意默认值。 |
-| 测试操作 | 为VII阶建立本阶物品、有效挑战或同难度任务、资格与法阵的内容来源表；检查不依赖下一阶，未来再走完整突破流程。 |
-| 预期结果 | 在本阶取得有效资格和必要物品，完成仪式后进入下一阶。指定Boss与同难度任务为OR，普通单人路线不强迫特殊力量。 |
+| 设计依据 | 功能主记录 CORE-002；CORE-003；LEVEL-002；BOSS-001；BOSS-002；BOSS-003；BOSS-004；BOSS-005；RITUAL-010；00_ProjectManagement/ProjectOverview.md:L24（统一约束）；00_ProjectManagement/SystemDependencies.md:L19（系统关联与依赖）；01_GameDesign/08_PlayerGrowth/PlayerGrowth.md:L13（RPG经验）；01_GameDesign/08_PlayerGrowth/PlayerGrowth.md:L16（突破）；00_ProjectManagement/DesignDecisions_P05-10.md（P05-10已批准规则）；GDD V1.2/需求V1.5正式发布；P09-11-DC-01 |
+| 前置条件 | 按本阶段所选完整批准路线准备条件；Boss路线检查必要个人资格和指定物，非Boss不强加Boss或未配置材料。未来已具备相应功能与隔离测试副本；仅满足当前阶段已确认数据/能力条件。缺参数或内容时保持阻塞，不使用任意默认值。 |
+| 测试操作 | 为VII阶按实际批准的完整路线建立条件和指定法阵来源表；只在该路线要求时列物品及Boss/任务个人资格；检查不依赖下一阶，未来再走完整突破流程。 |
+| 预期结果 | 在本阶完整满足所选已批准路线条件，主动指定仪式成功后进入下一阶。配置了Boss、同难度任务或其他合法替代路线时，完整满足其中一条，不跨路线拼接；非Boss无统一Boss资格/物品，普通单人不强迫特殊力量。 V1.5共同边界：Boss/试炼完成不直接写阶段或最终突破；仅主动指定仪式成功结算才开阶/记录final；100仍需主动最终仪式且无101。具体未定规则仍阻塞，测试未执行。 |
 | 边界条件 | 提前挑战保留；不能要求本次仪式已完成才允许进入；其余推荐功能不变成硬等级锁。 |
 | 异常情况 | 物品若只能在突破后取得、奖励未保底或仅多人可完成，记录阻塞；当前不虚构可达证据。 |
 | 适用游玩阶段 | VII阶末 |
@@ -6314,19 +5618,17 @@
 | 主归属领域 | INTEGRATION |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-INTEGRATION-008-01"></a>
-
-### TC-INTEGRATION-008-01
+## TC-INTEGRATION-008-01
 
 | 字段 | 内容 |
 | --- | --- |
 | 关联功能需求编号 | CORE-002；CORE-003；LEVEL-002；BOSS-001；BOSS-002；BOSS-003；BOSS-004；BOSS-005；RITUAL-010 |
 | 唯一测试编号 | TC-INTEGRATION-008-01 |
 | 测试目标 | VIII阶80级突破的普通单人可达性 |
-| 设计依据 | 功能主记录 CORE-002；CORE-003；LEVEL-002；BOSS-001；BOSS-002；BOSS-003；BOSS-004；BOSS-005；RITUAL-010；00_ProjectManagement/ProjectOverview.md:L24（统一约束）；00_ProjectManagement/SystemDependencies.md:L19（系统关联与依赖）；01_GameDesign/08_PlayerGrowth/PlayerGrowth.md:L13（RPG经验）；01_GameDesign/08_PlayerGrowth/PlayerGrowth.md:L16（突破）；00_ProjectManagement/DesignDecisions_P05-10.md（P05-10已批准规则） |
-| 前置条件 | 未来已具备相应功能与隔离测试副本；仅满足当前阶段已确认数据/能力条件。缺参数或内容时保持阻塞，不使用任意默认值。 |
-| 测试操作 | 为VIII阶建立本阶物品、有效挑战或同难度任务、资格与法阵的内容来源表；检查不依赖下一阶，未来再走完整突破流程。 |
-| 预期结果 | 在本阶取得有效资格和必要物品，完成仪式后进入下一阶。指定Boss与同难度任务为OR，普通单人路线不强迫特殊力量。 |
+| 设计依据 | 功能主记录 CORE-002；CORE-003；LEVEL-002；BOSS-001；BOSS-002；BOSS-003；BOSS-004；BOSS-005；RITUAL-010；00_ProjectManagement/ProjectOverview.md:L24（统一约束）；00_ProjectManagement/SystemDependencies.md:L19（系统关联与依赖）；01_GameDesign/08_PlayerGrowth/PlayerGrowth.md:L13（RPG经验）；01_GameDesign/08_PlayerGrowth/PlayerGrowth.md:L16（突破）；00_ProjectManagement/DesignDecisions_P05-10.md（P05-10已批准规则）；GDD V1.2/需求V1.5正式发布；P09-11-DC-01 |
+| 前置条件 | 按本阶段所选完整批准路线准备条件；Boss路线检查必要个人资格和指定物，非Boss不强加Boss或未配置材料。未来已具备相应功能与隔离测试副本；仅满足当前阶段已确认数据/能力条件。缺参数或内容时保持阻塞，不使用任意默认值。 |
+| 测试操作 | 为VIII阶按实际批准的完整路线建立条件和指定法阵来源表；只在该路线要求时列物品及Boss/任务个人资格；检查不依赖下一阶，未来再走完整突破流程。 |
+| 预期结果 | 在本阶完整满足所选已批准路线条件，主动指定仪式成功后进入下一阶。配置了Boss、同难度任务或其他合法替代路线时，完整满足其中一条，不跨路线拼接；非Boss无统一Boss资格/物品，普通单人不强迫特殊力量。 V1.5共同边界：Boss/试炼完成不直接写阶段或最终突破；仅主动指定仪式成功结算才开阶/记录final；100仍需主动最终仪式且无101。具体未定规则仍阻塞，测试未执行。 |
 | 边界条件 | 提前挑战保留；不能要求本次仪式已完成才允许进入；其余推荐功能不变成硬等级锁。 |
 | 异常情况 | 物品若只能在突破后取得、奖励未保底或仅多人可完成，记录阻塞；当前不虚构可达证据。 |
 | 适用游玩阶段 | VIII阶末 |
@@ -6340,19 +5642,17 @@
 | 主归属领域 | INTEGRATION |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-INTEGRATION-009-01"></a>
-
-### TC-INTEGRATION-009-01
+## TC-INTEGRATION-009-01
 
 | 字段 | 内容 |
 | --- | --- |
 | 关联功能需求编号 | CORE-002；CORE-003；LEVEL-002；BOSS-001；BOSS-002；BOSS-003；BOSS-004；BOSS-005；RITUAL-010 |
 | 唯一测试编号 | TC-INTEGRATION-009-01 |
 | 测试目标 | IX阶90级突破的普通单人可达性 |
-| 设计依据 | 功能主记录 CORE-002；CORE-003；LEVEL-002；BOSS-001；BOSS-002；BOSS-003；BOSS-004；BOSS-005；RITUAL-010；00_ProjectManagement/ProjectOverview.md:L24（统一约束）；00_ProjectManagement/SystemDependencies.md:L19（系统关联与依赖）；01_GameDesign/08_PlayerGrowth/PlayerGrowth.md:L13（RPG经验）；01_GameDesign/08_PlayerGrowth/PlayerGrowth.md:L16（突破）；00_ProjectManagement/DesignDecisions_P05-10.md（P05-10已批准规则） |
-| 前置条件 | 未来已具备相应功能与隔离测试副本；仅满足当前阶段已确认数据/能力条件。缺参数或内容时保持阻塞，不使用任意默认值。 |
-| 测试操作 | 为IX阶建立本阶物品、有效挑战或同难度任务、资格与法阵的内容来源表；检查不依赖下一阶，未来再走完整突破流程。 |
-| 预期结果 | 在本阶取得有效资格和必要物品，完成仪式后进入下一阶。指定Boss与同难度任务为OR，普通单人路线不强迫特殊力量。 |
+| 设计依据 | 功能主记录 CORE-002；CORE-003；LEVEL-002；BOSS-001；BOSS-002；BOSS-003；BOSS-004；BOSS-005；RITUAL-010；00_ProjectManagement/ProjectOverview.md:L24（统一约束）；00_ProjectManagement/SystemDependencies.md:L19（系统关联与依赖）；01_GameDesign/08_PlayerGrowth/PlayerGrowth.md:L13（RPG经验）；01_GameDesign/08_PlayerGrowth/PlayerGrowth.md:L16（突破）；00_ProjectManagement/DesignDecisions_P05-10.md（P05-10已批准规则）；GDD V1.2/需求V1.5正式发布；P09-11-DC-01 |
+| 前置条件 | 按本阶段所选完整批准路线准备条件；Boss路线检查必要个人资格和指定物，非Boss不强加Boss或未配置材料。未来已具备相应功能与隔离测试副本；仅满足当前阶段已确认数据/能力条件。缺参数或内容时保持阻塞，不使用任意默认值。 |
+| 测试操作 | 为IX阶按实际批准的完整路线建立条件和指定法阵来源表；只在该路线要求时列物品及Boss/任务个人资格；检查不依赖下一阶，未来再走完整突破流程。 |
+| 预期结果 | 在本阶完整满足所选已批准路线条件，主动指定仪式成功后进入下一阶。配置了Boss、同难度任务或其他合法替代路线时，完整满足其中一条，不跨路线拼接；非Boss无统一Boss资格/物品，普通单人不强迫特殊力量。 V1.5共同边界：Boss/试炼完成不直接写阶段或最终突破；仅主动指定仪式成功结算才开阶/记录final；100仍需主动最终仪式且无101。具体未定规则仍阻塞，测试未执行。 |
 | 边界条件 | 提前挑战保留；不能要求本次仪式已完成才允许进入；其余推荐功能不变成硬等级锁。 |
 | 异常情况 | 物品若只能在突破后取得、奖励未保底或仅多人可完成，记录阻塞；当前不虚构可达证据。 |
 | 适用游玩阶段 | IX阶末 |
@@ -6366,19 +5666,17 @@
 | 主归属领域 | INTEGRATION |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-INTEGRATION-010-01"></a>
-
-### TC-INTEGRATION-010-01
+## TC-INTEGRATION-010-01
 
 | 字段 | 内容 |
 | --- | --- |
 | 关联功能需求编号 | CORE-002；CORE-003；LEVEL-002；BOSS-001；BOSS-002；BOSS-003；BOSS-004；BOSS-005；RITUAL-010；BOSS-006 |
 | 唯一测试编号 | TC-INTEGRATION-010-01 |
 | 测试目标 | X阶100级突破的普通单人可达性 |
-| 设计依据 | 功能主记录 CORE-002；CORE-003；LEVEL-002；BOSS-001；BOSS-002；BOSS-003；BOSS-004；BOSS-005；RITUAL-010；BOSS-006；00_ProjectManagement/ProjectOverview.md:L24（统一约束）；00_ProjectManagement/SystemDependencies.md:L19（系统关联与依赖）；01_GameDesign/08_PlayerGrowth/PlayerGrowth.md:L13（RPG经验）；01_GameDesign/08_PlayerGrowth/PlayerGrowth.md:L16（突破）；02_ProgressionDesign/ProgressionDesign.md:L53（X：本源超越）；00_ProjectManagement/DesignDecisions_P05-10.md（P05-10已批准规则） |
-| 前置条件 | 未来已具备相应功能与隔离测试副本；仅满足当前阶段已确认数据/能力条件。缺参数或内容时保持阻塞，不使用任意默认值。 |
-| 测试操作 | 为X阶建立本阶物品、有效挑战或同难度任务、资格与法阵的内容来源表；检查不依赖下一阶，未来再走完整突破流程。 |
-| 预期结果 | 100级完成最终突破但等级不增加。指定Boss与同难度任务为OR，普通单人路线不强迫特殊力量。 |
+| 设计依据 | 功能主记录 CORE-002；CORE-003；LEVEL-002；BOSS-001；BOSS-002；BOSS-003；BOSS-004；BOSS-005；RITUAL-010；BOSS-006；00_ProjectManagement/ProjectOverview.md:L24（统一约束）；00_ProjectManagement/SystemDependencies.md:L19（系统关联与依赖）；01_GameDesign/08_PlayerGrowth/PlayerGrowth.md:L13（RPG经验）；01_GameDesign/08_PlayerGrowth/PlayerGrowth.md:L16（突破）；02_ProgressionDesign/ProgressionDesign.md:L53（X：本源超越）；00_ProjectManagement/DesignDecisions_P05-10.md（P05-10已批准规则）；GDD V1.2/需求V1.5正式发布；P09-11-DC-01 |
+| 前置条件 | 按本阶段所选完整批准路线准备条件；Boss路线检查必要个人资格和指定物，非Boss不强加Boss或未配置材料。未来已具备相应功能与隔离测试副本；仅满足当前阶段已确认数据/能力条件。缺参数或内容时保持阻塞，不使用任意默认值。 |
+| 测试操作 | 为X阶按实际批准的完整路线建立条件和指定法阵来源表；只在该路线要求时列物品及Boss/任务个人资格；检查不依赖下一阶，未来再走完整突破流程。 |
+| 预期结果 | 100级完成最终突破但等级不增加。指定Boss与同难度任务为OR，普通单人路线不强迫特殊力量。 V1.5共同边界：Boss/试炼完成不直接写阶段或最终突破；仅主动指定仪式成功结算才开阶/记录final；100仍需主动最终仪式且无101。具体未定规则仍阻塞，测试未执行。 |
 | 边界条件 | 提前挑战保留；不能要求本次仪式已完成才允许进入；其余推荐功能不变成硬等级锁。 |
 | 异常情况 | 物品若只能在突破后取得、奖励未保底或仅多人可完成，记录阻塞；当前不虚构可达证据。 |
 | 适用游玩阶段 | X阶末 |
@@ -6392,19 +5690,17 @@
 | 主归属领域 | INTEGRATION |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-INTEGRATION-011-01"></a>
-
-### TC-INTEGRATION-011-01
+## TC-INTEGRATION-011-01
 
 | 字段 | 内容 |
 | --- | --- |
 | 关联功能需求编号 | CORE-005；SPELL-001；COMBAT-001；RITUAL-001；BOSS-001；WORLD-001 |
 | 唯一测试编号 | TC-INTEGRATION-011-01 |
 | 测试目标 | I阶最小体验与候选时长边界 |
-| 设计依据 | 功能主记录 CORE-005；SPELL-001；COMBAT-001；RITUAL-001；BOSS-001；WORLD-001；02_ProgressionDesign/ProgressionDesign.md:L26（I：初始觉醒）；01_GameDesign/07_SpellSystem/SpellSystem.md:L14（阶段例子）；01_GameDesign/09_CombatEquipment/CombatEquipment.md:L6（战斗基线）；01_GameDesign/08_PlayerGrowth/PlayerGrowth.md:L11（RPG经验）；01_GameDesign/08_PlayerGrowth/PlayerGrowth.md:L16（突破）；01_GameDesign/10_WorldExploration/WorldExploration.md:L6（V0.12修订基线）；00_ProjectManagement/DesignDecisions_P05-10.md（P05-10已批准规则） |
-| 前置条件 | 未来已具备相应功能与隔离测试副本；仅满足当前阶段已确认数据/能力条件。缺参数或内容时保持阻塞，不使用任意默认值。 |
+| 设计依据 | 功能主记录 CORE-005；SPELL-001；COMBAT-001；RITUAL-001；BOSS-001；WORLD-001；02_ProgressionDesign/ProgressionDesign.md:L26（I：初始觉醒）；01_GameDesign/07_SpellSystem/SpellSystem.md:L14（阶段例子）；01_GameDesign/09_CombatEquipment/CombatEquipment.md:L6（战斗基线）；01_GameDesign/08_PlayerGrowth/PlayerGrowth.md:L11（RPG经验）；01_GameDesign/08_PlayerGrowth/PlayerGrowth.md:L16（突破）；01_GameDesign/10_WorldExploration/WorldExploration.md:L6（V0.12修订基线）；00_ProjectManagement/DesignDecisions_P05-10.md（P05-10已批准规则）；GDD V1.2/需求V1.5正式发布；P09-11-DC-01 |
+| 前置条件 | 按本阶段所选完整批准路线准备条件；Boss路线检查必要个人资格和指定物，非Boss不强加Boss或未配置材料。未来已具备相应功能与隔离测试副本；仅满足当前阶段已确认数据/能力条件。缺参数或内容时保持阻塞，不使用任意默认值。 |
 | 测试操作 | 只使用已有预设施法、基础战斗、正常基地、经验转换和突破条件设计路线。 |
-| 预期结果 | 不要求完整构筑、深研究、多群系节点；2–4小时只能记录体验预算，不能作为固定通过阈值。 |
+| 预期结果 | 不要求完整构筑、深研究、多群系节点；2–4小时只能记录体验预算，不能作为固定通过阈值。 V1.5共同边界：Boss/试炼完成不直接写阶段或最终突破；仅主动指定仪式成功结算才开阶/记录final；100仍需主动最终仪式且无101。具体未定规则仍阻塞，测试未执行。 |
 | 边界条件 | 不提前加入完整十二元素试炼、高阶法则或全部隐藏职业。 |
 | 异常情况 | 缺本阶内容时保持阻塞，不能用候选时长代替功能验收。 |
 | 适用游玩阶段 | I |
@@ -6418,9 +5714,7 @@
 | 主归属领域 | INTEGRATION |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-INTEGRATION-012-01"></a>
-
-### TC-INTEGRATION-012-01
+## TC-INTEGRATION-012-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -6444,9 +5738,7 @@
 | 主归属领域 | INTEGRATION |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-INTEGRATION-013-01"></a>
-
-### TC-INTEGRATION-013-01
+## TC-INTEGRATION-013-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -6470,19 +5762,17 @@
 | 主归属领域 | INTEGRATION |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-INTEGRATION-014-01"></a>
-
-### TC-INTEGRATION-014-01
+## TC-INTEGRATION-014-01
 
 | 字段 | 内容 |
 | --- | --- |
 | 关联功能需求编号 | PLAYER-002；PLAYER-003；LEVEL-001；SKILL-001；RESEARCH-008；BOSS-004 |
 | 唯一测试编号 | TC-INTEGRATION-014-01 |
 | 测试目标 | 死亡与再次进入的永久记录组合 |
-| 设计依据 | 功能主记录 PLAYER-002；PLAYER-003；LEVEL-001；SKILL-001；RESEARCH-008；BOSS-004；00_ProjectManagement/SystemDependencies.md:L7（系统关联与依赖）；01_GameDesign/08_PlayerGrowth/PlayerGrowth.md:L13（RPG经验）；01_GameDesign/08_PlayerGrowth/PlayerGrowth.md:L11（RPG经验）；01_GameDesign/03_ClassSystem/ClassSystem.md:L6（基线）；01_GameDesign/06_MagicResearch/MagicResearch.md:L8（基线）；01_GameDesign/08_PlayerGrowth/PlayerGrowth.md:L16（突破）；00_ProjectManagement/DesignDecisions_P05-10.md（P05-10已批准规则） |
-| 前置条件 | 未来已具备相应功能与隔离测试副本；仅满足当前阶段已确认数据/能力条件。缺参数或内容时保持阻塞，不使用任意默认值。 |
+| 设计依据 | 功能主记录 PLAYER-002；PLAYER-003；LEVEL-001；SKILL-001；RESEARCH-008；BOSS-004；00_ProjectManagement/SystemDependencies.md:L7（系统关联与依赖）；01_GameDesign/08_PlayerGrowth/PlayerGrowth.md:L13（RPG经验）；01_GameDesign/08_PlayerGrowth/PlayerGrowth.md:L11（RPG经验）；01_GameDesign/03_ClassSystem/ClassSystem.md:L6（基线）；01_GameDesign/06_MagicResearch/MagicResearch.md:L8（基线）；01_GameDesign/08_PlayerGrowth/PlayerGrowth.md:L16（突破）；00_ProjectManagement/DesignDecisions_P05-10.md（P05-10已批准规则）；GDD V1.2/需求V1.5正式发布；P09-11-DC-01 |
+| 前置条件 | 按本阶段所选完整批准路线准备条件；Boss路线检查必要个人资格和指定物，非Boss不强加Boss或未配置材料。未来已具备相应功能与隔离测试副本；仅满足当前阶段已确认数据/能力条件。缺参数或内容时保持阻塞，不使用任意默认值。 |
 | 测试操作 | 未来记录成长快照，死亡、正常退出并重进，逐类核对经验等级技能知识资格。 |
-| 预期结果 | 永久成长不因死亡清空，已有效资格按既有规则保留，物理损失和原版经验规则独立判断。 |
+| 预期结果 | 永久成长不因死亡清空，已有效资格按既有规则保留，物理损失和原版经验规则独立判断。 V1.5共同边界：Boss/试炼完成不直接写阶段或最终突破；仅主动指定仪式成功结算才开阶/记录final；100仍需主动最终仪式且无101。具体未定规则仍阻塞，测试未执行。 |
 | 边界条件 | 资格无效样本不能误被授予；不将所有物品视为永久知识。 |
 | 异常情况 | 损坏存档恢复方式是工程建议，不能自动宣称零丢失。 |
 | 适用游玩阶段 | I起 |
@@ -6496,9 +5786,7 @@
 | 主归属领域 | INTEGRATION |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-INTEGRATION-015-01"></a>
-
-### TC-INTEGRATION-015-01
+## TC-INTEGRATION-015-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -6522,9 +5810,7 @@
 | 主归属领域 | INTEGRATION |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-INTEGRATION-016-01"></a>
-
-### TC-INTEGRATION-016-01
+## TC-INTEGRATION-016-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -6548,19 +5834,17 @@
 | 主归属领域 | INTEGRATION |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-INTEGRATION-017-01"></a>
-
-### TC-INTEGRATION-017-01
+## TC-INTEGRATION-017-01
 
 | 字段 | 内容 |
 | --- | --- |
 | 关联功能需求编号 | MULTI-006；MULTI-009；MULTI-010；BOSS-005 |
 | 唯一测试编号 | TC-INTEGRATION-017-01 |
 | 测试目标 | 多人领奖、重连和重复请求组合 |
-| 设计依据 | 功能主记录 MULTI-006；MULTI-009；MULTI-010；BOSS-005；02_ProgressionDesign/Multiplayer.md:L5（单人与多人统一规则）；01_GameDesign/08_PlayerGrowth/PlayerGrowth.md:L16（突破）；00_ProjectManagement/DesignDecisions_P05-10.md（P05-10已批准规则） |
-| 前置条件 | 未来已具备相应功能与隔离测试副本；仅满足当前阶段已确认数据/能力条件。缺参数或内容时保持阻塞，不使用任意默认值。 |
+| 设计依据 | 功能主记录 MULTI-006；MULTI-009；MULTI-010；BOSS-005；02_ProgressionDesign/Multiplayer.md:L5（单人与多人统一规则）；01_GameDesign/08_PlayerGrowth/PlayerGrowth.md:L16（突破）；00_ProjectManagement/DesignDecisions_P05-10.md（P05-10已批准规则）；GDD V1.2/需求V1.5正式发布；P09-11-DC-01 |
+| 前置条件 | 按本阶段所选完整批准路线准备条件；Boss路线检查必要个人资格和指定物，非Boss不强加Boss或未配置材料。未来已具备相应功能与隔离测试副本；仅满足当前阶段已确认数据/能力条件。缺参数或内容时保持阻塞，不使用任意默认值。 |
 | 测试操作 | 设计两位有效参与者，分别在结算前后断线/重连并重试各自领奖的场景。 |
-| 预期结果 | 个人有效资格保留、同份关键奖励不重复；周期与未结算贡献按确认规则，普通掉落分配不被自动定案。 |
+| 预期结果 | 个人有效资格保留、同份关键奖励不重复；周期与未结算贡献按确认规则，普通掉落分配不被自动定案。 V1.5共同边界：Boss/试炼完成不直接写阶段或最终突破；仅主动指定仪式成功结算才开阶/记录final；100仍需主动最终仪式且无101。具体未定规则仍阻塞，测试未执行。 |
 | 边界条件 | 区分已领取、有效未领取、未合格、下一周期。 |
 | 异常情况 | 未明确周期或提交语义时保留阻塞，不宣称已防所有复制漏洞。 |
 | 适用游玩阶段 | I起 |
@@ -6574,9 +5858,7 @@
 | 主归属领域 | INTEGRATION |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-INTEGRATION-018-01"></a>
-
-### TC-INTEGRATION-018-01
+## TC-INTEGRATION-018-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -6600,9 +5882,7 @@
 | 主归属领域 | INTEGRATION |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-INTEGRATION-019-01"></a>
-
-### TC-INTEGRATION-019-01
+## TC-INTEGRATION-019-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -6626,9 +5906,7 @@
 | 主归属领域 | INTEGRATION |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-INTEGRATION-020-01"></a>
-
-### TC-INTEGRATION-020-01
+## TC-INTEGRATION-020-01
 
 | 字段 | 内容 |
 | --- | --- |
@@ -6652,19 +5930,17 @@
 | 主归属领域 | INTEGRATION |
 | 执行证据 | 未产生（仅用例设计） |
 
-<a id="TC-RITUAL-001-04"></a>
-
-### TC-RITUAL-001-04
+## TC-RITUAL-001-04
 
 | 字段 | 内容 |
 | --- | --- |
 | 关联功能需求编号 | RITUAL-001；LEVEL-002 |
 | 唯一测试编号 | TC-RITUAL-001-04 |
 | 测试目标 | 转换恰好到阶段上限 |
-| 设计依据 | 00_ProjectManagement/DesignDecisions_P05-10.md#AD-04-01；相关功能RITUAL-001；LEVEL-002 |
-| 前置条件 | 未来具备隔离存档及对应实现；设已批准样本中到本阶封顶恰需原版经验E、现有E |
+| 设计依据 | 00_ProjectManagement/DesignDecisions_P05-10.md#AD-04-01；相关功能RITUAL-001；LEVEL-002；GDD V1.2/需求V1.5正式发布；P09-11-DC-01 |
+| 前置条件 | 按本阶段所选完整批准路线准备条件；Boss路线检查必要个人资格和指定物，非Boss不强加Boss或未配置材料。未来具备隔离存档及对应实现；设已批准样本中到本阶封顶恰需原版经验E、现有E |
 | 测试操作 | 预览并执行指定E |
-| 预期结果 | 到达本阶上限，扣除恰需量，预览一致，不自动突破 |
+| 预期结果 | 到达本阶上限，扣除恰需量，预览一致，不自动突破 V1.5共同边界：Boss/试炼完成不直接写阶段或最终突破；仅主动指定仪式成功结算才开阶/记录final；100仍需主动最终仪式且无101。具体未定规则仍阻塞，测试未执行。 |
 | 边界条件 | 分别10/20；E仅参数符号 |
 | 异常情况 | 重复提交不能双扣 |
 | 适用游玩阶段 | I/II；20突破仅新上限与状态交接 |
@@ -6678,19 +5954,17 @@
 | 主归属领域 | RITUAL |
 | 执行证据 | 未产生（仅测试设计） |
 
-<a id="TC-RITUAL-001-05"></a>
-
-### TC-RITUAL-001-05
+## TC-RITUAL-001-05
 
 | 字段 | 内容 |
 | --- | --- |
 | 关联功能需求编号 | RITUAL-001；RITUAL-003；LEVEL-002 |
 | 唯一测试编号 | TC-RITUAL-001-05 |
 | 测试目标 | 超过阶段所需及原版剩余不扣 |
-| 设计依据 | 00_ProjectManagement/DesignDecisions_P05-10.md#AD-04-01；相关功能RITUAL-001；RITUAL-003；LEVEL-002 |
-| 前置条件 | 未来具备隔离存档及对应实现；现有原版经验V大于本阶需要E |
+| 设计依据 | 00_ProjectManagement/DesignDecisions_P05-10.md#AD-04-01；相关功能RITUAL-001；RITUAL-003；LEVEL-002；GDD V1.2/需求V1.5正式发布；P09-11-DC-01 |
+| 前置条件 | 按本阶段所选完整批准路线准备条件；Boss路线检查必要个人资格和指定物，非Boss不强加Boss或未配置材料。未来具备隔离存档及对应实现；现有原版经验V大于本阶需要E |
 | 测试操作 | 请求全部及指定超额输入，记录前后余额 |
-| 预期结果 | 只转E允许结果；V-E保留，RPG不越阶段；封顶后原版经验仍可获得和保留 |
+| 预期结果 | 只转E允许结果；V-E保留，RPG不越阶段；封顶后原版经验仍可获得和保留 V1.5共同边界：Boss/试炼完成不直接写阶段或最终突破；仅主动指定仪式成功结算才开阶/记录final；100仍需主动最终仪式且无101。具体未定规则仍阻塞，测试未执行。 |
 | 边界条件 | 封顶前/已封顶，正余额/零可转 |
 | 异常情况 | 不产生负经验或无说明扣除 |
 | 适用游玩阶段 | I/II；20突破仅新上限与状态交接 |
@@ -6704,9 +5978,7 @@
 | 主归属领域 | RITUAL |
 | 执行证据 | 未产生（仅测试设计） |
 
-<a id="TC-RITUAL-002-02"></a>
-
-### TC-RITUAL-002-02
+## TC-RITUAL-002-02
 
 | 字段 | 内容 |
 | --- | --- |
@@ -6730,9 +6002,7 @@
 | 主归属领域 | RITUAL |
 | 执行证据 | 未产生（仅测试设计） |
 
-<a id="TC-RITUAL-003-03"></a>
-
-### TC-RITUAL-003-03
+## TC-RITUAL-003-03
 
 | 字段 | 内容 |
 | --- | --- |
@@ -6756,9 +6026,7 @@
 | 主归属领域 | RITUAL |
 | 执行证据 | 未产生（仅测试设计） |
 
-<a id="TC-RITUAL-004-03"></a>
-
-### TC-RITUAL-004-03
+## TC-RITUAL-004-03
 
 | 字段 | 内容 |
 | --- | --- |
@@ -6782,19 +6050,17 @@
 | 主归属领域 | RITUAL |
 | 执行证据 | 未产生（仅测试设计） |
 
-<a id="TC-RITUAL-005-03"></a>
-
-### TC-RITUAL-005-03
+## TC-RITUAL-005-03
 
 | 字段 | 内容 |
 | --- | --- |
 | 关联功能需求编号 | RITUAL-005；LEVEL-002 |
 | 唯一测试编号 | TC-RITUAL-005-03 |
 | 测试目标 | 目标RPG模式不跨未突破阶段 |
-| 设计依据 | 00_ProjectManagement/DesignDecisions_P05-10.md#AD-04-01；相关功能RITUAL-005；LEVEL-002 |
-| 前置条件 | 未来具备隔离存档及对应实现；本阶内、封顶与下一阶段目标样本 |
+| 设计依据 | 00_ProjectManagement/DesignDecisions_P05-10.md#AD-04-01；相关功能RITUAL-005；LEVEL-002；GDD V1.2/需求V1.5正式发布；P09-11-DC-01 |
+| 前置条件 | 按本阶段所选完整批准路线准备条件；Boss路线检查必要个人资格和指定物，非Boss不强加Boss或未配置材料。未来具备隔离存档及对应实现；本阶内、封顶与下一阶段目标样本 |
 | 测试操作 | 分别设置目标并预览执行 |
-| 预期结果 | 不得超过当前阶段上限；超额不扣，不绕过突破 |
+| 预期结果 | 不得超过当前阶段上限；超额不扣，不绕过突破 V1.5共同边界：Boss/试炼完成不直接写阶段或最终突破；仅主动指定仪式成功结算才开阶/记录final；100仍需主动最终仪式且无101。具体未定规则仍阻塞，测试未执行。 |
 | 边界条件 | 目标超限提示/截断UI不预选 |
 | 异常情况 | 不足输入不允许凭空经验 |
 | 适用游玩阶段 | I/II；20突破仅新上限与状态交接 |
@@ -6808,19 +6074,17 @@
 | 主归属领域 | RITUAL |
 | 执行证据 | 未产生（仅测试设计） |
 
-<a id="TC-LEVEL-006-02"></a>
-
-### TC-LEVEL-006-02
+## TC-LEVEL-006-02
 
 | 字段 | 内容 |
 | --- | --- |
 | 关联功能需求编号 | LEVEL-003；LEVEL-006 |
 | 唯一测试编号 | TC-LEVEL-006-02 |
 | 测试目标 | 封顶特殊任务奖励进入待领取池 |
-| 设计依据 | 00_ProjectManagement/DesignDecisions_P05-10.md#AD-04-02；相关功能LEVEL-003；LEVEL-006 |
-| 前置条件 | 未来具备隔离存档及对应实现；封顶角色，直接奖励Q |
+| 设计依据 | 00_ProjectManagement/DesignDecisions_P05-10.md#AD-04-02；相关功能LEVEL-003；LEVEL-006；GDD V1.2/需求V1.5正式发布；P09-11-DC-01 |
+| 前置条件 | 按本阶段所选完整批准路线准备条件；Boss路线检查必要个人资格和指定物，非Boss不强加Boss或未配置材料。未来具备隔离存档及对应实现；封顶角色，直接奖励Q |
 | 测试操作 | 完成合法特殊任务奖励结算 |
-| 预期结果 | Q进入待领取池，无需再转化，不即时越阶段；非封顶部分只填当前可容纳部分 |
+| 预期结果 | Q进入待领取池，无需再转化，不即时越阶段；非封顶部分只填当前可容纳部分 V1.5共同边界：Boss/试炼完成不直接写阶段或最终突破；仅主动指定仪式成功结算才开阶/记录final；100仍需主动最终仪式且无101。具体未定规则仍阻塞，测试未执行。 |
 | 边界条件 | 恰好容纳/部分溢出/全部溢出 |
 | 异常情况 | 同一奖励重试不得多记 |
 | 适用游玩阶段 | I/II；20突破仅新上限与状态交接 |
@@ -6834,19 +6098,17 @@
 | 主归属领域 | LEVEL |
 | 执行证据 | 未产生（仅测试设计） |
 
-<a id="TC-LEVEL-006-03"></a>
-
-### TC-LEVEL-006-03
+## TC-LEVEL-006-03
 
 | 字段 | 内容 |
 | --- | --- |
 | 关联功能需求编号 | LEVEL-006；PLAYER-002；PLAYER-003 |
 | 唯一测试编号 | TC-LEVEL-006-03 |
 | 测试目标 | 待领取持久化及死亡保留 |
-| 设计依据 | 00_ProjectManagement/DesignDecisions_P05-10.md#AD-04-02；相关功能LEVEL-006；PLAYER-002；PLAYER-003 |
-| 前置条件 | 未来具备隔离存档及对应实现；具有已记账待领取经验及永久状态 |
+| 设计依据 | 00_ProjectManagement/DesignDecisions_P05-10.md#AD-04-02；相关功能LEVEL-006；PLAYER-002；PLAYER-003；GDD V1.2/需求V1.5正式发布；P09-11-DC-01 |
+| 前置条件 | 按本阶段所选完整批准路线准备条件；Boss路线检查必要个人资格和指定物，非Boss不强加Boss或未配置材料。未来具备隔离存档及对应实现；具有已记账待领取经验及永久状态 |
 | 测试操作 | 记录、死亡、正常退出重进后比较 |
-| 预期结果 | 待领取余额、RPG成长、资格和突破记录不因死亡或重进丢失 |
+| 预期结果 | 待领取余额、RPG成长、资格和突破记录不因死亡或重进丢失 V1.5共同边界：Boss/试炼完成不直接写阶段或最终突破；仅主动指定仪式成功结算才开阶/记录final；100仍需主动最终仪式且无101。具体未定规则仍阻塞，测试未执行。 |
 | 边界条件 | 原版经验/实体遗留物另判 |
 | 异常情况 | 异常损坏处置不预设清空 |
 | 适用游玩阶段 | I/II；20突破仅新上限与状态交接 |
@@ -6860,19 +6122,17 @@
 | 主归属领域 | LEVEL |
 | 执行证据 | 未产生（仅测试设计） |
 
-<a id="TC-LEVEL-006-04"></a>
-
-### TC-LEVEL-006-04
+## TC-LEVEL-006-04
 
 | 字段 | 内容 |
 | --- | --- |
 | 关联功能需求编号 | LEVEL-006；RITUAL-010；BOSS-001 |
 | 唯一测试编号 | TC-LEVEL-006-04 |
 | 测试目标 | 突破后自动结算 |
-| 设计依据 | 00_ProjectManagement/DesignDecisions_P05-10.md#AD-04-03；相关功能LEVEL-006；RITUAL-010；BOSS-001 |
-| 前置条件 | 未来具备隔离存档及对应实现；封顶且全部突破条件满足、待领取池有量 |
+| 设计依据 | 00_ProjectManagement/DesignDecisions_P05-10.md#AD-04-03；相关功能LEVEL-006；RITUAL-010；BOSS-001；GDD V1.2/需求V1.5正式发布；P09-11-DC-01 |
+| 前置条件 | 按本阶段所选完整批准路线准备条件；Boss路线检查必要个人资格和指定物，非Boss不强加Boss或未配置材料。未来具备隔离存档及对应实现；封顶且全部突破条件满足、待领取池有量 |
 | 测试操作 | 主动成功突破，观察自动结算 |
-| 预期结果 | 无需再次转换或手动领经验，按新阶段上限结算，扣除对应池余额，不重复扣原版经验 |
+| 预期结果 | 无需再次转换或手动领经验，按新阶段上限结算，扣除对应池余额，不重复扣原版经验 V1.5共同边界：Boss/试炼完成不直接写阶段或最终突破；仅主动指定仪式成功结算才开阶/记录final；100仍需主动最终仪式且无101。具体未定规则仍阻塞，测试未执行。 |
 | 边界条件 | 池为0/小于新阶段容量/恰好容量 |
 | 异常情况 | 同一成功事件重放不重复发经验 |
 | 适用游玩阶段 | I/II；20突破仅新上限与状态交接 |
@@ -6886,19 +6146,17 @@
 | 主归属领域 | LEVEL |
 | 执行证据 | 未产生（仅测试设计） |
 
-<a id="TC-LEVEL-006-05"></a>
-
-### TC-LEVEL-006-05
+## TC-LEVEL-006-05
 
 | 字段 | 内容 |
 | --- | --- |
 | 关联功能需求编号 | LEVEL-006；LEVEL-002；BOSS-001 |
 | 唯一测试编号 | TC-LEVEL-006-05 |
 | 测试目标 | 大量待领取到新上限停止且不跳突破 |
-| 设计依据 | 00_ProjectManagement/DesignDecisions_P05-10.md#AD-04-03；相关功能LEVEL-006；LEVEL-002；BOSS-001 |
-| 前置条件 | 未来具备隔离存档及对应实现；待领取量大于新阶段容量 |
+| 设计依据 | 00_ProjectManagement/DesignDecisions_P05-10.md#AD-04-03；相关功能LEVEL-006；LEVEL-002；BOSS-001；GDD V1.2/需求V1.5正式发布；P09-11-DC-01 |
+| 前置条件 | 按本阶段所选完整批准路线准备条件；Boss路线检查必要个人资格和指定物，非Boss不强加Boss或未配置材料。未来具备隔离存档及对应实现；待领取量大于新阶段容量 |
 | 测试操作 | 完成一次合法突破 |
-| 预期结果 | 只结算至新阶段上限；余量保存，下一次突破仍需全部个人资格/物品/主动仪式 |
+| 预期结果 | 只结算至新阶段上限；余量保存，下一次突破仍需全部个人资格/物品/主动仪式 V1.5共同边界：Boss/试炼完成不直接写阶段或最终突破；仅主动指定仪式成功结算才开阶/记录final；100仍需主动最终仪式且无101。具体未定规则仍阻塞，测试未执行。 |
 | 边界条件 | 10至20及20至III上限状态；不要求III内容 |
 | 异常情况 | 不能一口气跳多次突破 |
 | 适用游玩阶段 | I/II；20突破仅新上限与状态交接 |
@@ -6912,19 +6170,17 @@
 | 主归属领域 | LEVEL |
 | 执行证据 | 未产生（仅测试设计） |
 
-<a id="TC-LEVEL-006-06"></a>
-
-### TC-LEVEL-006-06
+## TC-LEVEL-006-06
 
 | 字段 | 内容 |
 | --- | --- |
 | 关联功能需求编号 | LEVEL-006；PLAYER-002 |
 | 唯一测试编号 | TC-LEVEL-006-06 |
 | 测试目标 | 待领取与自动结算重复领取防护 |
-| 设计依据 | 00_ProjectManagement/DesignDecisions_P05-10.md#AD-04-02；相关功能LEVEL-006；PLAYER-002 |
-| 前置条件 | 未来具备隔离存档及对应实现；同份任务奖励/同次突破结果的可识别样本 |
+| 设计依据 | 00_ProjectManagement/DesignDecisions_P05-10.md#AD-04-02；相关功能LEVEL-006；PLAYER-002；GDD V1.2/需求V1.5正式发布；P09-11-DC-01 |
+| 前置条件 | 按本阶段所选完整批准路线准备条件；Boss路线检查必要个人资格和指定物，非Boss不强加Boss或未配置材料。未来具备隔离存档及对应实现；同份任务奖励/同次突破结果的可识别样本 |
 | 测试操作 | 重复请求、重进及恢复后重放结算事件 |
-| 预期结果 | 同份奖励只记一次、同次经验只发一次；有效未结算余量保留 |
+| 预期结果 | 同份奖励只记一次、同次经验只发一次；有效未结算余量保留 V1.5共同边界：Boss/试炼完成不直接写阶段或最终突破；仅主动指定仪式成功结算才开阶/记录final；100仍需主动最终仪式且无101。具体未定规则仍阻塞，测试未执行。 |
 | 边界条件 | 正常重试与不同合法奖励要区分 |
 | 异常情况 | 不因去重丢失合法资格/余量 |
 | 适用游玩阶段 | I/II；20突破仅新上限与状态交接 |
@@ -6938,19 +6194,17 @@
 | 主归属领域 | LEVEL |
 | 执行证据 | 未产生（仅测试设计） |
 
-<a id="TC-BOSS-004-03"></a>
-
-### TC-BOSS-004-03
+## TC-BOSS-004-03
 
 | 字段 | 内容 |
 | --- | --- |
 | 关联功能需求编号 | BOSS-004；BOSS-002 |
 | 唯一测试编号 | TC-BOSS-004-03 |
 | 测试目标 | 提前完成Boss挑战 |
-| 设计依据 | 00_ProjectManagement/DesignDecisions_P05-10.md#AD-05-01；相关功能BOSS-004；BOSS-002 |
-| 前置条件 | 未来具备隔离存档及对应实现；未到本阶上限的角色具备合法挑战条件 |
+| 设计依据 | 00_ProjectManagement/DesignDecisions_P05-10.md#AD-05-01；相关功能BOSS-004；BOSS-002；GDD V1.2/需求V1.5正式发布；P09-11-DC-01 |
+| 前置条件 | 按本阶段所选完整批准路线准备条件；Boss路线检查必要个人资格和指定物，非Boss不强加Boss或未配置材料。未来具备隔离存档及对应实现；未到本阶上限的角色具备合法挑战条件 |
 | 测试操作 | 完成挑战后升级至上限 |
-| 预期结果 | 个人有效资格提前记录且永久有效，不强制重打 |
+| 预期结果 | 个人有效资格提前记录且永久有效，不强制重打 V1.5共同边界：Boss/试炼完成不直接写阶段或最终突破；仅主动指定仪式成功结算才开阶/记录final；100仍需主动最终仪式且无101。具体未定规则仍阻塞，测试未执行。 |
 | 边界条件 | 提前数级/已到上限 |
 | 异常情况 | 丢物不丢资格 |
 | 适用游玩阶段 | I/II；20突破仅新上限与状态交接 |
@@ -6964,20 +6218,18 @@
 | 主归属领域 | BOSS |
 | 执行证据 | 未产生（仅测试设计） |
 
-<a id="TC-BOSS-001-03"></a>
-
-### TC-BOSS-001-03
+## TC-BOSS-001-03
 
 | 字段 | 内容 |
 | --- | --- |
 | 关联功能需求编号 | BOSS-001；BOSS-002；RITUAL-010 |
 | 唯一测试编号 | TC-BOSS-001-03 |
 | 测试目标 | 仅有交易物品无个人资格不能突破 |
-| 设计依据 | 00_ProjectManagement/DesignDecisions_P05-10.md#AD-05-01；相关功能BOSS-001；BOSS-002；RITUAL-010 |
-| 前置条件 | 未来具备隔离存档及对应实现；封顶、持有交易/赠送关键物品，个人无资格 |
+| 设计依据 | 00_ProjectManagement/DesignDecisions_P05-10.md#AD-05-01；相关功能BOSS-001；BOSS-002；RITUAL-010；GDD V1.2/需求V1.5正式发布；P09-11-DC-01 |
+| 前置条件 | 按本阶段所选完整批准路线准备条件；Boss路线检查必要个人资格和指定物，非Boss不强加Boss或未配置材料。未来具备隔离存档及对应实现；封顶、持有交易/赠送关键物品，个人无资格 |
 | 测试操作 | 主动请求仪式 |
-| 预期结果 | 不突破、不耗物、不伪造个人资格或突破记录 |
-| 边界条件 | 交易/赠送/直接持有均不替代挑战 |
+| 预期结果 | 不突破、不耗物、不伪造个人资格或突破记录 V1.5共同边界：Boss/试炼完成不直接写阶段或最终突破；仅主动指定仪式成功结算才开阶/记录final；100仍需主动最终仪式且无101。具体未定规则仍阻塞，测试未执行。 |
+| 边界条件 | 对于配置Boss个人资格的所选路线，交易/赠送/直接持有均不替代必要个人挑战资格；本人掉落/转移限制仍待确认 |
 | 异常情况 | 重复请求仍不绕过 |
 | 适用游玩阶段 | I/II；20突破仅新上限与状态交接 |
 | 单人或多人适用范围 | 单人；未来多人另作对应隔离/同步验证，不前置当前测试 |
@@ -6990,19 +6242,17 @@
 | 主归属领域 | BOSS |
 | 执行证据 | 未产生（仅测试设计） |
 
-<a id="TC-BOSS-001-04"></a>
-
-### TC-BOSS-001-04
+## TC-BOSS-001-04
 
 | 字段 | 内容 |
 | --- | --- |
 | 关联功能需求编号 | BOSS-001；BOSS-004；RITUAL-010 |
 | 唯一测试编号 | TC-BOSS-001-04 |
 | 测试目标 | 有资格但缺物品不能突破 |
-| 设计依据 | 00_ProjectManagement/DesignDecisions_P05-10.md#AD-05-03；相关功能BOSS-001；BOSS-004；RITUAL-010 |
-| 前置条件 | 未来具备隔离存档及对应实现；封顶且个人资格有效，物品丢失或未取得 |
+| 设计依据 | 00_ProjectManagement/DesignDecisions_P05-10.md#AD-05-03；相关功能BOSS-001；BOSS-004；RITUAL-010；GDD V1.2/需求V1.5正式发布；P09-11-DC-01 |
+| 前置条件 | 按本阶段所选完整批准路线准备条件；Boss路线检查必要个人资格和指定物，非Boss不强加Boss或未配置材料。未来具备隔离存档及对应实现；封顶且个人资格有效，物品丢失或未取得 |
 | 测试操作 | 请求仪式；合法重获后再请求 |
-| 预期结果 | 缺物不突破且资格保留；重新获得后可在全部条件满足时主动突破 |
+| 预期结果 | 缺物不突破且资格保留；重新获得后可在全部条件满足时主动突破 V1.5共同边界：Boss/试炼完成不直接写阶段或最终突破；仅主动指定仪式成功结算才开阶/记录final；100仍需主动最终仪式且无101。具体未定规则仍阻塞，测试未执行。 |
 | 边界条件 | 丢失、放置他处等持有边界待定 |
 | 异常情况 | 不得因丢物删除资格 |
 | 适用游玩阶段 | I/II；20突破仅新上限与状态交接 |
@@ -7016,19 +6266,17 @@
 | 主归属领域 | BOSS |
 | 执行证据 | 未产生（仅测试设计） |
 
-<a id="TC-BOSS-003-03"></a>
-
-### TC-BOSS-003-03
+## TC-BOSS-003-03
 
 | 字段 | 内容 |
 | --- | --- |
 | 关联功能需求编号 | BOSS-003；BOSS-002；BOSS-001 |
 | 唯一测试编号 | TC-BOSS-003-03 |
 | 测试目标 | 等价任务独立突破路线 |
-| 设计依据 | 00_ProjectManagement/DesignDecisions_P05-10.md#AD-05-01；相关功能BOSS-003；BOSS-002；BOSS-001 |
-| 前置条件 | 未来具备隔离存档及对应实现；准备合法同难度任务与对应凭证 |
+| 设计依据 | 00_ProjectManagement/DesignDecisions_P05-10.md#AD-05-01；相关功能BOSS-003；BOSS-002；BOSS-001；GDD V1.2/需求V1.5正式发布；P09-11-DC-01 |
+| 前置条件 | 按本阶段所选完整批准路线准备条件；Boss路线检查必要个人资格和指定物，非Boss不强加Boss或未配置材料。未来具备隔离存档及对应实现；准备合法同难度任务与对应凭证 |
 | 测试操作 | 仅走任务路线取得个人资格/凭证，封顶后主动仪式 |
-| 预期结果 | 可合法突破，不要求Boss挑战或Boss随机掉落；任务凭证按任务规则提供 |
+| 预期结果 | 可合法突破，不要求Boss挑战或Boss随机掉落；任务凭证按任务规则提供 V1.5共同边界：Boss/试炼完成不直接写阶段或最终突破；仅主动指定仪式成功结算才开阶/记录final；100仍需主动最终仪式且无101。具体未定规则仍阻塞，测试未执行。 |
 | 边界条件 | 资格和凭证不能互相替代 |
 | 异常情况 | 仅交易任务凭证仍不得替代资格 |
 | 适用游玩阶段 | I/II；20突破仅新上限与状态交接 |
@@ -7042,19 +6290,17 @@
 | 主归属领域 | BOSS |
 | 执行证据 | 未产生（仅测试设计） |
 
-<a id="TC-BOSS-005-03"></a>
-
-### TC-BOSS-005-03
+## TC-BOSS-005-03
 
 | 字段 | 内容 |
 | --- | --- |
 | 关联功能需求编号 | BOSS-005；BOSS-002 |
 | 唯一测试编号 | TC-BOSS-005-03 |
 | 测试目标 | Boss随机掉落递增及最终保底 |
-| 设计依据 | 00_ProjectManagement/DesignDecisions_P05-10.md#AD-05-02；相关功能BOSS-005；BOSS-002 |
-| 前置条件 | 未来具备隔离存档及对应实现；未来已批准概率序列和保底次数N、有效奖励条件 |
+| 设计依据 | 00_ProjectManagement/DesignDecisions_P05-10.md#AD-05-02；相关功能BOSS-005；BOSS-002；GDD V1.2/需求V1.5正式发布；P09-11-DC-01 |
+| 前置条件 | 按本阶段所选完整批准路线准备条件；Boss路线检查必要个人资格和指定物，非Boss不强加Boss或未配置材料。未来具备隔离存档及对应实现；未来已批准概率序列和保底次数N、有效奖励条件 |
 | 测试操作 | 按可复核未掉落序列记录每次概率及N内保底；另测无效条件和重置 |
-| 预期结果 | 连续有效未获物时概率递增且最终保证获得；非每次首杀必掉；任务路线不套Boss随机机制 |
+| 预期结果 | 连续有效未获物时概率递增且最终保证获得；非每次首杀必掉；任务路线不套Boss随机机制 V1.5共同边界：Boss/试炼完成不直接写阶段或最终突破；仅主动指定仪式成功结算才开阶/记录final；100仍需主动最终仪式且无101。具体未定规则仍阻塞，测试未执行。 |
 | 边界条件 | 归属/重置/重复领奖需批准后测试 |
 | 异常情况 | 不使用未经确认次数或伪造掉落实测 |
 | 适用游玩阶段 | I/II；20突破仅新上限与状态交接 |
@@ -7068,20 +6314,18 @@
 | 主归属领域 | BOSS |
 | 执行证据 | 未产生（仅测试设计） |
 
-<a id="TC-RITUAL-010-02"></a>
-
-### TC-RITUAL-010-02
+## TC-RITUAL-010-02
 
 | 字段 | 内容 |
 | --- | --- |
 | 关联功能需求编号 | RITUAL-010；BOSS-004；BOSS-005 |
 | 唯一测试编号 | TC-RITUAL-010-02 |
 | 测试目标 | 成功突破耗物且保留永久资格 |
-| 设计依据 | 00_ProjectManagement/DesignDecisions_P05-10.md#AD-05-04；相关功能RITUAL-010；BOSS-004；BOSS-005 |
-| 前置条件 | 未来具备隔离存档及对应实现；封顶+有效资格+对应物品+合法法阵 |
+| 设计依据 | 00_ProjectManagement/DesignDecisions_P05-10.md#AD-05-04；相关功能RITUAL-010；BOSS-004；BOSS-005；GDD V1.2/需求V1.5正式发布；P09-11-DC-01 |
+| 前置条件 | 按本阶段所选完整批准路线准备条件；Boss路线检查必要个人资格和指定物，非Boss不强加Boss或未配置材料。未来具备隔离存档及对应实现；封顶+有效资格+对应物品+合法法阵 |
 | 测试操作 | 主动执行一次有效突破 |
-| 预期结果 | 正常条件满足必成功，无随机失败；正确耗本次对应物品，资格及完成记录永久保存 |
-| 边界条件 | 100级最终试炼独立，未套用普通试炼细节 |
+| 预期结果 | 正常条件满足必成功，无随机失败；正确耗本次对应物品，资格及完成记录永久保存 V1.5共同边界：Boss/试炼完成不直接写阶段或最终突破；仅主动指定仪式成功结算才开阶/记录final；100仍需主动最终仪式且无101。具体未定规则仍阻塞，测试未执行。 |
+| 边界条件 | 100级最终试炼内容独立；完成最终条件后仍须主动指定最终仪式成功才记录，不套用普通试炼细节；无101，余池政策待确认 |
 | 异常情况 | 重复事件不多耗/多授予 |
 | 适用游玩阶段 | I/II；20突破仅新上限与状态交接 |
 | 单人或多人适用范围 | 单人；未来多人另作对应隔离/同步验证，不前置当前测试 |
@@ -7094,19 +6338,17 @@
 | 主归属领域 | RITUAL |
 | 执行证据 | 未产生（仅测试设计） |
 
-<a id="TC-RITUAL-010-03"></a>
-
-### TC-RITUAL-010-03
+## TC-RITUAL-010-03
 
 | 字段 | 内容 |
 | --- | --- |
 | 关联功能需求编号 | RITUAL-010；BOSS-001 |
 | 唯一测试编号 | TC-RITUAL-010-03 |
 | 测试目标 | 条件不足时不耗物不改记录 |
-| 设计依据 | 00_ProjectManagement/DesignDecisions_P05-10.md#AD-05-04；相关功能RITUAL-010；BOSS-001 |
-| 前置条件 | 未来具备隔离存档及对应实现；分别缺封顶/资格/物品/有效法阵的副本 |
+| 设计依据 | 00_ProjectManagement/DesignDecisions_P05-10.md#AD-05-04；相关功能RITUAL-010；BOSS-001；GDD V1.2/需求V1.5正式发布；P09-11-DC-01 |
+| 前置条件 | 按本阶段所选完整批准路线准备条件；Boss路线检查必要个人资格和指定物，非Boss不强加Boss或未配置材料。未来具备隔离存档及对应实现；分别缺封顶/资格/物品/有效法阵的副本 |
 | 测试操作 | 逐一请求仪式并比较前后 |
-| 预期结果 | 不耗关键物品、不错误修改突破记录；未主动执行也不自动突破 |
+| 预期结果 | 不耗关键物品、不错误修改突破记录；未主动执行也不自动突破 V1.5共同边界：Boss/试炼完成不直接写阶段或最终突破；仅主动指定仪式成功结算才开阶/记录final；100仍需主动最终仪式且无101。具体未定规则仍阻塞，测试未执行。 |
 | 边界条件 | 成功后自动结算与主动突破是两步骤 |
 | 异常情况 | 中断不是随机失败，恢复语义待定 |
 | 适用游玩阶段 | I/II；20突破仅新上限与状态交接 |
@@ -7120,19 +6362,17 @@
 | 主归属领域 | RITUAL |
 | 执行证据 | 未产生（仅测试设计） |
 
-<a id="TC-BOSS-004-04"></a>
-
-### TC-BOSS-004-04
+## TC-BOSS-004-04
 
 | 字段 | 内容 |
 | --- | --- |
 | 关联功能需求编号 | BOSS-004；PLAYER-003；PLAYER-002 |
 | 唯一测试编号 | TC-BOSS-004-04 |
 | 测试目标 | 死亡重进后资格与突破记录保留 |
-| 设计依据 | 00_ProjectManagement/DesignDecisions_P05-10.md#AD-05-03；相关功能BOSS-004；PLAYER-003；PLAYER-002 |
-| 前置条件 | 未来具备隔离存档及对应实现；提前挑战及成功突破两份合法样本 |
+| 设计依据 | 00_ProjectManagement/DesignDecisions_P05-10.md#AD-05-03；相关功能BOSS-004；PLAYER-003；PLAYER-002；GDD V1.2/需求V1.5正式发布；P09-11-DC-01 |
+| 前置条件 | 按本阶段所选完整批准路线准备条件；Boss路线检查必要个人资格和指定物，非Boss不强加Boss或未配置材料。未来具备隔离存档及对应实现；提前挑战及成功突破两份合法样本 |
 | 测试操作 | 死亡、正常退出重进，核对记录 |
-| 预期结果 | 有效资格、已完成突破永久保存；物品消耗或丢失不删除记录 |
+| 预期结果 | 有效资格、已完成突破永久保存；物品消耗或丢失不删除记录 V1.5共同边界：Boss/试炼完成不直接写阶段或最终突破；仅主动指定仪式成功结算才开阶/记录final；100仍需主动最终仪式且无101。具体未定规则仍阻塞，测试未执行。 |
 | 边界条件 | 资格不等于现在持有物品 |
 | 异常情况 | 异常恢复不可默认清除 |
 | 适用游玩阶段 | I/II；20突破仅新上限与状态交接 |
@@ -7146,19 +6386,17 @@
 | 主归属领域 | BOSS |
 | 执行证据 | 未产生（仅测试设计） |
 
-<a id="TC-CORE-003-02"></a>
-
-### TC-CORE-003-02
+## TC-CORE-003-02
 
 | 字段 | 内容 |
 | --- | --- |
 | 关联功能需求编号 | CORE-003；BOSS-001；WORLD-009 |
 | 唯一测试编号 | TC-CORE-003-02 |
 | 测试目标 | 普通单人路线无特殊力量和主线前置 |
-| 设计依据 | 00_ProjectManagement/DesignDecisions_P05-10.md#AD-08；相关功能CORE-003；BOSS-001；WORLD-009 |
-| 前置条件 | 未来具备隔离存档及对应实现；未选诅咒/契约/禁忌/隐藏职业、未完成主线、无多人协助 |
+| 设计依据 | 00_ProjectManagement/DesignDecisions_P05-10.md#AD-08；相关功能CORE-003；BOSS-001；WORLD-009；GDD V1.2/需求V1.5正式发布；P09-11-DC-01 |
+| 前置条件 | 按本阶段所选完整批准路线准备条件；Boss路线检查必要个人资格和指定物，非Boss不强加Boss或未配置材料。未来具备隔离存档及对应实现；未选诅咒/契约/禁忌/隐藏职业、未完成主线、无多人协助 |
 | 测试操作 | 静态检查并未来走1～20及10/20突破 |
-| 预期结果 | 存在完整普通路线，不依赖势力/NPC/地脉远寻或强制主线，四模式和重配可用 |
+| 预期结果 | 存在完整普通路线，不依赖势力/NPC/地脉远寻或强制主线，四模式和重配可用 V1.5共同边界：Boss/试炼完成不直接写阶段或最终突破；仅主动指定仪式成功结算才开阶/记录final；100仍需主动最终仪式且无101。具体未定规则仍阻塞，测试未执行。 |
 | 边界条件 | 不要求取消完整游戏可选特殊分支 |
 | 异常情况 | 内容只在多人/高阶可得则阻塞 |
 | 适用游玩阶段 | I/II；20突破仅新上限与状态交接 |
@@ -7172,9 +6410,7 @@
 | 主归属领域 | CORE |
 | 执行证据 | 未产生（仅测试设计） |
 
-<a id="TC-CORE-002-02"></a>
-
-### TC-CORE-002-02
+## TC-CORE-002-02
 
 | 字段 | 内容 |
 | --- | --- |
@@ -7198,9 +6434,7 @@
 | 主归属领域 | CORE |
 | 执行证据 | 未产生（仅测试设计） |
 
-<a id="TC-ATTR-003-02"></a>
-
-### TC-ATTR-003-02
+## TC-ATTR-003-02
 
 | 字段 | 内容 |
 | --- | --- |
@@ -7224,19 +6458,17 @@
 | 主归属领域 | ATTR |
 | 执行证据 | 未产生（仅测试设计） |
 
-<a id="TC-LEVEL-006-07"></a>
-
-### TC-LEVEL-006-07
+## TC-LEVEL-006-07
 
 | 字段 | 内容 |
 | --- | --- |
 | 关联功能需求编号 | LEVEL-006；BOSS-006；LEVEL-002 |
 | 唯一测试编号 | TC-LEVEL-006-07 |
 | 测试目标 | 100级最终突破后池处理规格保留 |
-| 设计依据 | 00_ProjectManagement/DesignDecisions_P05-10.md#AD-04-03；相关功能LEVEL-006；BOSS-006；LEVEL-002 |
-| 前置条件 | 未来具备隔离存档及对应实现；终局设计阶段未来准备100级最终突破样本 |
+| 设计依据 | 00_ProjectManagement/DesignDecisions_P05-10.md#AD-04-03；相关功能LEVEL-006；BOSS-006；LEVEL-002；GDD V1.2/需求V1.5正式发布；P09-11-DC-01 |
+| 前置条件 | 按本阶段所选完整批准路线准备条件；Boss路线检查必要个人资格和指定物，非Boss不强加Boss或未配置材料。未来具备隔离存档及对应实现；终局设计阶段未来准备100级最终突破样本 |
 | 测试操作 | 先审查明确终局池处理规则，再制定对应结算断言 |
-| 预期结果 | 不得新增101级；最终池处置尚未确认，不能推定清空、继续积累或兑换 |
+| 预期结果 | 不得新增101级；最终池处置尚未确认，不能推定清空、继续积累或兑换 V1.5共同边界：Boss/试炼完成不直接写阶段或最终突破；仅主动指定仪式成功结算才开阶/记录final；100仍需主动最终仪式且无101。具体未定规则仍阻塞，测试未执行。 |
 | 边界条件 | 只后续阶段，排除Alpha |
 | 异常情况 | 未定规则不得当测试通过值 |
 | 适用游玩阶段 | X及100级最终突破后；不纳Alpha |
