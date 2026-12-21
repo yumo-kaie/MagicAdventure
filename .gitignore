@@ -115,3 +115,7 @@ node_modules/
 
 # P08第二批：仅排除根目录启动器运行树，不忽略正式资源源码
 /.minecraft/
+
+# P10-B1：隔离启动器游戏树及原始运行日志，正式源码/证据保留
+/13_Development/PrismInstances/
+/13_Development/RuntimeLogs/

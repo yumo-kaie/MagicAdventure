@@ -1,0 +1,258 @@
+[
+  {
+    "path": ".gitignore",
+    "sha256": "924626688b9fcb3273834790114545f1399b5a016187ea2b33c739b8a3eae8d2"
+  },
+  {
+    "path": "00_ProjectManagement/VersionHistory.md",
+    "sha256": "1829c87971284a56026a6047a654470f6ec27ff4f0da539e022e6cff9d97b83f"
+  },
+  {
+    "path": "01_GameDesign/08_PlayerGrowth/PlayerGrowth.md",
+    "sha256": "e16957ee8a3369b957a730298024d60d7f8c37a7217c942b5bf4363664657a12"
+  },
+  {
+    "path": "01_GameDesign/09_CombatEquipment/CombatEquipment.md",
+    "sha256": "32121c989bc66d230ef4968cbf5cf352a3a1ec5d4969c8c633098e4a048a18cd"
+  },
+  {
+    "path": "02_ProgressionDesign/ProgressionDesign.md",
+    "sha256": "3e9211a29f3734e26418939f440bee42bfc0e01fbbc8507b16be9e926b84447f"
+  },
+  {
+    "path": "08_Requirements/AcceptanceCriteria.md",
+    "sha256": "9871582226c61b03d383560afb4f033ecb09a9dd42b7d9e64de58ccbfc279d7f"
+  },
+  {
+    "path": "08_Requirements/Alpha01AcceptanceBaseline.md",
+    "sha256": "ffebb0e3c798ac7cc08b45f6cd4d43cc707ab7711070c5f4531bd4f547995ac2"
+  },
+  {
+    "path": "08_Requirements/Alpha01AcceptanceDraft.md",
+    "sha256": "d6a4a395dbd4ffb237d066e9c29ba9f2ddf26b15156ef4b96682816debf3b3f5"
+  },
+  {
+    "path": "08_Requirements/Alpha01Blockers.md",
+    "sha256": "e990b8eed004fefd68829585bb1416f7543012d6c5ed42d4e55ec68b2a7ba908"
+  },
+  {
+    "path": "08_Requirements/Alpha01DeliveryPlan.md",
+    "sha256": "3cf9d1368b5ec9776ea5b48be7ff5b2ffdc5f47efcaf24c4c2efd3863547ab86"
+  },
+  {
+    "path": "08_Requirements/Alpha01Scope.md",
+    "sha256": "1f342e2786ab98e77e16386b8d3ed0691c8fcfa4c400e500028f4a192c698659"
+  },
+  {
+    "path": "08_Requirements/Alpha01ScopeMatrix.csv",
+    "sha256": "b6dc5b9c62cb8e426249160995b0d398b1cc5cc52d7eabc4b7584fa60d8e8fee"
+  },
+  {
+    "path": "08_Requirements/DevelopmentOrder.md",
+    "sha256": "14b4d0de0d648047c574265b8cfd746d6cb70954af61a9f48d0fb3fd2322cb6a"
+  },
+  {
+    "path": "08_Requirements/Domains/ATTR.md",
+    "sha256": "dd685775de39b2db83361796221f25de06307378f1612f0e93801f0b2614528c"
+  },
+  {
+    "path": "08_Requirements/Domains/BOSS.md",
+    "sha256": "7094b458301008ac54e094aa02a4936586b073461bcc65a043e1667e2f6e4eeb"
+  },
+  {
+    "path": "08_Requirements/Domains/CLASS.md",
+    "sha256": "ef721704e654fd3b93ef32afeb10d2c42f6d39f38f3d9a78a18ad6cedf4df5e8"
+  },
+  {
+    "path": "08_Requirements/Domains/COMBAT.md",
+    "sha256": "84efebe49b28b579e09cf72dc96666e5ac8be3bff73777681ffbceefb5843021"
+  },
+  {
+    "path": "08_Requirements/Domains/CONTRACT.md",
+    "sha256": "259fb82b8ed148a2316038f02af80e61200406191169772c791264d709d1fa24"
+  },
+  {
+    "path": "08_Requirements/Domains/CORE.md",
+    "sha256": "2e23a48ac0aa65ebf2436774fe086578645bae408b7df10796d3375b76b0f36c"
+  },
+  {
+    "path": "08_Requirements/Domains/CURSE.md",
+    "sha256": "daa5db7c9cde61caa7f81675d580cf2bf19ba43e49ad11d49f428cc2d67f1716"
+  },
+  {
+    "path": "08_Requirements/Domains/ELEMENT.md",
+    "sha256": "00fad27e04dbdf1c00104942edb386da4f014d023a52e463d90edb1c270cd689"
+  },
+  {
+    "path": "08_Requirements/Domains/EQUIP.md",
+    "sha256": "3467b3a042559ab7a948d0111369540b13ca42cdd7a2485504118810deb5547f"
+  },
+  {
+    "path": "08_Requirements/Domains/LEVEL.md",
+    "sha256": "3b5df00d48f113d1abc11d67fa4eb2565bfdf517be8ab28f485d0c4fb36d0eae"
+  },
+  {
+    "path": "08_Requirements/Domains/MAGIC.md",
+    "sha256": "6977b376f2f3fde086f38c728d0d8496db817f79688ee127e0edb6eb69e35ecc"
+  },
+  {
+    "path": "08_Requirements/Domains/MULTI.md",
+    "sha256": "b0d3ad6178f3b0251ed37e37fcb779a62aec74915651f6f38316da0eb8ae0e75"
+  },
+  {
+    "path": "08_Requirements/Domains/PLAYER.md",
+    "sha256": "1d3d2e44535c6c303d1f20f672fd3b3576be6f2b4ed447454b434f5e5a4db972"
+  },
+  {
+    "path": "08_Requirements/Domains/RESEARCH.md",
+    "sha256": "d8aa2f2c471552d99a0b6b61016d783e79c887df6c026c95310a040010906740"
+  },
+  {
+    "path": "08_Requirements/Domains/RITUAL.md",
+    "sha256": "b447da8543b185e76a4565ac344fd0d6cf36046bbb616277f0465dd717c4f638"
+  },
+  {
+    "path": "08_Requirements/Domains/SKILL.md",
+    "sha256": "8b2672bc7d64b01dcd834cab1958fa9d2df4adb77a4e3966410f3b0f9038f0d7"
+  },
+  {
+    "path": "08_Requirements/Domains/SPELL.md",
+    "sha256": "39831d02391198b3e5d1bc8ec8c721575969081b250d50b2918b0069af4254eb"
+  },
+  {
+    "path": "08_Requirements/Domains/WORLD.md",
+    "sha256": "52e8a05fb361dd844273d77543370f21bfed7a105ac66357ca80311a94d81897"
+  },
+  {
+    "path": "08_Requirements/FunctionalRequirements.md",
+    "sha256": "3002ab737c13ccf5aa5aeb54b158bca36ee46a9b30943bbf807fe8eb6b251ed1"
+  },
+  {
+    "path": "08_Requirements/NonFunctionalRequirements.md",
+    "sha256": "a0048ca973cccb2aa7356d512079c7fce1fa40c763473386bb2bb9cb52b205e9"
+  },
+  {
+    "path": "08_Requirements/NonFunctionalRequirementsMatrix.csv",
+    "sha256": "20e91c885be960ffef61745cb7a66c3b48c5cb04d6cd378fb740c9d83278753f"
+  },
+  {
+    "path": "08_Requirements/OpenIssues.md",
+    "sha256": "e648a96801cc3d105d536bc2ea5f5d8b04eb22a7bce359a929b978a314483ad4"
+  },
+  {
+    "path": "08_Requirements/P06InputPackage.md",
+    "sha256": "893149d1d2d9243dceed72a95a97d4952e86d38760e6dbf0c5fdb22117c58fb9"
+  },
+  {
+    "path": "08_Requirements/README.md",
+    "sha256": "d9b6f0842f0aa0622fe057037650ae342f42c4fad8bc784718a1ecdec50d8f48"
+  },
+  {
+    "path": "08_Requirements/RequirementBlockers.md",
+    "sha256": "f7761d01eb1d66f16b18f171b09fc313a085b383b7249a984ea8510450c7213f"
+  },
+  {
+    "path": "08_Requirements/RequirementDependencies.md",
+    "sha256": "1231238f01c687358bf27c2f227d8e6babe5bda0621047de65abff6137553a2f"
+  },
+  {
+    "path": "08_Requirements/RequirementPriorities.md",
+    "sha256": "8ec402bbdb7a4fe4930d08281112b3505ab26fc465122939a8f771bdf5b9411c"
+  },
+  {
+    "path": "08_Requirements/RequirementsMatrix.csv",
+    "sha256": "ec098c9af67f11eb2d7dc27d21c61bb05717e7cbb52a3297e32a7bf6ead5a2d9"
+  },
+  {
+    "path": "08_Requirements/RequirementsOverview.md",
+    "sha256": "357c6f8905ecf989363203ca4d15ef647e411ecf2be1b619485cc79fd993f878"
+  },
+  {
+    "path": "08_Requirements/StageRequirementMapping.md",
+    "sha256": "82bfe9f1e67df98a2a3abbd673c4ffeb3674a800999f17b2888139e164622032"
+  },
+  {
+    "path": "08_Requirements/TestCaseMatrix.csv",
+    "sha256": "9ddabc3cb157930bdc8a3043ffb2f110e3009872ccd89b02d01a12806cdac145"
+  },
+  {
+    "path": "09_AIReports/CurrentStatus.md",
+    "sha256": "3ecfc999e29e25af798b9ab3b2866554c7b3680e14165e2c9606e6c4eacd8880"
+  },
+  {
+    "path": "09_AIReports/LatestReport.md",
+    "sha256": "82988404ebcc9f85976da4f3bfd4a5b69bdfcb046f0714f9e1167b3fa2d81a1a"
+  },
+  {
+    "path": "09_AIReports/PackageManifest.md",
+    "sha256": "aa3303027efaf4eab587ca66332b69d5f780f9c53264b27ffcd31b34471210c3"
+  },
+  {
+    "path": "09_AIReports/PendingDecisions.md",
+    "sha256": "0b003effdf924d0ed453fae4c5c88ba68d47829bad755ef63755e1a11c9f2662"
+  },
+  {
+    "path": "12_TechnicalArchitecture/Decisions/ArchitectureDecisionRecords.md",
+    "sha256": "d4a18212cd11c321aa88dc9e76395b98073fa588eb66d4407fddc4c8fb808ea7"
+  },
+  {
+    "path": "12_TechnicalArchitecture/Decisions/ArchitectureDecisionRegister.csv",
+    "sha256": "761cc272dc38bf33f6db60acb4e1d5d39c0842bb568f68899ca6ef147a9400a9"
+  },
+  {
+    "path": "12_TechnicalArchitecture/MagicAdventure_TechnicalArchitecture_V1.0.md",
+    "sha256": "50e161c7b108d42611e1a7294d6122420b63bb0835c3ba4aa8d8495794926f8d"
+  },
+  {
+    "path": "12_TechnicalArchitecture/Overview/TechnicalArchitectureOverview.md",
+    "sha256": "35ec0939e2d321318261fe80346fdf46b40dacaa0661daed9737e774fb3f51b7"
+  },
+  {
+    "path": "12_TechnicalArchitecture/Planning/P10InputPackage.md",
+    "sha256": "422f2bb11f67d15c3897f94be70f85a4ab4206d2f794f45519e07c0574d971ea"
+  },
+  {
+    "path": "12_TechnicalArchitecture/Planning/P10PrototypeExecutionMatrix.csv",
+    "sha256": "40025a931f850039eac7becf6e8e193b9e8d32bcf3dd1e43465e133ff7b3a784"
+  },
+  {
+    "path": "12_TechnicalArchitecture/Planning/P10PrototypeRoadmap.md",
+    "sha256": "0732abc0b4e75203a5e17b8b6e059ec4ccb4d5529cf845b707ff81d6fcc091b3"
+  },
+  {
+    "path": "12_TechnicalArchitecture/README.md",
+    "sha256": "0ebe3ae8b22f8592a8d8558c52332fe0753874c149935ff7e6ac98b72ecaf3e3"
+  },
+  {
+    "path": "12_TechnicalArchitecture/Traceability/RequirementArchitectureTraceability.csv",
+    "sha256": "6edf77348b32e8345dc4ef072bdff4d09f09602ea86b856664fddd85ce76a4de"
+  },
+  {
+    "path": "12_TechnicalArchitecture/Validation/ArchitectureCoverageMatrix.csv",
+    "sha256": "86eb54a4362ad2c07baee8faeca1579e79dfcd7bb9ca02f36732428b8debf1cd"
+  },
+  {
+    "path": "12_TechnicalArchitecture/Validation/ArchitectureDecisionSummary.md",
+    "sha256": "5b5a64edb98eba5b5a55760f4f194bb01b8f3c523f8e2a5f052b90577b7a6547"
+  },
+  {
+    "path": "AGENTS.md",
+    "sha256": "093597059416625ee700adc2b26073372857253ec97790f648b4299a9f3faf11"
+  },
+  {
+    "path": "MagicAdventure_GDD_V1.0.md",
+    "sha256": "2b64c1f3b799e9bf07fbf026980ed63f306072c3eafb01e4c1f81f3d993a8fdf"
+  },
+  {
+    "path": "MagicAdventure_GDD_V1.1.md",
+    "sha256": "3a88b0128f28481305943d657ec591aaf3b192666ea404ff0440276f4328ca56"
+  },
+  {
+    "path": "README.md",
+    "sha256": "ac8c85569a2876b49f757d5fe324ef6906dda623616ad337ed0dcd9c13341175"
+  },
+  {
+    "path": "WorkHandoff.md",
+    "sha256": "43998210f7d81a6decc68de8e3d73d893b7a17618594d31297bf5e550f92a5dc"
+  }
+]

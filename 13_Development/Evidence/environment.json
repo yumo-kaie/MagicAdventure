@@ -1,0 +1,52 @@
+{
+  "time": "2026-12-18T16:29:50.335860+08:00",
+  "java_home": "C:\\Program Files\\Microsoft\\jdk-21.0.13.102-hotspot",
+  "executables": {
+    "java": "C:\\Program Files\\Microsoft\\jdk-21.0.13.102-hotspot\\bin\\java.EXE",
+    "javac": "C:\\Program Files\\Microsoft\\jdk-21.0.13.102-hotspot\\bin\\javac.EXE",
+    "git": "C:\\Program Files\\Git\\cmd\\git.EXE",
+    "gradle": null,
+    "prismlauncher": null
+  },
+  "commands": [
+    {
+      "args": [
+        "java",
+        "-version"
+      ],
+      "exit": 0,
+      "output": "openjdk version \"21.0.13.1\" 2026-11-17 LTS\nOpenJDK Runtime Environment Microsoft-16059585 (build 21.0.13.1+2-LTS)\nOpenJDK 64-Bit Server VM Microsoft-16059585 (build 21.0.13.1+2-LTS, mixed mode, sharing)\n"
+    },
+    {
+      "args": [
+        "javac",
+        "-version"
+      ],
+      "exit": 0,
+      "output": "javac 21.0.13.1\n"
+    },
+    {
+      "args": [
+        "git",
+        "--version"
+      ],
+      "exit": 0,
+      "output": "git version 2.49.0.windows.1\n"
+    }
+  ],
+  "disk": {
+    "C:\\": {
+      "total": 536871956480,
+      "used": 301689384960,
+      "free": 235182571520
+    },
+    "D:\\": {
+      "total": 484949618688,
+      "used": 359905878016,
+      "free": 125043740672
+    }
+  },
+  "knownPrismRoots": [
+    "C:\\Users\\yumoc\\AppData\\Roaming\\PrismLauncher"
+  ]
+}

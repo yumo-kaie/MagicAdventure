@@ -1,0 +1,15 @@
+{
+  "name": "failure_signal",
+  "start": "2026-12-21T09:32:40.744330+08:00",
+  "end": "2026-12-21T09:32:52.145778+08:00",
+  "command": [
+    "D:\\MOD\\MagicAdventure\\13_Development\\MagicAdventureMod\\gradlew.bat",
+    "verifyFailureSignal",
+    "--offline",
+    "--console=plain",
+    "--no-daemon"
+  ],
+  "exit": 1,
+  "log": "D:\\MOD\\MagicAdventure\\13_Development\\RuntimeLogs\\failure_signal.log",
+  "status": "Failed"
+}

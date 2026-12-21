@@ -1,287 +1,282 @@
-# P08最终审核包实际清单（V0.7，待审核）
+# P10-B1 审核包 20261221_095721
 
-P08选型资料V0.7｜2026-12-18T09:13:48+08:00｜P08-19/20静态资料；GDD V1.1/需求V1.4保持；未下载JAR、安装、锁版或运行
+共 280 项。清单与索引自身除外，逐件 SHA256 如下。必需文件无缺失，Prism 数值退出码未取得，整包校验见外部 validation.json。
 
-实际文件274份：保留上一轮263路径，加本轮11份正式新文件；55份正式输出中11新建/44更新，另重建ZIP。审核包只含实际文件，项目相对目录保持；要求的正式交付缺失：无。目标JAR/API/许可/ModID/参数/运行证据缺口另见最终待审报告，不假造日志。
-
-修改前44文件及旧263文件ZIP已在`09_AIReports/Archives/BeforeP08Batch8_20261218_091348`归档，归档45项SHA逐项一致；旧包SHA `42841c350a2ba9d8c860751e4259093562daf88962815bbd3cbce5cca3cf5155`。保留旧包中4份历史Archives Markdown，不纳入本轮修改前原件归档或任何嵌套ZIP。
-
-首次封包实际CRC/路径/磁盘字节检查已执行：{"checked_at": "2026-12-18T09:30:37+08:00", "entries": 274, "crc": "PASS", "unique_paths": "PASS", "disk_byte_match": "PASS", "credential_pattern_scan": "PASS", "no_jar_git_cache": "PASS"}。本清单写入后重新封包并再次执行同等检查；最终ZIP SHA256和终检时刻只写包外P08_CurrentReview.zip.sha256，避免自引用。以下列除本清单自身外的全部实际字节/哈希；本清单本身由ZIP CRC及终检磁盘一致性覆盖。
-
-无.git内部、凭据、实际Mod JAR、下载缓存、游戏实例或第三方源码全文；不自动上传。
-
-| 项目相对路径 | 实际字节 | SHA256 |
-| --- | --- | --- |
-| .gitignore | 2526 | 924626688b9fcb3273834790114545f1399b5a016187ea2b33c739b8a3eae8d2 |
-| 00_ProjectManagement/DesignDecisions_P05-10.md | 9830 | 51f4afc245fc5ee6e5e94d36be62e69fa96a4550ed5f075e68c4a8f5b4da5000 |
-| 00_ProjectManagement/DevelopmentRoadmap.md | 9061 | 4d3354c6b596849e6fbb786ac3e9cebb81ed38cbac437fd41dfa90e7d29a2be6 |
-| 00_ProjectManagement/FutureExpansion.md | 812 | a49fd6b20d74aa523a3d94494b622456ab2c6088f7c793b2275812caaebd13a6 |
-| 00_ProjectManagement/OpenQuestions.md | 4914 | 071ce3be7e10f61cdef41c4848a80f69291bbd890c8f42830414065753d9d7a1 |
-| 00_ProjectManagement/ProjectOverview.md | 2251 | ce3350ec72f7d3c09bb46084c70a71872a91b8585f21f4b2d4bb086082226eb3 |
-| 00_ProjectManagement/SystemDependencies.md | 1219 | a5d46592da6c9990baa1aaa815f4dbca2cbd8f56579bde5c8342b1256881d2d3 |
-| 00_ProjectManagement/VersionHistory.md | 9189 | 9d71bd93181c192792dc3d6356d999454472ef4e5cd438aca9d127a89ba895f4 |
-| 01_GameDesign/01_Worldview/Worldview.md | 1730 | dcd5a2868f37c649cd637f6369f0abaf48aa795c3540a0b5a8e22de14b26dbc8 |
-| 01_GameDesign/02_ElementSystem/ElementSystem.md | 1663 | ac6cef675db8cae7650418f849900e1ec021d17fc76a94c10e45a3ff6a936a96 |
-| 01_GameDesign/03_ClassSystem/ClassSystem.md | 1519 | c47e58cca79b891e3b5fc72412b06dc8f47953462c6295aa44df4241205fe8bc |
-| 01_GameDesign/04_CurseSystem/CurseSystem.md | 1598 | 36a8da37c4c964f07a480436f1865baa0fd7ddc74adfe9ed0b931235eef43601 |
-| 01_GameDesign/05_ContractSystem/ContractSystem.md | 1537 | 42a5a4406a490f1c171d20cbebfe4579ccf2a82668a5c26b944f229e31936f85 |
-| 01_GameDesign/06_MagicResearch/MagicResearch.md | 1247 | 6b7b3bd671ea2b747a11c89f91edd8bbad29bb1569b53987163579416f91502c |
-| 01_GameDesign/07_SpellSystem/SpellSystem.md | 2015 | d66b7c49ec5fb56db4c5e50cb2de114ff10e0f69798477e9ea480d5032f5245b |
-| 01_GameDesign/08_PlayerGrowth/PlayerGrowth.md | 3485 | e16957ee8a3369b957a730298024d60d7f8c37a7217c942b5bf4363664657a12 |
-| 01_GameDesign/09_CombatEquipment/CombatEquipment.md | 2822 | 32121c989bc66d230ef4968cbf5cf352a3a1ec5d4969c8c633098e4a048a18cd |
-| 01_GameDesign/10_WorldExploration/WorldExploration.md | 2002 | 48e13aac844d5336786b1afbde07574b6d717d9f1c1fd5cd2c2c01896700ceab |
-| 02_ProgressionDesign/Multiplayer.md | 1301 | 4720de2f3def4626d8ae5250862a1ea1eba3697aa4dade6b677c162837292919 |
-| 02_ProgressionDesign/ProgressionDesign.md | 8568 | 3e9211a29f3734e26418939f440bee42bfc0e01fbbc8507b16be9e926b84447f |
-| 03_ModManagement/AccessoriesDependencyAudit.csv | 58603 | dff3ba752e35af6411cca317059bde130d0e20ecefcb611bb94cc0a2689d955f |
-| 03_ModManagement/AlexCavesDimensionMigrationFeasibility.md | 5119 | 3ac0b579b7c4868df31825ccc3335b4f417e2927a0c9932af9e15528a16e91f5 |
-| 03_ModManagement/AlexSeriesInvestigation.md | 6986 | 087c0c8f9caa3d234cccce94fe6fae450e932db1a20810d838a1af16caa82158 |
-| 03_ModManagement/AlexSeriesPrototypeValidationPlan.md | 3153 | 9d4d3d03622d142cab2db22e9f4686a9995f4c622c78f69c39c0544cc9d553a1 |
-| 03_ModManagement/Alpha01/AlphaCandidateSelection.md | 76590 | 38f467ea39de74549b0e59452da495fc7e696f16f94f09f3fa3c2094664e8a69 |
-| 03_ModManagement/Alpha01/CandidateMods.md | 21720 | abe1452c3403f3620e0c407294b85324e33f7f7701171fa2123b987377cdb23e |
-| 03_ModManagement/Alpha01/CandidateVersionConstraints.md | 19041 | 3779ec82c0ab69c929d3841ea62de14ed6964b1294f402137026f16309d720ff |
-| 03_ModManagement/Alpha01/DevelopmentEnvironmentCandidates.md | 16616 | 7229919aae9f3be556e80f03c1258226b71e6921eff712c5ac78c9230f2d7c55 |
-| 03_ModManagement/Alpha01/ModEnvironmentMatrix.csv | 888463 | 74ad67d625661c5844061dce505c93befbdeced2f75072a45b3d57eda9ab9c37 |
-| 03_ModManagement/AlphaIntegrationScopeProposal.md | 2844 | f8e9963932222fb060a14123ca159e1deec2c4d3aef398ffc4737392e84d253d |
-| 03_ModManagement/AnimationVisualCandidateComparison.md | 6897 | bc97655c50a3ff2817d8ef0ad4df8b45ed23307cf6a880c3cfb0a906dc77bb8b |
-| 03_ModManagement/BasicEnergySolutionComparison.md | 7377 | 0ed3f73dfcba10980380dc310b705c68f8538e9092d6d0117c240a54bff38675 |
-| 03_ModManagement/BossCandidateComparison.md | 5946 | 1ea6511893027ac58e17a447b097934b17ca16e86c31f6c899a4aaeed11a233d |
-| 03_ModManagement/CandidateRiskRegister.md | 45225 | 5fbd2165ebf416f325487c33255fd39bc683c9405e73497074a422585a3a2e79 |
-| 03_ModManagement/CandidateVersionConstraintMatrix.csv | 81214 | 787351c0903544e0e77d103051658e98fa17daad9b957ce98079b063eb5bb6da |
-| 03_ModManagement/Categories/Bosses.md | 15989 | ca3dab472cf3817870a23283631f24813d93b08156b28b6fc0fbcd9643103c37 |
-| 03_ModManagement/Categories/Combat.md | 22628 | b54814ce38a213168305c5e8dc84a90672bee759442c1e75d3849240ae0c49f6 |
-| 03_ModManagement/Categories/DevelopmentTools.md | 16540 | 5a28bcd1dbcef991d2a43a9d75e69bc222cb2a7906e149d9b7054c7a29dfc8e6 |
-| 03_ModManagement/Categories/Dimensions.md | 21056 | c6f2ba4018ded93d11d844dc34b8374af7cb99adc6ca5e4b3b001a94a4f700cb |
-| 03_ModManagement/Categories/Equipment.md | 17417 | ebe6d8e5d234b686462c17efdb226e429712e77e66a64b35b8e2de3c3761080d |
-| 03_ModManagement/Categories/Exploration.md | 16272 | 42c2e2d521c4a2e105e3a0aff4bd9a0d6e70e565baf65dba4d02a1b4fcaf9c97 |
-| 03_ModManagement/Categories/Interface.md | 3658 | c660973ab35678a966b615c9bdfb62749521893ae16c55e847a72f7d5d709c5f |
-| 03_ModManagement/Categories/Libraries.md | 16169 | ff275f3fab4a695f656b2c25cb4708200366fbb9124b17f39256d180b2b966da |
-| 03_ModManagement/Categories/Performance.md | 2966 | 82d85b194cf297c73cff4a06bdaf5d3f27227c0037ec1e99094f3bd26cc81512 |
-| 03_ModManagement/Categories/Quests.md | 12250 | 79e82ce9275ff67c7230b83678fd988f95268f7e89f42de400fbd498a515d2d0 |
-| 03_ModManagement/Categories/VisualEffects.md | 2382 | 143837bfa51ce80cd513542af57c1c4aed950cd9a80a30b73042b947f46acefc |
-| 03_ModManagement/Categories/WorldGeneration.md | 18733 | 11f1697e7ec91a5fa77e390e221125b23e4ea20fba9bca13dc63df4ae383c336 |
-| 03_ModManagement/ChunkLoaderComparison.md | 3521 | 131795ebf1666d3da0ffbda236ca9f59b9e478ced8750c8422e3953b86f2c0a5 |
-| 03_ModManagement/CombatCandidateComparison.md | 29304 | a1a646a16dd19428293d0220c70536669936a57aa7264f7427795eb0d3b5ddd5 |
-| 03_ModManagement/CombatIntegrationOptions.md | 6499 | 237259ddeb5095184ca9a2e2049b04b4f2f5723c678062d7ca9b6270d5ab4c1a |
-| 03_ModManagement/CorpseCompatibilityInvestigation.md | 2505 | a856ad9d8a1027492f0f637337bd37432d43d69f649098ebf6007daa994c83d1 |
-| 03_ModManagement/DimensionCandidateComparison.md | 7725 | f14ff4cfd1fd05e1299ae5eaec9f12b6141bc8fec590934620ef76d7f9c1e42c |
-| 03_ModManagement/EarlyStorageRewardProposal.md | 7127 | ce1050cfe109afa1424e0c3c6cfa245ad30c4239d407d6f3d6eba6c2ec98f69c |
-| 03_ModManagement/EquipmentCandidateComparison.md | 4861 | caa8952f824c3ba40ac692c2545596fa6320a0a8503a086eaa9131d6769c9917 |
-| 03_ModManagement/ExplorationCandidateComparison.md | 5317 | da03ab6487ebdf017043b5188b7af4380c8e70306efca49c65ccd3273647d02b |
-| 03_ModManagement/FinalDependencyClosureReport.md | 44551 | 9866030a698c88ebaaf2366a4c696b0b38414ce6fc19cf8ed01ceb741c07c5d0 |
-| 03_ModManagement/FinalModEnvironmentPlan.md | 4073 | 48f54ee4374d3529c7c17978b40880b34832abeeca10d36005fbba001e493ea9 |
-| 03_ModManagement/FinalModSelectionMatrix.csv | 106584 | cbb59f9494b08737c6af55c6b097c766742d1d489b922ff48fc86daf7f9665d8 |
-| 03_ModManagement/InterfaceCandidateComparison.md | 9857 | 2f2af9c1af2bb62c4aee5a23d1b24bccbe143bed9946ae7bcb9dbfafa499bb50 |
-| 03_ModManagement/InventoryManagementComparison.md | 2665 | 380cff9a105b40d162021e6fcb93231c6499d11bf94fa8cb47eb2df98fd0dbea |
-| 03_ModManagement/LegendaryMonstersInvestigation.md | 2616 | f89c63639324ad6e0a0aec6aeeac8b568206f412f634ce3aa9ac92ff4f682aa7 |
-| 03_ModManagement/LootrCompatibilityInvestigation.md | 4272 | 3b4a6935f8a410874959378c7f0d11b78cd450d6d53e96bb098e3d2ddd9d4adb |
-| 03_ModManagement/ModCatalog.csv | 346867 | 9f5d5f55aae33b5f27c464d632f1ea79059080a37456eff07e88197b5e70d945 |
-| 03_ModManagement/ModCatalogFields.md | 16750 | 0778dc58a9de952341ab0c89d822c00a1df48ba9f0f22b7d1e27604eda62873b |
-| 03_ModManagement/ModCompatibilityMatrix.csv | 47283 | eb2b8b48817c806317e3944a87c85367e1d4224e3221b3af7e4d98bfae507a50 |
-| 03_ModManagement/ModCompatibilityReview.md | 68665 | dd74f2a69c0f1b863b31f5b66eab11bc7ce9d948747e10edc4f314b8c51dbae4 |
-| 03_ModManagement/ModDependencyMatrix.csv | 65085 | da9ae5a8d1af6585e2ff92a679dc93443f45ba8b1019d55a8d1dfc09b9a27b00 |
-| 03_ModManagement/ModDependencyReview.md | 17945 | 5bae85f3fb31b2fed3d73dec0b489641f32b8873b66b1b2076c8b67fedef2f1b |
-| 03_ModManagement/ModReleaseMatrix.csv | 135187 | cc70130d613ac20ea6d4ad8f23c7fa0ef7d57de5a81c4ca0271ef3a9ef0b152c |
-| 03_ModManagement/ModSelectionCriteria.md | 6936 | 518eb2a4b341b9a76975364055247bac633ed688f19209eb30fab3fe971f5a8d |
-| 03_ModManagement/ModSelectionDecisionSummary.md | 10607 | b30fd4d12f87904410871398c10f99cf5b8bece011310636cdcf3d97313f0473 |
-| 03_ModManagement/ModSelectionPrinciples.md | 6707 | c6244ab094dc32611d4795bb391f9ce69774b53725a8415b2e4b8f4614291592 |
-| 03_ModManagement/ModSourceRegister.md | 308941 | 07373c7e716c3a78bf26587a7b97c47f9c3bd3fa8114f06e006444852780318f |
-| 03_ModManagement/P08FinalAcceptanceReport.md | 23906 | 7d95d0bd8c75e2b44ff50ac2ff38bedf430fa01acba827828fd68c161488fd21 |
-| 03_ModManagement/P08SelectionConclusion.md | 4511 | 453aedac894a85db0e6e62663ab2f05262f31e676eaecadeb9614a7d08f96af1 |
-| 03_ModManagement/P08SupplementaryRoadmap.md | 2827 | 66e402a5d449b381df91d8ebbddca6652d59e4aa84bbd27ac9c03409de5a7b2d |
-| 03_ModManagement/P09InputPackage.md | 14721 | 439cc9e323260163336b6db0a5b8989e093781e73cba43db44d2ac00fe2eab5c |
-| 03_ModManagement/PerformanceCandidateComparison.md | 12154 | 469edee2436b573ee5f025b26dbe892a098afd43b923e45e415187e7a3928681 |
-| 03_ModManagement/PerformanceValidationPlan.md | 9642 | 450d53ed03024c45b7b6732c1dd360e5333bb11f90114d7556004c968a91a646 |
-| 03_ModManagement/QuestCandidateComparison.md | 4767 | 68e6a26799624c022c7a61acc78a6d0421fe2f877437140b0baf4c4d91db4c49 |
-| 03_ModManagement/README.md | 5159 | 64085a4123b61a2bd655bb5083b1eba9a598aacc8ee6619d6e5650c85afb3180 |
-| 03_ModManagement/RefinedStorageAddonMatrix.csv | 9376 | 3bb0fa22d5df976295d9e2384f0388f3cb7d8d5649608e145c69423e23c5f604 |
-| 03_ModManagement/RefinedStorageCompatibilityPlan.md | 10240 | d6ce7bab3c6b4cfdc426942378d0db1f68bdbb5473e34b7a06f3f3f5956c9045 |
-| 03_ModManagement/SelectionDecisionHistory.md | 3753 | 4c6bde8623460b2a6eef0ef8038079267d5a17aded58e48a676ba15154c937ba |
-| 03_ModManagement/SourceEvidence.json | 873555 | a833ea6e4c015a72f53c99c36e48738a57cd45f9f5c0ae71cf76778165f79610 |
-| 03_ModManagement/SpecialIntegrationRequirements.md | 6302 | 48753a5570b7a3a6dc798f74147999f5cb31e50ec60a7865528c0d7e3d1fca49 |
-| 03_ModManagement/StorageProcessingInvestigation.md | 15978 | 193b42df28f2ff81f0018d2a03346d9ab39e7b74c20046d58370c80628a113c9 |
-| 03_ModManagement/SurvivalUtilityInvestigation.md | 21943 | 36bb6dbfafe7f48ec004a35c101a4e6ec3c9fbe49e2215932db76c72414dfffd |
-| 03_ModManagement/ThirdPartyCapabilityCoverage.md | 13424 | b8b1413444e08738ddee2a6952ae009e44f71a5092dc040ffb7ff234d0033185 |
-| 03_ModManagement/UserModSelectionBaseline.md | 6358 | 75e03f7adcbc8549edc1e62a6ee9d7be04c757b3eec046a1dbc2cd2d8fbc9879 |
-| 03_ModManagement/UserModSelectionMatrix.csv | 86674 | ee92ec5b93bb192fd8171b64ec9dda3847c8a5ab9f4a920bf959fd97b6b7a51a |
-| 03_ModManagement/Validation/ModValidationExecutionRoadmap.md | 157243 | 43d18b29347154e10317f6be41421e5ad47a8a42e992ef3d5f23d11c3f6ddc2c |
-| 03_ModManagement/Validation/ModValidationPlan.md | 87273 | 8b524c45f21e04bfc16c4ad930dfb3dd34f6345472b8bdc41e652636e376cce4 |
-| 03_ModManagement/WorldGenerationCandidateComparison.md | 5842 | fde64389689b33ddec42e19392f194e25ab470333fab5c50b360cb0fb8073b96 |
-| 03_ModManagement/WorldIntegrationOptions.md | 4629 | ab27ea302538a20759e0f6ef244a895944fc5f815a577e8bad2ed18bee786272 |
-| 08_Requirements/AcceptanceCriteria.md | 495015 | 9871582226c61b03d383560afb4f033ecb09a9dd42b7d9e64de58ccbfc279d7f |
-| 08_Requirements/Alpha01AcceptanceBaseline.md | 209807 | ffebb0e3c798ac7cc08b45f6cd4d43cc707ab7711070c5f4531bd4f547995ac2 |
-| 08_Requirements/Alpha01AcceptanceDraft.md | 661 | d6a4a395dbd4ffb237d066e9c29ba9f2ddf26b15156ef4b96682816debf3b3f5 |
-| 08_Requirements/Alpha01Blockers.md | 11692 | e990b8eed004fefd68829585bb1416f7543012d6c5ed42d4e55ec68b2a7ba908 |
-| 08_Requirements/Alpha01DeliveryPlan.md | 7088 | 3cf9d1368b5ec9776ea5b48be7ff5b2ffdc5f47efcaf24c4c2efd3863547ab86 |
-| 08_Requirements/Alpha01Scope.md | 444181 | 1f342e2786ab98e77e16386b8d3ed0691c8fcfa4c400e500028f4a192c698659 |
-| 08_Requirements/Alpha01ScopeMatrix.csv | 306085 | b6dc5b9c62cb8e426249160995b0d398b1cc5cc52d7eabc4b7584fa60d8e8fee |
-| 08_Requirements/DevelopmentOrder.md | 26747 | 14b4d0de0d648047c574265b8cfd746d6cb70954af61a9f48d0fb3fd2322cb6a |
-| 08_Requirements/Domains/ATTR.md | 21754 | dd685775de39b2db83361796221f25de06307378f1612f0e93801f0b2614528c |
-| 08_Requirements/Domains/BOSS.md | 31798 | 7094b458301008ac54e094aa02a4936586b073461bcc65a043e1667e2f6e4eeb |
-| 08_Requirements/Domains/CLASS.md | 22214 | ef721704e654fd3b93ef32afeb10d2c42f6d39f38f3d9a78a18ad6cedf4df5e8 |
-| 08_Requirements/Domains/COMBAT.md | 26314 | 84efebe49b28b579e09cf72dc96666e5ac8be3bff73777681ffbceefb5843021 |
-| 08_Requirements/Domains/CONTRACT.md | 41120 | 259fb82b8ed148a2316038f02af80e61200406191169772c791264d709d1fa24 |
-| 08_Requirements/Domains/CORE.md | 19893 | 2e23a48ac0aa65ebf2436774fe086578645bae408b7df10796d3375b76b0f36c |
-| 08_Requirements/Domains/CURSE.md | 35510 | daa5db7c9cde61caa7f81675d580cf2bf19ba43e49ad11d49f428cc2d67f1716 |
-| 08_Requirements/Domains/ELEMENT.md | 33558 | 00fad27e04dbdf1c00104942edb386da4f014d023a52e463d90edb1c270cd689 |
-| 08_Requirements/Domains/EQUIP.md | 24338 | 3467b3a042559ab7a948d0111369540b13ca42cdd7a2485504118810deb5547f |
-| 08_Requirements/Domains/LEVEL.md | 22746 | 3b5df00d48f113d1abc11d67fa4eb2565bfdf517be8ab28f485d0c4fb36d0eae |
-| 08_Requirements/Domains/MAGIC.md | 19137 | 6977b376f2f3fde086f38c728d0d8496db817f79688ee127e0edb6eb69e35ecc |
-| 08_Requirements/Domains/MULTI.md | 30304 | b0d3ad6178f3b0251ed37e37fcb779a62aec74915651f6f38316da0eb8ae0e75 |
-| 08_Requirements/Domains/PLAYER.md | 15384 | 1d3d2e44535c6c303d1f20f672fd3b3576be6f2b4ed447454b434f5e5a4db972 |
-| 08_Requirements/Domains/RESEARCH.md | 41634 | d8aa2f2c471552d99a0b6b61016d783e79c887df6c026c95310a040010906740 |
-| 08_Requirements/Domains/RITUAL.md | 37834 | b447da8543b185e76a4565ac344fd0d6cf36046bbb616277f0465dd717c4f638 |
-| 08_Requirements/Domains/SKILL.md | 16455 | 8b2672bc7d64b01dcd834cab1958fa9d2df4adb77a4e3966410f3b0f9038f0d7 |
-| 08_Requirements/Domains/SPELL.md | 48750 | 39831d02391198b3e5d1bc8ec8c721575969081b250d50b2918b0069af4254eb |
-| 08_Requirements/Domains/WORLD.md | 55214 | 52e8a05fb361dd844273d77543370f21bfed7a105ac66357ca80311a94d81897 |
-| 08_Requirements/FunctionalRequirements.md | 536267 | 3002ab737c13ccf5aa5aeb54b158bca36ee46a9b30943bbf807fe8eb6b251ed1 |
-| 08_Requirements/NonFunctionalRequirements.md | 75954 | a0048ca973cccb2aa7356d512079c7fce1fa40c763473386bb2bb9cb52b205e9 |
-| 08_Requirements/NonFunctionalRequirementsMatrix.csv | 58103 | 20e91c885be960ffef61745cb7a66c3b48c5cb04d6cd378fb740c9d83278753f |
-| 08_Requirements/OpenIssues.md | 7149 | e648a96801cc3d105d536bc2ea5f5d8b04eb22a7bce359a929b978a314483ad4 |
-| 08_Requirements/P06InputPackage.md | 3832 | 893149d1d2d9243dceed72a95a97d4952e86d38760e6dbf0c5fdb22117c58fb9 |
-| 08_Requirements/README.md | 1878 | d9b6f0842f0aa0622fe057037650ae342f42c4fad8bc784718a1ecdec50d8f48 |
-| 08_Requirements/RequirementBlockers.md | 11683 | f7761d01eb1d66f16b18f171b09fc313a085b383b7249a984ea8510450c7213f |
-| 08_Requirements/RequirementDependencies.md | 90196 | 1231238f01c687358bf27c2f227d8e6babe5bda0621047de65abff6137553a2f |
-| 08_Requirements/RequirementPriorities.md | 60233 | 8ec402bbdb7a4fe4930d08281112b3505ab26fc465122939a8f771bdf5b9411c |
-| 08_Requirements/RequirementsMatrix.csv | 406984 | ec098c9af67f11eb2d7dc27d21c61bb05717e7cbb52a3297e32a7bf6ead5a2d9 |
-| 08_Requirements/RequirementsOverview.md | 1878 | 357c6f8905ecf989363203ca4d15ef647e411ecf2be1b619485cc79fd993f878 |
-| 08_Requirements/StageRequirementMapping.md | 53624 | 82bfe9f1e67df98a2a3abbd673c4ffeb3674a800999f17b2888139e164622032 |
-| 08_Requirements/TestCaseMatrix.csv | 336577 | 9ddabc3cb157930bdc8a3043ffb2f110e3009872ccd89b02d01a12806cdac145 |
-| 09_AIReports/Archives/AGENTS_BeforeAIReports_20261215_143537.md | 858 | 131447e20b4be93f246797d4fdc4d8ab58bb12ea53e01bf8d7e81c37fc4984b6 |
-| 09_AIReports/Archives/AIHandoffSetup_20261215_143537.md | 8889 | 612ab269a161f54dc57334444e9e109871e875d3c71eac73d48f2b7b13d24368 |
-| 09_AIReports/Archives/P05Batch2_Execution_20261215_145956.md | 7655 | e28905d34a4f4f29c316300ddeb207f3910d937fd9578bf60bee84c36446ecda |
-| 09_AIReports/Archives/P05Batch3_Execution_20261215_154245.md | 10273 | 096e095a48003906c405ac4ae1a1ca13260750291245ff5e8ee8e168fea93f19 |
-| 09_AIReports/CurrentStatus.md | 1764 | fa3bbcdb9b268477e86c0018bff2a05fb5a9af0afdf13287c435de2ed6173b26 |
-| 09_AIReports/LatestReport.md | 22899 | ed3216273f917674fb70c43ec3e5f13a3808241b2129b212e81d9f5cba377ba6 |
-| 09_AIReports/P04/P04_InitializationReview_20261215_143537.md | 7437 | 16d400eb8907802e0d310cbb2e94bc314a99052d56fe48b44e6b0a60d6347568 |
-| 09_AIReports/P05/P05-01_DomainClassification_20261215_143537.md | 7123 | d01a0ae04adc9879e28d47b967528cbcf07b109a4dbf41ffeda3507c0960d6d9 |
-| 09_AIReports/P05/P05-02_FunctionalDecomposition_20261215_143537.md | 7142 | 79c4d6b235d4cb32ae460c602322bb0420d85e8db9ea2d4194630870d7dce907 |
-| 09_AIReports/P05/P05-03_UniqueIdentifiers_20261215_143537.md | 7037 | 17de08e35fe0e4c64141ce839263833f779521cbab9af1c7bbd430523bb9d3b2 |
-| 09_AIReports/P05/P05-04_PriorityAnalysis_20261215_145956.md | 7696 | 670bea0552a3034cc6b63c7dc7dfe976faf3cebdd4481e18dca6d65188ab075a |
-| 09_AIReports/P05/P05-04_PriorityAnalysis_Status_20261215_143537.md | 7224 | 4b3e9207d6ac3630a87d8e1a6171878cf6c6b8fdcc8bf82da404b5ad2507fa34 |
-| 09_AIReports/P05/P05-05_DependencyAnalysis_20261215_145956.md | 7724 | f37fe82fb33ca1dd1167e0b2671ce72ebe5ec1f9d8b0713135f3ee593e21cda7 |
-| 09_AIReports/P05/P05-05_DependencyAnalysis_Status_20261215_143537.md | 7269 | f700d66347ab28a751613aba12e78c513cabe12e0606368fbe97b89510c9faeb |
-| 09_AIReports/P05/P05-06_TierDistribution_20261215_145956.md | 7680 | fc3fb13715894fef84189a3fd81bd3f9ab2f5bd3467b30100b05eef125208fd9 |
-| 09_AIReports/P05/P05-06_TierDistribution_Status_20261215_143537.md | 7255 | b9d780c66eef7c14bec2bbeee60204d7b6d87180e7351e1df2ba3c9690a5d68d |
-| 09_AIReports/P05/P05-07_AcceptanceCriteria_20261215_154245.md | 10357 | 2f70fc3a27dfc189a1eed4a721d933903370e59a1547a7162509ce7279684531 |
-| 09_AIReports/P05/P05-08_AlphaScope_20261216_091952.md | 18525 | c27579a9772879c9e48ded646631b0aaf0a2325fd6a643534791c7eb81fbc440 |
-| 09_AIReports/P05/P05-08_AlphaScope_20261216_092216.md | 19766 | daec8482b973ae5f71ab50a482130a8a2b2455632ed3de8d4ebb4971fab268b0 |
-| 09_AIReports/P05/P05-09_NonFunctionalRequirements_20261215_154245.md | 10308 | 406a55bd2b03a5ba87d32d30b8e468e0febdf907c879d7104bc7116f278678ac |
-| 09_AIReports/P05/P05-10_RequirementsReview_20261216_103116.md | 18942 | ad4a72949771c431751417fe2b8e434742805e27892068609ee5a927303d81b0 |
-| 09_AIReports/P05CompletionReport.md | 19986 | 99f04f1bbcff66f23f6c04b3004f7bdb7261f4205c96f23ceaec8702c9b02b98 |
-| 09_AIReports/P06/P06-01_PlatformCapabilities_20261216_111845.md | 12528 | 30377b93c68bb330114d79c46dad6e11a7b51c1565c8d6ada8ec58187146bd2f |
-| 09_AIReports/P06/P06-02_PlayerData_20261216_111845.md | 12556 | 19ff5397ce03827e084ced906ee6b3d1986383ca88ff975aa115d1676c8a62b5 |
-| 09_AIReports/P06/P06-03_LevelExperience_20261216_111845.md | 12562 | 020566825233d0bd3bfecbaa63665c27549be83461b0f463cace03729d932e2a |
-| 09_AIReports/P06/P06-04_AttributesDamage_20261216_111845.md | 12537 | 7af993e8e9893cc4479975bfc3b79a8e992ce9cd918ba3943afac57c2897733a |
-| 09_AIReports/P06/P06-05_ElementsMana_20261216_114708.md | 20096 | d51f0852ff90abcb63a2b44a6e74690a2072cf33f7e1b2ad8bfebd0a1a8ded3d |
-| 09_AIReports/P06/P06-06_SpellArchitecture_20261216_114708.md | 20123 | 35ba27f227477f616c44fff174ad45475f56b4e9547f326aaa2e14ad3f2fbafd |
-| 09_AIReports/P06/P06-07_ResearchKnowledge_20261216_114708.md | 20114 | 1bc0898b62e2f8313a1ec763cc9b35b0be87a14dc492bc27c7006ff28d392186 |
-| 09_AIReports/P06/P06-08_RitualBreakthrough_20261216_114708.md | 20114 | c27783f092567f5e00683dd162922d9916a7bcb4bfab43b4f997b9dbfa199f0d |
-| 09_AIReports/P06/P06-09_CombatEquipmentClassSkill_20261216_142541.md | 20502 | 71caa1562d50c05058b8073067ba6ef9be8e633e39d6dce2438b0b62e23e90e4 |
-| 09_AIReports/P06/P06-10_WorldQuestBoss_20261216_142541.md | 20496 | 88e5030a9f0d5072fb35bc541f8ccdba41a8763e89096ce591e86e7b6a50c277 |
-| 09_AIReports/P06/P06-11_MultiplayerAuthority_20261216_142541.md | 20493 | 6013cd3d3f527af54da7fb18ea3aa9fcc51d470653eb39b669d03433312fd499 |
-| 09_AIReports/P06/P06-12_PerformanceExtensibility_20261216_142541.md | 20511 | fd43a8aa2e8aee07a2a97d98ceccc342a869b22fa8dad57022b0b34f03ab1b4f |
-| 09_AIReports/P06/P06-13_RiskAndPrototypeReview_20261216_145512.md | 25259 | 394f7abb7d208a891137bde2349ad56e8662bcd71180615e517f0c3c5de51beb |
-| 09_AIReports/P06/P06-14_FeasibilityConclusion_20261216_145512.md | 25253 | c18b8b80db3c46d8b575d1a1f343799f933f66ed03cd2680108396e56d616dac |
-| 09_AIReports/P06/P06Batch1_Execution_20261216_111845.md | 12565 | b99c9a4c52b9e05027a1d80a78f035ad22e23640936da954a3aa471ad06098d0 |
-| 09_AIReports/P06/P06Batch2_Execution_20261216_114708.md | 20132 | ee5ae38b17573831c76d7149b35ca923e36d25cd9e820495bfe294171e72af5a |
-| 09_AIReports/P06/P06Batch3_Execution_20261216_142541.md | 20511 | 46c8bb60f95784793a70d0f10b0168673f47915e013c9911b44806c94986aa50 |
-| 09_AIReports/P06/P06Final_Execution_20261216_145512.md | 25275 | e1fedf5f8d23553872ee6bc865e3c26d792a370dfcb21ef50baece16186a7bd1 |
-| 09_AIReports/P06CompletionReport.md | 25281 | 427a45f44156e54276c1779e3f459ae63b004af86d4319d2a04089c3f1c5a923 |
-| 09_AIReports/P07/P07-01_ImplementationPrinciples_20261216_153037.md | 24510 | e7be8d4a760003fa05790d3927f3adf58140e4f6d386bcd86ad901ed181f9c5b |
-| 09_AIReports/P07/P07-02_FunctionAllocation_20261216_153037.md | 24504 | 1b5b39785e1491b82bfb2f60f38936d2fcbaaf9ca2193d1cda123048078eeae4 |
-| 09_AIReports/P07/P07-03_AlphaImplementationBoundary_20261216_153037.md | 24490 | 8f642dacbe206276304facf41f81ed772139ea1e45ad5833f17b80c8ba2ebd02 |
-| 09_AIReports/P07/P07-04_CapabilityCompatibility_20261216_153037.md | 24516 | 42df73766f82c12a1ba3b627713bc4080fb68cef7cb611941204e872cfd31e52 |
-| 09_AIReports/P07/P07-05_OriginalScopeWorkload_20261216_155940.md | 30026 | f960b35f2b6add12736940711aef7f1067925a0290f5f274d1aab6870476365e |
-| 09_AIReports/P07/P07-06_ThirdPartyRequirements_20261216_155940.md | 30020 | feb18d47f7d290c2063dd1b85b3aea35dbc9e8eac87dee2b6408d77e1abc8675 |
-| 09_AIReports/P07/P07-07_GapsFallback_20261216_155940.md | 30020 | c943c464ef80b0dcd9ae65998d6d30e428578e7f1838cf9137a82264d6f56580 |
-| 09_AIReports/P07/P07-08_AllocationConclusion_20261216_155940.md | 30026 | 9e55c665d4b137c590e17d6df22aca1ec41ee03060315bff6f68daf989fe2f21 |
-| 09_AIReports/P07/P07Batch1_Execution_20261216_153037.md | 24514 | f5103fecb66170964ae88f386f08e57d65da6395d75e298a2789c69d06da14b3 |
-| 09_AIReports/P07/P07Batch2_Execution_20261216_155940.md | 30018 | b0c8c4983ef4268744b4f4e71f3671f388b364c165391cb2dbc1927158e04f19 |
-| 09_AIReports/P07CompletionReport.md | 30030 | 54381557c3491ee54143b12550fdadce04451ff48487d67e8ed7e80dc916e276 |
-| 09_AIReports/P08/GitWorkspaceReview_20261216_175700.md | 33797 | 14a343afb142e5973681a25c096b90e4a9cbd940e04b79862ae1daf0a14922b0 |
-| 09_AIReports/P08/GitWorkspaceReview_20261217_093533.md | 34191 | be6b734aceb80e97598bdbbd2191e22aed174e2751e02992a21db25693c931c8 |
-| 09_AIReports/P08/P08-01_CatalogManagement_20261216_171846.md | 24036 | f39aba0e5807796cf0043c00d91edadb71943a6e5c1ed6e5d1d28e3343101306 |
-| 09_AIReports/P08/P08-02_LibrariesDevelopmentTools_20261216_171846.md | 24048 | f1a6625ce5cefdfedbe5ff238944ef1d43a908f5c7698bd291853471b12e5d1b |
-| 09_AIReports/P08/P08-03_CombatCandidateScreening_20261216_171846.md | 24018 | b3443d7c91abdb3edd0daeaf72eae8e3f2c6f97d8287afb5a6fdadffb30a89cc |
-| 09_AIReports/P08/P08-04_Execution_20261216_175258.md | 5900 | 33c3d81022771eb2232c4e77b3b55f54177d4df0aa58ca1db8521216999354f7 |
-| 09_AIReports/P08/P08-05_Execution_20261216_175258.md | 5771 | 66304f260b62da3a9b231167a3025a683453d2ad2cd3f23ff259834f1f02523f |
-| 09_AIReports/P08/P08-06_Execution_20261216_175258.md | 5738 | 85db6bce04a076b3acc65a9e43570c85c36802d5801b95bc0efadd2a87277315 |
-| 09_AIReports/P08/P08-07_Execution_20261217_093116.md | 5898 | e41e2b38de2e114aaac7bbc768b9074927e3f4183bbbf9e19ddb41eee6f6cfb2 |
-| 09_AIReports/P08/P08-08_Execution_20261217_093116.md | 6004 | d2ccafd3d5c86b1a610275c1bf6fe4b28f6272a72b9edcc09be77e24dc297ecf |
-| 09_AIReports/P08/P08-09_Execution_20261217_093116.md | 5955 | 2c7daa258d338d3c85f4de3e390072dd521bd544f366af5f81a623437cf4969e |
-| 09_AIReports/P08/P08-10_Execution_20261217_102437.md | 6008 | 28ded859fbfbeec9948717753184c7fc0cacdcf84260187106ab8b08784b5f18 |
-| 09_AIReports/P08/P08-11_Execution_20261217_102437.md | 6000 | e6fb780a6eb88d2ae7adefd2b44faafd6bcf15e097c6fefa058c217e2d9e9ea8 |
-| 09_AIReports/P08/P08-12_Execution_20261217_102437.md | 6016 | 3444bacc4f41919276f587fc0667d08ab4663bb7cad4700d412422748723fec7 |
-| 09_AIReports/P08/P08-13_Execution_20261217_145237.md | 7095 | 85bdea0b876253584b110514f0c48ae3ee1569e01ec1454142611527dfde8e71 |
-| 09_AIReports/P08/P08-14_Execution_20261217_145237.md | 7099 | fee650aaa6f29affba147589b4474185d73ae78153e1329943f9fce3097e3969 |
-| 09_AIReports/P08/P08-15_UserSelections_20261217_170933.md | 6251 | 23e70811ab6e86ad68fd7448d2f6b77fa3488fc3a9cd6f26d0edb5397d335c6f |
-| 09_AIReports/P08/P08-16_AlexInvestigation_20261217_170933.md | 6321 | cc9d5a2be824f1fcec52cd841123bea13b7b27918bba6c12bd9e9c7ee6f8a591 |
-| 09_AIReports/P08/P08-17_SurvivalUtility_20261217_175752.md | 6151 | d82537f5869b5c7a84bb4945e0acb77375edd5bbe4b18936bc504609d00edd8c |
-| 09_AIReports/P08/P08-18_StorageEnergy_20261217_175752.md | 6215 | bdf897ef027ffb6395fb7638aae83a8b438b309719110d6860bc61eb75d6083c |
-| 09_AIReports/P08/P08-19_DependencyClosure_20261218_091348.md | 23022 | 92eaaa94d5d0444620b67d0417810b4efcfc3498cd26796d00896c6161c0d2ee |
-| 09_AIReports/P08/P08-20_FinalSelectionBaseline_20261218_091348.md | 23033 | 47df45b9b135e0dfc13168d1ea52f10af0b3a9915f577fbf19f61faf9db2c0d4 |
-| 09_AIReports/P08/P08Batch1_Execution_20261216_171846.md | 24028 | 3910e58bb997f74d38b839269e52367791939e665d96ffdf013531b827654ac6 |
-| 09_AIReports/P08/P08Batch2_Execution_20261216_175700.md | 35789 | 325182f4bbe1cd35a70fc352db52f55e4fd937ddd6275fe771e96c30827f7202 |
-| 09_AIReports/P08/P08Batch2_StaticVerification_20261216_175700.md | 6198 | de6dd394bf8b897b261e3e17589c01b2025d11149efa0eb94963622850d839f7 |
-| 09_AIReports/P08/P08Batch3_Execution_20261217_093533.md | 37251 | fcd6e3b5f44465f863c1ab16282e1703d83b4f35d20a3710e5f7434fdcecda72 |
-| 09_AIReports/P08/P08Batch3_StaticVerification_20261217_093533.md | 6092 | bf59e3e9c2ff8fe27b92869da3b2f0447271b9a82cc24e1bb5352ed90c569442 |
-| 09_AIReports/P08/P08Batch4_Execution_20261217_102437.md | 14561 | 594f93f0d6fc00e75a2cc084fd4adc094e4064a639b773f4828ea088a3951df7 |
-| 09_AIReports/P08/P08Batch4_StaticVerification_20261217_102437.md | 37877 | 09d45fe696166a9557feac46c5633efa6f373b7bf2924e35be65e2f17d5afa02 |
-| 09_AIReports/P08/P08Batch7_Execution_20261217_175752.md | 9498 | 79b16089d3ac411ee90b6d74492429a10ddc624238a236f70547ff5ccf659998 |
-| 09_AIReports/P08/P08Batch7_ReadAndChangeIndex_20261217_175752.md | 35580 | cff77caa3ca8b6a3be306d83b9c9f5a967a4c869ef4b96e12d132ae06c70b45c |
-| 09_AIReports/P08/P08Batch7_StaticVerification_20261217_175752.md | 13955 | 75e2dea354916ca92099713d8a79d1d52766b5e38fd77d73290f2079c7d77417 |
-| 09_AIReports/P08/P08Batch8_Execution_20261218_091348.md | 22899 | ed3216273f917674fb70c43ec3e5f13a3808241b2129b212e81d9f5cba377ba6 |
-| 09_AIReports/P08/P08Batch8_ReadAndChangeIndex_20261218_091348.md | 93712 | 02f648ae48d5caa75327a4ac96b16a352e7fdf229ab42847ac3f812bffb34efc |
-| 09_AIReports/P08/P08Batch8_StaticVerification_20261218_091348.md | 4048 | 3e1cfe217c6dc405957a693fae4b5a2a5c955ec37ee38fddc3a54c57b152a8bd |
-| 09_AIReports/P08/P08Final_Execution_20261217_145237.md | 16931 | 6539edb889fa26c60c3293ecd5647ad091afc15ba6ea7115660a528804f0038b |
-| 09_AIReports/P08/P08Final_StaticVerification_20261217_145237.md | 40436 | 1f5430a332121289edceaaf9471a6645c023301b71d93ffba8b5af963a0ff176 |
-| 09_AIReports/P08/P08Supplement_Execution_20261217_170933.md | 8662 | 8ec2f5913d73eae6f305733f7090a671826e04555222081ded43e84828cf4c2a |
-| 09_AIReports/P08/P08Supplement_ReadAndChangeIndex_20261217_170933.md | 33539 | 2f1cdea5f129823c8d6bf67d0ba25aa8e4bd76b1aaafe7b48fb159b3030d71cf |
-| 09_AIReports/P08/P08Supplement_StaticVerification_20261217_170933.md | 13545 | 5a5ab4550ae2e566f78317eef4cb79144bf75356ee09361b716fa3f1666b526f |
-| 09_AIReports/P08CompletionReport.md | 22899 | ed3216273f917674fb70c43ec3e5f13a3808241b2129b212e81d9f5cba377ba6 |
-| 09_AIReports/PendingDecisions.md | 62519 | b42ff3ddfe0535c98af6b417d692583a9bbe1e903417c9096c82d4648c778701 |
-| 09_AIReports/README.md | 15112 | 8f9aa20d0dcbf759da50ec9bf5e05d41afc19c971c4c8468caa6402811cc8314 |
-| 10_TechnicalFeasibility/P06-01_PlatformCapabilities.md | 7673 | 146e1006adbbd00ee7d902f4fd502120cb1dc8275862541b573a5e33409393e8 |
-| 10_TechnicalFeasibility/P06-02_PlayerData.md | 12422 | 2ea8ca36844488d0a0933253a2b95d9ed413b68e1f7bc5c6420e3d46d3cc0dc1 |
-| 10_TechnicalFeasibility/P06-03_LevelExperience.md | 13357 | 6bbad4b1bc1b0c867fcd72cc204e5abd63e300f84ada842628d31a5141c65dc1 |
-| 10_TechnicalFeasibility/P06-04_AttributesDamage.md | 13478 | 88ab2c752ae2c20d1e5f7a338176b0abb86070c65d0804330ce705c86cb29877 |
-| 10_TechnicalFeasibility/P06-05_ElementsMana.md | 24457 | 2983265122b218df67d148869294554f971d3f1e1944bc6f9b6e13ebba1f55e6 |
-| 10_TechnicalFeasibility/P06-06_SpellArchitecture.md | 24869 | 89694248ee1784dcf7340e0a6662b8238a28d9b6fda463a9d6bf1867fb2a1b50 |
-| 10_TechnicalFeasibility/P06-07_ResearchKnowledge.md | 19321 | 4dadb2dd9359345c6a1bc92f8497c4709939f50445292c15489b335b30560c76 |
-| 10_TechnicalFeasibility/P06-08_RitualBreakthrough.md | 21970 | 62bbe6294b9d05c626e12082a19ad5d4f2d69328111801bd29fa7daef7ea8d3a |
-| 10_TechnicalFeasibility/P06-09_CombatEquipmentClassSkill.md | 34511 | c5ae871872c13813347d27714ca640f5c83be5c1a1bab0fbdc38c8e61127374e |
-| 10_TechnicalFeasibility/P06-10_WorldQuestBoss.md | 27682 | 6f7e9fe0ac7712e42365601d1e1385e94bd31b21cac45c0b1649941c7e790e1d |
-| 10_TechnicalFeasibility/P06-11_MultiplayerAuthority.md | 26142 | eb09f7e6893382479f004c702af938637e7a0e06696060c74470ab38ab781a9d |
-| 10_TechnicalFeasibility/P06-12_PerformanceExtensibility.md | 31217 | 983373e4c98fdef13466b0a3872f1a2de3cdf2c535dec95b4c914394a5c2b95b |
-| 10_TechnicalFeasibility/P06-12_SpecialPowerExtension.md | 20942 | c8d5b37f372e749f1fddc8dc94da71f85f09850df88432805673e0906e53ccc5 |
-| 10_TechnicalFeasibility/P06-13_RiskAndPrototypeReview.md | 13708 | a7a9e8ee48c0de55826af6627b193459a2823b129f58a755d2d7f15973d6fb11 |
-| 10_TechnicalFeasibility/P06-14_FeasibilityConclusion.md | 25378 | 22edb1c65aed13d013d76362acb135ce0ed8e87b49781dccdbfc0df817ee7339 |
-| 10_TechnicalFeasibility/P07InputPackage.md | 7901 | af5383eeb40e20a8ed5af657a521c89aecd1e8f54c70c48396892d41b13013b1 |
-| 10_TechnicalFeasibility/PrototypeExecutionRoadmap.md | 10700 | 9a1de7ba4d616d8c3a95dd686db96440563fc4d6453aec8aeab1bc9e95e579f9 |
-| 10_TechnicalFeasibility/PrototypeValidationPlan.md | 108435 | 4a7a8e81bb1f9425314e3548ee7a548d9d1852c1ec623648c627411639f2886e |
-| 10_TechnicalFeasibility/README.md | 3887 | f2a715ed5d3e2f1c52c5d5849db6386bf8e6e27f711ef7896192f4f9c2e24081 |
-| 10_TechnicalFeasibility/SourceEvidence.json | 117010 | 50e04e38c2433a86742d57ddc2a0c88a0e1ff107a466a977b72cc8d1e3adbe58 |
-| 10_TechnicalFeasibility/TechnicalFeasibilityMatrix.csv | 310407 | 3772f3dfe26b62b5ce9cde1752c7e5b95ce0f53347747589ebae0c09fa60d704 |
-| 10_TechnicalFeasibility/TechnicalFeasibilityOverview.md | 32510 | 68f4f9d6f9c5e083003de744e680b789ace93d6137f3d0b0542fc7a36da7c508 |
-| 10_TechnicalFeasibility/TechnicalRiskRegister.md | 70267 | 1f1e1b89a1bbffaa04455d8709d1ec5bf6a9fad20922c9e52339bcb2ba545d2c |
-| 10_TechnicalFeasibility/TechnicalSources.md | 80351 | a9bb9e1adeee5f7c18ac5a66cccc64033d44f12fe9169b5f5898924f762f5505 |
-| 10_TechnicalFeasibility/TechnicalSubrangeTracking.csv | 214578 | 72f31f0e4e7faea008a341be1b9148c9899f8a2313cc5e140bd91c538fd1ab85 |
-| 11_ImplementationAllocation/Alpha01ImplementationBoundary.md | 236066 | 1655912859e1563f53d05c26f28675cee28a9f576c105e050773958af502bf41 |
-| 11_ImplementationAllocation/CapabilityGapAndFallback.md | 22248 | d329780ee4faf9f5051dc5bbe3380adeab68b98240fdf3ef32539e38dfb2d501 |
-| 11_ImplementationAllocation/CompatibilityRequirements.md | 17227 | a6c95b2057df3073fde94f144b5b0a99c9c3ffb46ab082281936abc681c4223a |
-| 11_ImplementationAllocation/DevelopmentWorkPackageMatrix.csv | 34548 | 8bb632e6afe0af5eab4bb9d90424e054cfb1829021fc0c792f29ff2700bb0533 |
-| 11_ImplementationAllocation/DevelopmentWorkPackages.md | 44996 | c8860289825c7013c5c72a2688a283a8f1c72164f67b3cd3ace53481496e2c80 |
-| 11_ImplementationAllocation/ImplementationAllocationMatrix.csv | 912120 | 60d88e9596c8aa4031c1fa656e3d965882dfd983fafe78ddaac55841575f86eb |
-| 11_ImplementationAllocation/ImplementationPrinciples.md | 6213 | 9aa359f1aacd97595e6a5ac67bc29113dfe67119eca6d24c81d3f41dfec8276d |
-| 11_ImplementationAllocation/OriginalDevelopmentScope.md | 38827 | 561b94e7f45ee20eb1ca96e649b4331ded369ccdddc21764ee27cd1ff836e57d |
-| 11_ImplementationAllocation/P07AllocationConclusion.md | 5088 | 7a4f457cb213137e22b935aefc96647d01d4848a14c3b8a3214ad89d78063509 |
-| 11_ImplementationAllocation/P08InputPackage.md | 7645 | a79f4f9e91e58c1fbd54708ee2b95d981fd0d4eeb16bdfcd8aac32b4846fabd1 |
-| 11_ImplementationAllocation/README.md | 4880 | a09adf49d4e5d70039ed2be95ae5ffd636366fbff1d67545b13064463a9d0eb4 |
-| 11_ImplementationAllocation/ThirdPartyCapabilityMatrix.csv | 33871 | bde1a2ef76863786070864454711e2dac7f0d68ed4ffbdd4b092f34fa2deae39 |
-| 11_ImplementationAllocation/ThirdPartyCapabilityRequirements.md | 46163 | f87f5049391fbb9a9cc1f6d4e264a193e3b557323e2ef3f7588b3250bcae0c6c |
-| 11_ImplementationAllocation/ThirdPartySelectionCriteria.md | 10373 | 0a1d2fd4af7a60db79a9fa6860d624145a3031f3064ab03114e6e23899e55a25 |
-| AGENTS.md | 6377 | 093597059416625ee700adc2b26073372857253ec97790f648b4299a9f3faf11 |
-| MagicAdventure_GDD_V1.0.md | 28849 | 2b64c1f3b799e9bf07fbf026980ed63f306072c3eafb01e4c1f81f3d993a8fdf |
-| MagicAdventure_GDD_V1.1.md | 33084 | 3a88b0128f28481305943d657ec591aaf3b192666ea404ff0440276f4328ca56 |
-| README.md | 14493 | 767e78ab305cf405ac2d01479ffe8c153bb67a2461ce9d472da38f50881eebab |
-| WorkHandoff.md | 11243 | a66b4b9cd152d27315142cfa65174f05f6fdc5158cfebdeafbba14a5d2f43740 |
+- .gitignore 63dc2dfa577887ce4fc578bfc45257386f8b5e9d17e03d711cd63bc19c3597f4
+- 00_ProjectManagement/BaselinePublication_P10-B1.md 89e4e26be8fa901e305e009100ea7c95d07b8c5af1e8345c7c89c164b93c8854
+- 00_ProjectManagement/BreakthroughClarification_P09-11.md 9ba00d38d9dbb7af28eb58ad5a8ca1ae7ce440eb89e3e6a741b28760f14e31eb
+- 00_ProjectManagement/DesignDecisions_P05-10.md 51f4afc245fc5ee6e5e94d36be62e69fa96a4550ed5f075e68c4a8f5b4da5000
+- 00_ProjectManagement/DevelopmentRoadmap.md 4d3354c6b596849e6fbb786ac3e9cebb81ed38cbac437fd41dfa90e7d29a2be6
+- 00_ProjectManagement/FutureExpansion.md a49fd6b20d74aa523a3d94494b622456ab2c6088f7c793b2275812caaebd13a6
+- 00_ProjectManagement/OpenQuestions.md 3738dc5446d405fd55ee14cb4170227872171bc5979eccba7adb35435715aacb
+- 00_ProjectManagement/ProjectOverview.md ce3350ec72f7d3c09bb46084c70a71872a91b8585f21f4b2d4bb086082226eb3
+- 00_ProjectManagement/SystemDependencies.md a5d46592da6c9990baa1aaa815f4dbca2cbd8f56579bde5c8342b1256881d2d3
+- 00_ProjectManagement/VersionHistory.md 12b751b6a17e65d2ff3f8e755b13125313171083044ea058ee7bf10d64f2d18b
+- 01_GameDesign/01_Worldview/Worldview.md dcd5a2868f37c649cd637f6369f0abaf48aa795c3540a0b5a8e22de14b26dbc8
+- 01_GameDesign/02_ElementSystem/ElementSystem.md ac6cef675db8cae7650418f849900e1ec021d17fc76a94c10e45a3ff6a936a96
+- 01_GameDesign/03_ClassSystem/ClassSystem.md c47e58cca79b891e3b5fc72412b06dc8f47953462c6295aa44df4241205fe8bc
+- 01_GameDesign/04_CurseSystem/CurseSystem.md 36a8da37c4c964f07a480436f1865baa0fd7ddc74adfe9ed0b931235eef43601
+- 01_GameDesign/05_ContractSystem/ContractSystem.md 42a5a4406a490f1c171d20cbebfe4579ccf2a82668a5c26b944f229e31936f85
+- 01_GameDesign/06_MagicResearch/MagicResearch.md 6b7b3bd671ea2b747a11c89f91edd8bbad29bb1569b53987163579416f91502c
+- 01_GameDesign/07_SpellSystem/SpellSystem.md d66b7c49ec5fb56db4c5e50cb2de114ff10e0f69798477e9ea480d5032f5245b
+- 01_GameDesign/08_PlayerGrowth/PlayerGrowth.md 53aebeb2cf92f18cb33b1adadfc0496497471e704ca4ab6bfdf2c0d42780722a
+- 01_GameDesign/09_CombatEquipment/CombatEquipment.md e70afc9bcf739ae7ceeeb10a036a421ee21cef3a338f84ec7d3a0b42f6eead6d
+- 01_GameDesign/10_WorldExploration/WorldExploration.md 48e13aac844d5336786b1afbde07574b6d717d9f1c1fd5cd2c2c01896700ceab
+- 02_ProgressionDesign/Multiplayer.md 4720de2f3def4626d8ae5250862a1ea1eba3697aa4dade6b677c162837292919
+- 02_ProgressionDesign/ProgressionDesign.md 978d6aaa1497e8e2b601c8414e72540d268e9b928f68f1f86d816a77d8e1d9b5
+- 08_Requirements/AcceptanceCriteria.md 425cff6045de30adf598083aad1270894a79ae55c1fe23620f161dae6121ce60
+- 08_Requirements/Alpha01AcceptanceBaseline.md fa0d76dc221af19cf04ce11bfd67d3e7ca7261d42d3a5df7ff8ed7a1b03f6acc
+- 08_Requirements/Alpha01AcceptanceDraft.md 102454fbb3136d2069764bf5e95318e589dc8882dd2b433d3ead4fdf4000db50
+- 08_Requirements/Alpha01Blockers.md f1bb69cbb1f34257da9c8e95710166ad01b4360b48fd23a2a87e046010366aa3
+- 08_Requirements/Alpha01DeliveryPlan.md 64b66514db2d09c40aa22248905580d7611cacdeddc761635b5b0a07ab406fab
+- 08_Requirements/Alpha01Scope.md 981604c032175c1f07b8ebdab8b60a07c965d86bab44638673727afd96a0257c
+- 08_Requirements/Alpha01ScopeMatrix.csv 5e1bbc2a5b3a54b67e2ded1ce7861192fdfe0f4fee672d31f8e9e5e9846205bb
+- 08_Requirements/DevelopmentOrder.md 8c2645380111e082a059a05e063241ce92cfbabde4f7364cc9697022da3f0851
+- 08_Requirements/Domains/ATTR.md 5492756024730dcd52e1c7a3f7b75694dddd6920a6645466f81cdc5331af971b
+- 08_Requirements/Domains/BOSS.md 367cc52a993b0d4db9801f293a14998b5c551cc2661f1568da73806d983abc83
+- 08_Requirements/Domains/CLASS.md 1a46401cf0b1e9d3b275a84fb8d7ae7fd9fe34ba6ebe9105b8b8759aa7c0b88f
+- 08_Requirements/Domains/COMBAT.md e6ad8d4dda8e77d3f935322e334a8a3533fb2ee4277237e0aa714efb0d108ec9
+- 08_Requirements/Domains/CONTRACT.md beee6e1fc6a69d7bc86243fd7555b27ca43fcf0240f43dc9b9794e9902c71445
+- 08_Requirements/Domains/CORE.md b2f534ae8042f9be3502154047b7265e278419b21f3060ddfd45f90d3218d7fe
+- 08_Requirements/Domains/CURSE.md db24e84d5be2b6fde061b08aa00b33299f3892af65eb2aaa357d7d2d9caee58c
+- 08_Requirements/Domains/ELEMENT.md bd45e2523df9da77d2a156a577b2a0fd73329a58372af64a8d66ef2b6cc026fe
+- 08_Requirements/Domains/EQUIP.md 91c0887be044623a10c46bed447cf3e47a5ddfb4d8f45b6d8ebe91ba017da883
+- 08_Requirements/Domains/LEVEL.md 636147730d483796b46678975973c15a1496a626762274a5c092175c3025e209
+- 08_Requirements/Domains/MAGIC.md d78cc263ddadfca0fd5466faa66afff6537b53a0ab5aebba7a6348d3a7e9a91a
+- 08_Requirements/Domains/MULTI.md 2908b5760400a03d7d919a17a7a24f9312269beda151c1127e7f1189232c75fc
+- 08_Requirements/Domains/PLAYER.md bcd6ca1fa46415fcc9895945516404f5dca54cded839f37e470ab717a3a2d2d3
+- 08_Requirements/Domains/RESEARCH.md 662e1cd01a02f234fd0c743da115b4197fafdb22dd12d7228d920bb6457f06c3
+- 08_Requirements/Domains/RITUAL.md 48014f3322a4db3a58ccace7ceb03ce4160c91a1ee1d55812a74e46947982371
+- 08_Requirements/Domains/SKILL.md 92fb5cfae90d36aa8921668a68f6b933f25679f1ab8f66ce029bce407229eca4
+- 08_Requirements/Domains/SPELL.md c3b4012be92bf7888c6648baddd38f300d2253cfe706344d3e6372779c30e84d
+- 08_Requirements/Domains/WORLD.md 5181af2a931eb912d5dd49d74765477811d5e60e6e6207eac18d4ff5105d3118
+- 08_Requirements/FunctionalRequirements.md 59a47697eb4215639325fd1da0e3b7019915d71b549835708b6ac98d1efe1de8
+- 08_Requirements/NonFunctionalRequirements.md 5062fa36f4504ebf7110bd9b2ec30db474a62ab999001dd62261049f8d86ce7c
+- 08_Requirements/NonFunctionalRequirementsMatrix.csv 20e91c885be960ffef61745cb7a66c3b48c5cb04d6cd378fb740c9d83278753f
+- 08_Requirements/OpenIssues.md 44eb35a3b4a6a346d90de805406ec67c5f7f06e266782e680ba4a78805985ce3
+- 08_Requirements/P06InputPackage.md 3f1eae18e82c83e66986a285729dd3c5d440fc55f0937d27a4d265bf773fc193
+- 08_Requirements/README.md 63f56390860ede0e76f4251b361fc17e69d4bbed77b82b9c60e1a69ae9b19d05
+- 08_Requirements/RequirementBlockers.md db3d2fc576b1a346ef7b79c71320ba47543f161703c670bd8c09db93d3bed1da
+- 08_Requirements/RequirementDependencies.md 1e3ef13f1e4b74fd022e02460570e951fdf4957893b4356bd074eed41ed8e9d6
+- 08_Requirements/RequirementPriorities.md 780d768d95fb60b1b4cd8de699a5697a7d41bc7e76e336b42f78144aafc0edd8
+- 08_Requirements/RequirementsMatrix.csv d8f76908832fe40980f43af411f55e52e2477869d92df0dc57b5b6e6d1293bec
+- 08_Requirements/RequirementsOverview.md 1e3f648c7f441fe1798aaa4ab34324f5828ad7319224fd87e0cad7e061381f60
+- 08_Requirements/StageRequirementMapping.md f56fb705150cd2cd78e99cf0a3716c04595b852c39d8ca16c3abea7c917b8b2c
+- 08_Requirements/TestCaseMatrix.csv 5281bd305b76c4326d406909b1f2e92c7c0d2641d396ffdfc5b74e90ccc0095b
+- 09_AIReports/CurrentStatus.md 53fe2fd217a98147ed0d6da9212200fe87d8573e353b54b794a30951fd4a6b65
+- 09_AIReports/LatestReport.md eeb3458b9e707518dbde0f9ec26e507c659b0b1ed0b379d846fee37ad9229a6a
+- 09_AIReports/P10/P10-B1_ArchitecturePublicationAndEngineering_20261221_093350.md 25a63aa32a6ce52df8c7470d2efbfd37586210b6620324f7a9e03e5b7f29807f
+- 09_AIReports/P10/P10-B1_Runtime_20261221_095303.md 4ac26860e04461b61c72c8622387ab554c8a1af8d726ad5b5969a7f983ade8f0
+- 09_AIReports/P10/P10-B1_Server_20261221_095721.md eeb3458b9e707518dbde0f9ec26e507c659b0b1ed0b379d846fee37ad9229a6a
+- 09_AIReports/PendingDecisions.md acf0ee2d05ca2e9aa1ec35ff1536bb1880f8eb35052cc8e28b37c5c511569b96
+- 12_TechnicalArchitecture/Client/ClientArchitecture.md f5737974f8193484c8a9a4571304cb706157be07ef3c3fb5d38f610d0e8f2d6e
+- 12_TechnicalArchitecture/Client/ClientStateProjection.md 43dc29bc73d1e284249e52282417bee0e16aa6d4dbea4e610126f964d3f29fe6
+- 12_TechnicalArchitecture/Client/InterfaceArchitecture.md 9be688294057778bfeeeae4f2fba30418948e22e8af97747b9c6e95c01abc7bf
+- 12_TechnicalArchitecture/Client/PresentationArchitecture.md 6d0dfabf251e1606d58ba7097d3fde21774c2f5a3346721973ac059f140e30a3
+- 12_TechnicalArchitecture/Client/SpellEditorArchitecture.md 3ff1414ed893c2c1b35f8f70a63e6a8e9669e18c460bde25e7143578252b4b12
+- 12_TechnicalArchitecture/Compatibility/CombatCompatibilityArchitecture.md 4cbd94ee8c4767e9f58846a241776579178894c392274744cd6f4a38facb3086
+- 12_TechnicalArchitecture/Compatibility/CompatibilityAdapterArchitecture.md 4f3b2b777e37a88f7e282dd823d6e86c321961ab23b7d78d6ea18095810088c0
+- 12_TechnicalArchitecture/Compatibility/CompatibilityArchitectureMatrix.csv d7703c5cd56c62800b5363db7b5434cfd9bfde6c980fc9bd7c408b815e4ad23f
+- 12_TechnicalArchitecture/Compatibility/CompatibilityDependencyIsolation.md 2db35768e606b536e32662226496735968392a43cf9764a790948d0ab4988f61
+- 12_TechnicalArchitecture/Compatibility/CompatibilityFallbackArchitecture.md bd7d00550f36caa48c28f5176900e6818b066b05ad9a792a04564a3a082bcc19
+- 12_TechnicalArchitecture/Compatibility/EquipmentCompatibilityArchitecture.md 0857d426017a20cc55984ec3c4e062b1c245e6e9c85b1378c7cf55d2b68d9234
+- 12_TechnicalArchitecture/Compatibility/QuestIntegrationArchitecture.md 6e4da7317c29a3e55bb1f1bb73c88e8796b20a20ffed47b871be02b411a0b68a
+- 12_TechnicalArchitecture/Compatibility/StorageIntegrationArchitecture.md 2d9bc95238210597df7b4df49c60b9d971e8c1bff983fb00a3086c427e83900c
+- 12_TechnicalArchitecture/Compatibility/ThirdPartyCompatibilityArchitecture.md 7632c50648f7994ba33eef39e0e25337537e65a3efa69ae5e057a3d0160576ce
+- 12_TechnicalArchitecture/Compatibility/WorldModCompatibilityArchitecture.md d9aa7d05bcea9c196b5b5a121e6452d4a53904092a0ceb396d364081c99841c8
+- 12_TechnicalArchitecture/Data/DataConsistencyAndTransactionDesign.md 8a9d200bee637e54c6678f3d92c4bcdb8b06283f9a4431c9fe7ac8b004da224d
+- 12_TechnicalArchitecture/Data/DataPersistenceStrategy.md bec22ce3371e6fe6a46992ea340ebf3e790002d5d452fa113acd3d62657afb54
+- 12_TechnicalArchitecture/Data/DataVersioningAndMigration.md f0bd0a70131c13f26128e1d66da7aa10a7c213de67a67dc9d179208ae6dd7cc7
+- 12_TechnicalArchitecture/Data/PlayerDataArchitecture.md 6362af44f4ee5b8fd53d3301d5678e4b8e67e12a245022a28f412ef707e945d1
+- 12_TechnicalArchitecture/Data/PlayerDataDomainMatrix.csv 79f5d584213a546773d051198946df9f64df68c5467a90de019cd4b3456cc918
+- 12_TechnicalArchitecture/Data/PlayerDataLifecycle.md 6b6518b877cf458c33dac6bbdc37055be7f53896e3764a7459f3bb716b77fcd8
+- 12_TechnicalArchitecture/Decisions/ArchitectureDecisionRecords.md a913e86f2525d259c5f24d0907091d005306af7be360fa63067b884bee597f99
+- 12_TechnicalArchitecture/Decisions/ArchitectureDecisionRegister.csv 202b9a0cab3eb6dd34764738b7950a901c2fee4a6ee3878ff36e59f4b428e43b
+- 12_TechnicalArchitecture/Diagrams/ArchitectureViews.md e6a394722dd30d6d81aaf52562583d6ada483d8f9449656fe0dbabfa402c6244
+- 12_TechnicalArchitecture/Domains/Classes/ClassArchitecture.md ccbed097f6fcccbc70f7b010305e04d5baf25364ac97665cab4488da32086768
+- 12_TechnicalArchitecture/Domains/Classes/ClassTrialArchitecture.md 6e6a4b0c2ab32757c2512f84ced36250485ff93919a67254d79dca65640fcc03
+- 12_TechnicalArchitecture/Domains/Classes/SkillActivationBudgetArchitecture.md 4227f605a372096b9ec71e9130001024773bf10ba0b8b4151a0f95c324b4b99e
+- 12_TechnicalArchitecture/Domains/Classes/SkillArchitecture.md a200c0f6ba97f7a3dbf075381fc1f9d76c234e6b07038a669e723affb16dcc21
+- 12_TechnicalArchitecture/Domains/Classes/SpecializationArchitecture.md 3a3388cfec2e64a367b9d245542e28d0b91b872c15f471ff568b95acb820df74
+- 12_TechnicalArchitecture/Domains/CombatEquipment/ActiveDefenseCompatibility.md eeb608ffaaee8333e2a94d67977451ccccaa1d535b4465597fc769f2d8ce8f8f
+- 12_TechnicalArchitecture/Domains/CombatEquipment/CombatArchitecture.md 797b921ad0cb87fd32a5d4035cc040665e315befef2bc8c4111ba307b2e43d7b
+- 12_TechnicalArchitecture/Domains/CombatEquipment/CombatStateArchitecture.md 3e626e7b5a51fa72b3087fa80277c0adb7d6694b8c890b7f3695b29a01ef5117
+- 12_TechnicalArchitecture/Domains/CombatEquipment/DamagePipelineArchitecture.md 9bbdae3203c514a6e39ea45b3ba36440a8d3e32678fe082e6038191f47876363
+- 12_TechnicalArchitecture/Domains/CombatEquipment/DamageSourceArchitecture.md d738ae55383635d122bc3ef7771cb30a15a56bdd664867e28392cfdcc2f2c5a0
+- 12_TechnicalArchitecture/Domains/CombatEquipment/EquipmentArchitecture.md 374d4d10a8f742f0368d13e5877780893951456e374c89a40a580b45c9ff0b96
+- 12_TechnicalArchitecture/Domains/CombatEquipment/EquipmentEvolutionArchitecture.md c67bd85a9f1609050aa8e74ce1d5c9ff4213d4dd465b8e0d8fb5822ba07ccf22
+- 12_TechnicalArchitecture/Domains/CombatEquipment/EquipmentModifierArchitecture.md b4aa9b76e6d8ff409c7569480ebd9ef08311b96327528cfec6baac56fb9e322d
+- 12_TechnicalArchitecture/Domains/CombatEquipment/EquipmentSetArchitecture.md ec0dd7d835a459656c3fca62d55f045d6584f55fe004797d632448a81ee3e6a4
+- 12_TechnicalArchitecture/Domains/CombatEquipment/HealingAndShieldArchitecture.md 6dde0f2729899859acd595b842d541f1ae98850a232eebd512352bbabc369761
+- 12_TechnicalArchitecture/Domains/CombatEquipment/TenacityAndControlArchitecture.md e31e50231582aa0dceaef832f44ec0ee757505aaf59239ffb10bd25f1653aab7
+- 12_TechnicalArchitecture/Domains/CoreBusinessInterfaceMatrix.csv 772f7f37b3af3260762872e64cbb93501de1cdf45f898856a4a9b2cced5c4a7d
+- 12_TechnicalArchitecture/Domains/CoreDomainModelMatrix.csv 05016febd3cea5cd650e65ed51762342f1c17580461fe62078046dd8e49e804b
+- 12_TechnicalArchitecture/Domains/CoreGameplayFlowMatrix.csv feaa9a643ce3fb71b13c9ccf3006a7454026d8bf96e1674e8bc998c84f401c08
+- 12_TechnicalArchitecture/Domains/CoreGameplayInteractionFlows.md 8a1e9e7754b1627330bb77a11cd6285be2fbff86c735deeb74b614329b9c07fc
+- 12_TechnicalArchitecture/Domains/Elements/ElementArchitecture.md e2638c35c6113e65764ae376b5d5a3dc7866e8e3c41bbfbccae59abd5bfeb799
+- 12_TechnicalArchitecture/Domains/Elements/ElementEnvironmentArchitecture.md 85997877d1bebb9c760cf239918f3d733e877e4a0c0a26d3a105b57943965af8
+- 12_TechnicalArchitecture/Domains/Elements/ElementReactionArchitecture.md c14940585605a0156930b4c8a0324b67dd5a47ed5357b5296c56a56dd3df8a73
+- 12_TechnicalArchitecture/Domains/Elements/ManaArchitecture.md 94c0a6f535d5449755bb7fe02d55a73bdb23c57a4c6465607de98a00b6bfc65b
+- 12_TechnicalArchitecture/Domains/Elements/ManaSettlementArchitecture.md 0ff0a9489d5c1ec648285dca73c0f19832d8ac14e05af530b68c015a41ee05c0
+- 12_TechnicalArchitecture/Domains/Level/AttributeArchitecture.md 52bf40a28c8ac7b0f858ac07dd6f8afe4285cb9ea3a561111f7b7faf647401df
+- 12_TechnicalArchitecture/Domains/Level/AttributeModifierArchitecture.md 1992b3bbb5332c1eee5edc0fe376dab0c2985213833626fc39d6544b67954dad
+- 12_TechnicalArchitecture/Domains/Level/ExperienceConversionArchitecture.md 837347edd5a14c20309a0b984835c8905fc0c53c4e46b5337ff5267e8162263a
+- 12_TechnicalArchitecture/Domains/Level/ExperienceCurveArchitecture.md 4e48dae3d5097369dfd5b980bfa5519013a51726cb195d19e67488235541cdfa
+- 12_TechnicalArchitecture/Domains/Level/LevelArchitecture.md 9cb84b355ee41b0b6699cf26dada305e18b2f443467c54bcf9d5b0c0343e3f4b
+- 12_TechnicalArchitecture/Domains/Level/ProgressionStateModel.md b212bcf443c6f309435b10cc9d414181206692853f7a63e94e595a4e2a3e1c03
+- 12_TechnicalArchitecture/Domains/Research/ExperimentArchitecture.md f014fddb8af746e2ee44ec8f95e456b10cd1537eba8440c350a19426b26a704f
+- 12_TechnicalArchitecture/Domains/Research/KnowledgeGraphArchitecture.md 55624250f7763511234c9290dcb27a9d5fe59ca161377d45c8351957d0c6eae1
+- 12_TechnicalArchitecture/Domains/Research/ResearchArchitecture.md 12b6f3fbaffd38aa92aa43b21f7b94514dffeb30cafa02bdd5cc7f01b91aaa3e
+- 12_TechnicalArchitecture/Domains/Research/ResearchConditionArchitecture.md 5710c8fc814d16aad41b9bd9b770542dcd0cb3e63901f71ba5f78a27cd1be191
+- 12_TechnicalArchitecture/Domains/Research/ResearchEvidenceArchitecture.md 4a5ceb59d193e23efb857993f26e30617a0d0e93a795dd71d09218af48db84a4
+- 12_TechnicalArchitecture/Domains/Research/ResearchPersistenceArchitecture.md 20b56813a54c16450001ef0de0942352e19c3961e34cd3068379dae1da95a37f
+- 12_TechnicalArchitecture/Domains/RitualBoss/BossContributionArchitecture.md 601e37024a516b9dd3b81ba903c93502bb324d47cec49bd8621808b1a56e2820
+- 12_TechnicalArchitecture/Domains/RitualBoss/BossLifecycleArchitecture.md a63eb893fbd1e8bf0df82fe76a4cb2e93e5f4ecf4aa4a168d1d414743d60c17c
+- 12_TechnicalArchitecture/Domains/RitualBoss/BossScalingArchitecture.md d397e8f87cc3f2265cb073f05d7c22964d5c98477883132d7a78254775030b2f
+- 12_TechnicalArchitecture/Domains/RitualBoss/BreakthroughArchitecture.md 485217e159d60733ffcb3522e316743f0ed51d52075f5b5e8b678acac6b124bf
+- 12_TechnicalArchitecture/Domains/RitualBoss/BreakthroughRequirementImpact.md 7202c29cc88fe03a409a7817e674e52bda6b7e11d2eaf8fd99c5de6210bb3153
+- 12_TechnicalArchitecture/Domains/RitualBoss/ChallengeDefinitionArchitecture.md 860032281492a132df686a03b3211b35a46bf25639acd614ec58213e81cfc3df
+- 12_TechnicalArchitecture/Domains/RitualBoss/ChallengeRewardArchitecture.md afbedb79227fb52c428d71a0fffb40dead559f5388df7a74203444a4254226c7
+- 12_TechnicalArchitecture/Domains/RitualBoss/LootAndPityArchitecture.md 65c75cd3723fdb381dedf73caabd214ae9711d393d832cc34e6ff29079af9b2a
+- 12_TechnicalArchitecture/Domains/RitualBoss/RitualArchitecture.md 0b29b48ac02aa5ced0035b7bc4b767221a80de0ba34fc28d47afbc3d73fe2783
+- 12_TechnicalArchitecture/Domains/RitualBoss/RitualValidationArchitecture.md 8ba50d498761ad0ac1d80e9df6b419eac6e66d2d530487342c42ba78c5fde15c
+- 12_TechnicalArchitecture/Domains/RitualBoss/WorldChallengeIntegrationArchitecture.md 4c7ff2ab8dd29da07a8d9c827d6f76c2e7b0282b8c8b6392865a6de96732e535
+- 12_TechnicalArchitecture/Domains/Spells/CastingStateMachine.md 1dda83f1f9c4fad0df3f39b50849a88c725aae339f1d6ba8a0452d80973d6b78
+- 12_TechnicalArchitecture/Domains/Spells/RuneDefinitionArchitecture.md 8f07746c4b89fe76a6099086bb75edbb7b75f84c47707e7190374bd4b9ea1d8b
+- 12_TechnicalArchitecture/Domains/Spells/SpellArchitecture.md 11f112ee1dd4152c0296182a4fe5c6b3d01a0265f12e8d1b74ac2ccfff3f9467
+- 12_TechnicalArchitecture/Domains/Spells/SpellCompilationArchitecture.md 233b3a079e48a53e34020c5f582e80b2bfcc83246ff2fe26a54b0ae41188086b
+- 12_TechnicalArchitecture/Domains/Spells/SpellCostArchitecture.md efadf60a2f57c3b22f452ad732997fc0339ce5611bd384bcea7ab1d6dd660668
+- 12_TechnicalArchitecture/Domains/Spells/SpellDefinitionModel.md 77ff302dfaf6d9840f83f17c8783fd03c7a4bd5092ddd978b58880d8f851cb1b
+- 12_TechnicalArchitecture/Domains/Spells/SpellExecutionArchitecture.md 250fb7bedbff00eeee800e39138eae9847113cfac5e6bbf738e34da338e1025e
+- 12_TechnicalArchitecture/Domains/Spells/SpellExecutionBudget.md 0699b92d02843c03754cdc6ea6192cbf26e92288b196ae816cfd9f6843eca949
+- 12_TechnicalArchitecture/Domains/Spells/SpellPersistenceArchitecture.md dd835306ccb1655a820d58064749618b4ee431904f41266024253e0e6d6b0d55
+- 12_TechnicalArchitecture/Domains/Spells/SpellPresentationArchitecture.md a25593bad8b8ed7cbba16e405861732bb3425bfd2d82566daf47411baef697aa
+- 12_TechnicalArchitecture/Domains/Spells/SpellStructureComparison.md d115eac3e39b3b7f976bc09a93e4eab479bea3ccb2b39f0c198f0ebbfa3eaeb7
+- 12_TechnicalArchitecture/Extension/DataDrivenArchitecture.md acd86918ce225eb2c0132c2f286841bc76f790bfadebe84640c019228ee27e8a
+- 12_TechnicalArchitecture/Extension/DefinitionReloadArchitecture.md 7941eb69fd0ad20e30149a283c153a13f1b6b797aca95d15269232feade68509
+- 12_TechnicalArchitecture/Extension/ExtensionArchitecture.md c2477ebcd6df3df908a517acd40a94651bd7585fc659163d7bd3f3c7cdc6d56a
+- 12_TechnicalArchitecture/Extension/VersionCompatibilityArchitecture.md 6940af71d64b2ef44fd4e1dfcc88eb075677e97a40fba03c327e4575df6d55a3
+- 12_TechnicalArchitecture/Foundation/BusinessCommunicationArchitecture.md 1b5b32d0002aa4571ad52e9a48662828498ae7b3fad3e3b4d5bb322240ad0c29
+- 12_TechnicalArchitecture/Foundation/ConfigurationArchitecture.md c00f118ab190463a5129c277a8379ddd436a2891f6d5a4afb6eef652df69f8eb
+- 12_TechnicalArchitecture/Foundation/CoreFoundationArchitecture.md 0cadd60e0f4a5a512c0492698434f4a0de1c7df5136d2ad136623f62f3823b71
+- 12_TechnicalArchitecture/Foundation/LifecycleArchitecture.md 4291c55293fddb4ae979d9e4f4bed0d8951a3b0c98db99fb24d6c91763b7cc3b
+- 12_TechnicalArchitecture/Foundation/TestingArchitecture.md c7895d003b6708d9876de3cd3323d512edd810910b9291aa505b6d944a7b8afa
+- 12_TechnicalArchitecture/MagicAdventure_TechnicalArchitecture_V1.0.md df970154882648d685f09e1840ba258d7bf4283526e99e72dfc5ff10d7af85f4
+- 12_TechnicalArchitecture/Modules/CoreGameplayArchitectureChanges.md 27c03184ece4deddf7706d80a59c8b895007329393ef6dc6ee1ee818d9f01b07
+- 12_TechnicalArchitecture/Modules/ModuleArchitecture.md ead746cfd7fdfd372c9e57305caa07ea150a78a9d59d8c6a4778a29596062769
+- 12_TechnicalArchitecture/Modules/ModuleDependencyMatrix.csv 6d079fcc1414684d96c81dee9155631312795531f733a2ef5f782355bc2585ed
+- 12_TechnicalArchitecture/Modules/ModuleResponsibilityMatrix.csv fea9fc815dd4b815b6ebe8168d73584f6d07ceba1ca5b87bd8be56c5af0384c7
+- 12_TechnicalArchitecture/Modules/ProjectStructureProposal.md 859c185d00fe57b6a6ef757078a40ac546757f42f2fb3e9fa43a847e5d078e1c
+- 12_TechnicalArchitecture/Network/NetworkArchitecture.md 55e1d4b83af89421768461486c456f1c2c9225712c4ea4e25fec3ef75621ec31
+- 12_TechnicalArchitecture/Network/NetworkProtocolArchitecture.md bc09213680aa4382b52a6e765fe64c63ec02a5273abdd630d90c48023c598cd9
+- 12_TechnicalArchitecture/Network/NetworkRequestValidation.md 27a44410386e076ac0f2676f0ca8b882777c23cc5ba4c693e177847e2e149bc2
+- 12_TechnicalArchitecture/Network/NetworkVisibilityAndPermissions.md c21adadc7840b2ef8cb5c0fb32be01f3d59e71c73a3607add32857286ee4f8fc
+- 12_TechnicalArchitecture/Network/PlayerDataSynchronization.md 0e73392c4ba43c8f43ee4f4b275eefcc2e236c3e5303135a12eb066cc5e9dbb8
+- 12_TechnicalArchitecture/Overview/AlphaBreakthroughBoundaryReview.md e067aecf7d9893808c62ad4bef7dcda7c369dd14ea099d07206362bb599d4184
+- 12_TechnicalArchitecture/Overview/ArchitecturePrinciples.md 7308210b57fbd913a0c3999fbf339213f7850ba7cd41435a615aa68757e5bc27
+- 12_TechnicalArchitecture/Overview/ArchitectureSourceEvidence.json 7e29f197a416c4559ed8b8d7ffa147d103abb8316441f6d3bbc6bcd24ab77505
+- 12_TechnicalArchitecture/Overview/ArchitectureSources.md 0051dcc90b7a25c72b1cb181ed95800eead8a1d27dc6ec7724d0c1e4cd22d11d
+- 12_TechnicalArchitecture/Overview/CoreGameplayTechnicalEvidence.md bdcd906093e4cb396bb80fb55f1a25056c8b13a074e779d21bf68a3c56c8dde8
+- 12_TechnicalArchitecture/Overview/FinalTechnicalEvidence.md 32ea26a70b4d12a90cfe095478c1514c19b7d531750681017dd551347931d238
+- 12_TechnicalArchitecture/Overview/InputBaselineVerification.md cab1e9728b722056e1ec6dd3820951b49120c0bcefe88f07729a3fb57bd46578
+- 12_TechnicalArchitecture/Overview/P08AcceptanceRecord.md eba3382f180b7ea6813c8cf84e32d824221712a08423fd452d59d713cf4e6942
+- 12_TechnicalArchitecture/Overview/P09ArchitectureRoadmap.md d251838511fc8061b037aa43656a7f2e377670f4fce8f4f830bfe813af5f99b5
+- 12_TechnicalArchitecture/Overview/P09Batch01AcceptanceRecord.md 5e226307898aa6ca9b2c9f4494992eb0b8bccc49ca0fe48634464211ba2606b0
+- 12_TechnicalArchitecture/Overview/P09Batch02AcceptanceRecord.md 155a442d1ad9535006556e616f39bb69a1b65780fd378bdcb5d9b64a1e1210ba
+- 12_TechnicalArchitecture/Overview/P09Batch03AcceptanceRecord.md 5d92a635b8a6be17aaa841d79057f966460f4ed2ba6187e7e87166a67d4ca0f0
+- 12_TechnicalArchitecture/Overview/P09FinalApprovalRecord.md cbd455a3049966dd8ce3ebdf55d2533ea7fcbb98d0c60a0444379300d2dc511e
+- 12_TechnicalArchitecture/Overview/TechnicalArchitectureOverview.md 37da0354fb1c8dba34fcc96a7843c1528a521938d65d0ad867f3018903a4d288
+- 12_TechnicalArchitecture/Overview/ThirdBatchTechnicalEvidence.md 85acc3f57d646e2eca84dc9cb052705d5605dac70f66f105bc5139834077384f
+- 12_TechnicalArchitecture/P09Batch01CompletionReport.md 98ef84dafb705cd5fcf1b7be890fc31c0a854b801803654d386b9f1c4554552e
+- 12_TechnicalArchitecture/P09Batch02CompletionReport.md 5104ce11d181f30712bb0516fed70236491cfa0a5facb340251adc1f3181c31f
+- 12_TechnicalArchitecture/P09Batch03CompletionReport.md 0f725868e90d4cd10906da828a9d8164bad51367a0f0fb9d4bb90794d74dc3f8
+- 12_TechnicalArchitecture/Performance/MemoryAndCacheArchitecture.md 9fd133f600d72dc9f0750b8b3588542441bb743c27ed894ea1cb6975b0189db5
+- 12_TechnicalArchitecture/Performance/PerformanceArchitecture.md 818a47e7f110c8dd92270b258708e13f4cf11be32cda4fb7184a773b2512aa42
+- 12_TechnicalArchitecture/Performance/PerformanceValidationPlan.md 1f5897a0b6f2d7980a31879848cb2ca3cc088fb8506ed1a6960cda169a9444d1
+- 12_TechnicalArchitecture/Performance/RuntimeBudgetArchitecture.md 16e907375c521e5b63868cd47aecd34160c608e4814564a36e7ce021cb036c3f
+- 12_TechnicalArchitecture/Performance/TickSchedulingArchitecture.md 105a94c575f863546350c1a791fe3bf8e6483a358271e567514cd4beb983caed
+- 12_TechnicalArchitecture/Planning/DevelopmentImplementationRoadmap.md 89c5a6e0e9bddf6761f68d3501ca4329098c3a41a29dfa1d2ce9aaffa4426393
+- 12_TechnicalArchitecture/Planning/P10InputPackage.md 2aa614d9b568009e35f17d317297a8bc5774954fcf767d226c32531a324b50b5
+- 12_TechnicalArchitecture/Planning/P10PrototypeExecutionMatrix.csv 1cc560738f5cec11b32b163c195600b95d76ecb57f2b6b618478d0c60602124d
+- 12_TechnicalArchitecture/Planning/P10PrototypeRoadmap.md b1c4f37730bdd93b2c673b0cd594b0513c34eaab6925001f7be00b4d8a7216e7
+- 12_TechnicalArchitecture/README.md eb9244c92320d9c0f5e338fc6108d22505a715dfa61d1cbf8eb72db559e6687e
+- 12_TechnicalArchitecture/Traceability/RequirementArchitectureCoverage.md 0712b5a9ba7cc791c2779ab6834f2fa25b1b024f97ffea80b82ffb88edf6b27a
+- 12_TechnicalArchitecture/Traceability/RequirementArchitectureTraceability.csv 221e3e1511df9ca3160b38d582062a63f41dc992de658e24f8dc82692ae2b2b6
+- 12_TechnicalArchitecture/Validation/AlphaArchitectureReadiness.md 811390793cf16899091812d4a3f8f047fc8db6f188e8550f67d8bf7587087278
+- 12_TechnicalArchitecture/Validation/AlphaMinimumSpecificationDecisions.md e6bf3dce6f2d53a9e2badb28cdaf493c9f560d000e3d5aa240313b2321ddaba8
+- 12_TechnicalArchitecture/Validation/ArchitectureCoverageMatrix.csv 3388f49594e4c2952d42614aaab5f310c772387d1741623867ce1b272de4867c
+- 12_TechnicalArchitecture/Validation/ArchitectureDecisionSummary.md 18eea6c2c93c3a7ea465256e495be2517b508f4e7e9c4e81ef377f06d1116766
+- 12_TechnicalArchitecture/Validation/ArchitectureFinalReview.md ade28e695e19323903a200e8218fb8605ca5f1e8f4194f7f7c5e02d726abbfc9
+- 12_TechnicalArchitecture/Validation/ArchitectureRiskRegister.md 93d33ef89fc4c89fbc9a8c40fbb3960e6a45d26634a4debd395659107ac60c6a
+- 12_TechnicalArchitecture/Validation/ArchitectureRiskSummary.md 5ae8a6d35646e3e6512edd6fb2b3c2771c13c2ba9c6734d55e9d00cdcf79d963
+- 12_TechnicalArchitecture/Validation/BreakthroughRuleReconciliation.md 837500c97c833a6ccf01c64bd4abea87f2db252379d0ac1294eddf1a97e96938
+- 12_TechnicalArchitecture/Validation/CompatibilityFinalReview.md c55c14de54f374667872482ab9e929ce3514b5f81b87c36b076fce06c7933842
+- 12_TechnicalArchitecture/Validation/CoreGameplayPrototypeMapping.md 7dd66dbcd7f63d2e24fc71e11c6e714667a3a259a1b49f198d55f7d5a94a0dd7
+- 12_TechnicalArchitecture/Validation/FinalArchitecturePrototypeMapping.md df6a26aaa2580e46c13b35749e1de172234b3e5ae38741f850d1448d71b78398
+- 12_TechnicalArchitecture/Validation/P09FinalAcceptanceReport.md 1e7bba2a2006c4dd76584023b0e0a21931abc5cabc0f1c646a711076ac0e6f1d
+- 12_TechnicalArchitecture/Validation/PlayerDataPrototypeMapping.md 9e883f20f0dde4e4615590363c795ac338fde891f65fe90807f03ba7579daf90
+- 12_TechnicalArchitecture/Validation/RequirementsV1_5Candidate_Breakthrough.md 91f7e3f128b4bbcfddcad679b73cb59824e8e37eab0ef5c031c7710544954051
+- 12_TechnicalArchitecture/Validation/TestingAndDiagnosticsArchitecture.md d7f12cc31ae8629fd92194e910851aeb8e31ae253680a3f3e5924dbdbc547dbb
+- 12_TechnicalArchitecture/Validation/ThirdBatchPrototypeMapping.md dd1a4775d6adb3f3a218c4832b3db3a44af715fcf5fd2c5fc1da05a25698c2eb
+- 13_Development/BuildVerificationReport.md ea11a56f8af78611cc63ff2d9750205759aa2d83c1959a45cd59f4d27e3d1b02
+- 13_Development/ClientRunVerification.md 446fd96ce2fcd6bc76358a893ec93deac950c2dc0243fbb690756113b85ccf41
+- 13_Development/DedicatedServerVerification.md 2e250bc2b0cfd088df56032e9b8378e53632e990791ee9839da15402a8f1d47c
+- 13_Development/DevelopmentEnvironmentVerification.md 2d43908058a51cf06550608ab56d2563a8368b4c9a7b903c23d6521f77087671
+- 13_Development/DevelopmentTestingBaseline.md 4d333921ffc32a17cd20805436d77c3b65eae212e80508964cf02b394fc0177e
+- 13_Development/Evidence/BaselineValidation.json 6a9b5952b0ba97f4994f60edc4f3fa30d36e5ba540fddbdd66ebb9e3bbe636ca
+- 13_Development/Evidence/EngineeringResult.json 434acc2e279a578b258665754df083a3e51efcc4c506f04f930e24d42e7eb1ca
+- 13_Development/Evidence/GitState.md 24156c919d19488e7548fd14ea0335b2de0c6f953c1e30c07e743327b88ccb72
+- 13_Development/Evidence/IsolationConfiguration/Prism_instance.cfg 5442302a2ef4d4d140a1df4d545509a16df6c1fc459f8f2f3e186fd698f47e81
+- 13_Development/Evidence/IsolationConfiguration/Prism_mmc-pack.json 319de5920178e2d80da597eca8d970d042505cb541ae09d7dde663286b04b1cf
+- 13_Development/Evidence/IsolationConfiguration/Server_eula.txt e4db182aa77b5e31657f4b83f8973c79a8c65217a4383200f9f59f7c94752fad
+- 13_Development/Evidence/IsolationConfiguration/Server_server.properties 099ef3f459eb6db7e1f57a9c56a96ec04b28e985f6985784c6b065f974f9db3e
+- 13_Development/Evidence/ReadFiles.json 60207e86fd7904bd98ef09558ff2536751af95031b8aca42a8edba6c93597e5b
+- 13_Development/Evidence/TestResults/test/TEST-dev.magicadventure.EngineeringBaselineTest.xml 7b78b7bb2eac2f529b1b8baa953e64ec0c2d51063d8ccaf29d1b1fea5b60aeaa
+- 13_Development/Evidence/TestResults/verifyFailureSignal/TEST-dev.magicadventure.EngineeringBaselineTest.xml 745a55552bd7a5a97c33938406c95725be1993f17f905a520cadb04c7ac4d544
+- 13_Development/Evidence/build_proxy.txt 82ae508b96e989d11012fe44352d29147d36ed9ecdea91816d71a9df9980636d
+- 13_Development/Evidence/build_proxy_execution.json 717ef7638066b4fbe348ab1766ffe5897521982156520cf74ea9c5ef5c7e93ea
+- 13_Development/Evidence/build_proxy_retry.txt a602a23bf069ba000f63728f561dc6f46e3e8ab2445adad983acef3f97e5089e
+- 13_Development/Evidence/build_proxy_retry_execution.json 5a395d844a298eb2639df796a66276ac3ab1368cbddeef356e8c0997e9eae9c6
+- 13_Development/Evidence/build_retry.txt b5283858db2d79a35fe6278fdb785b204ecacd0e9c67d002d43b1ac7b456453e
+- 13_Development/Evidence/build_retry_execution.json 2b9067611f6030ebb51edfb08329de662ad56cedc13d77fd35a82e7597ea1120
+- 13_Development/Evidence/dev_client.txt df27e300e2c849ad984cde3a673e618fa333b39f5a1393706b6ddc097cc9ed1f
+- 13_Development/Evidence/dev_client_execution.json 60f8d7a62e4a83e66e843dc3adfb4b63042cd45a9488c8f317d5969039065283
+- 13_Development/Evidence/environment.json c49e8a7692b973bee05325a433aaeff20f5d7ba02b56fd36a11f42760211c1f5
+- 13_Development/Evidence/failure_signal.txt 31575de768b9c792092c85628a24af9ad009b532f8572a8b2f89bc11da77fdeb
+- 13_Development/Evidence/failure_signal_execution.json 5a536b2bee3e7ee5af76cb3d4d7c0c5a1b6f92608aaa175293c5d580346f1abb
+- 13_Development/Evidence/final_build.txt aa95fa5d50a92bc3099efdaf14a8e481cf57fad64dff33cceadf48b42dc7b1f1
+- 13_Development/Evidence/final_build_execution.json a392bcdfc954b30e8440a9466b52561a8c9da09c8f72ea016e7a17e1eca9dc18
+- 13_Development/Evidence/initial_build.txt 071a5a9f169a84b5a3c59d04ff40ed9a69ccdca7820785e926467df38f3c8ef6
+- 13_Development/Evidence/initial_build_execution.json cb7bbc0630882ac768f19c6efd4b687f533815c1923389da91fbfcac73a51fa8
+- 13_Development/Evidence/old_input_validation.json ae0f732ac03e0cc5e71d954696a3c3d6b94432eccb6ede614211ba643e88e4fc
+- 13_Development/Evidence/prism_receipt.json 243ee55984eb172a8c666e4bfbd638c107e18948b5b2f1235c7a9aa16089f3f3
+- 13_Development/Evidence/scaffold_receipt.json 322a20af2044bb6dc985ec54a136244c391b8808900fd922c404212fc230630c
+- 13_Development/Evidence/stdin.gradle 93fdf59ea5a646af6ac67d9224a1c1eed01cc31a4f212603ae9c7d60b8fc62c7
+- 13_Development/Evidence/wrapper_version.txt 109ec7bf274a727f39d7079a95d4427841aac3f49ee24701f582992bc54ca6a0
+- 13_Development/Evidence/wrapper_version_execution.json e9bba86ece11fd75db37acee5da640207f15b9b35d97f92b6e57a30dac8e1e1e
+- 13_Development/MagicAdventureMod/.vscode/launch.json 9f374e45547d02f06e4007278ca4d28bf48008c6cfd4b76acc66fbcbd0047191
+- 13_Development/MagicAdventureMod/LICENSE_STATUS.md f6098cd107d62921ffff15d0df8dac0d946a2982e32704266eee9cfcffbda764
+- 13_Development/MagicAdventureMod/README.md ef1d2d30e47a12f3e3074161bca8015ef480b9bbac735c71bd24a67079fd7324
+- 13_Development/MagicAdventureMod/build.gradle 893f734a7e8c2571fd12d48bddb2cfd3654791f258aa6b44cb6855491c419747
+- 13_Development/MagicAdventureMod/gradle.properties ebc512c8cc305b4b192da9fa7b53f47a3b4b0bad7419eb5cbbb1acf31850ca46
+- 13_Development/MagicAdventureMod/gradle/MDK-LICENSE.txt dac9ce41f6f46e455f31aea51c366f6ffd2a4be8486eb1b1cb4bd99afb584297
+- 13_Development/MagicAdventureMod/gradle/wrapper/gradle-wrapper.jar 423cb469ccc0ecc31f0e4e1c309976198ccb734cdcbb7029d4bda0f18f57e8d9
+- 13_Development/MagicAdventureMod/gradle/wrapper/gradle-wrapper.properties 433daadf2b78a203ea701402d21e1f181a856c66f55b7dad21e14f48a7af76f2
+- 13_Development/MagicAdventureMod/gradlew b187b4c52e749f5760afdd6fadc31b2a98ad35fb249bf0dff03b72650f320409
+- 13_Development/MagicAdventureMod/gradlew.bat 94102713eb8fb22d032397924c0f38ab2da783ba60d07054339f1190a0c4e2cd
+- 13_Development/MagicAdventureMod/settings.gradle b0d2b81d05b21b5ac285434fa9b9ad3ebdf9a8277ad6fb111ababc2dca282ad3
+- 13_Development/MagicAdventureMod/src/main/java/dev/magicadventure/MagicAdventure.java 3e23a792ef13d8fb31e357371b96055438989943d8a487cfc835178d1977a749
+- 13_Development/MagicAdventureMod/src/main/resources/pack.mcmeta 2be3054254893daa7f92137579226c3ebe25a11652f071328e1eae211eaa1092
+- 13_Development/MagicAdventureMod/src/main/templates/META-INF/neoforge.mods.toml ad7346680400635143eb4270b9f1eca268040eacbb99e829335e3f005cb8b263
+- 13_Development/MagicAdventureMod/src/test/java/dev/magicadventure/EngineeringBaselineTest.java e8d7db08963cf87d78545c8e183a11b5f21ffbc6030c70691d5eab4db759d585
+- 13_Development/ModProjectStructure.md fdbf3894bb68743e23a84d72308dffa3672b442d0580fa746f59cfb4492c5fb0
+- 13_Development/NeoForgeResearchVersionDecision.md 8cd18ff00e85205d8d6ebaf5799bc3a7303ba62a6db5ae86689e597d0b82c446
+- 13_Development/P10Batch01CompletionReport.md eeb3458b9e707518dbde0f9ec26e507c659b0b1ed0b379d846fee37ad9229a6a
+- 13_Development/PrismInstanceVerification.md d5cb6bbcc1ab7f931eb2bc002d667454ce90dc03ddbf38d602b4a1074d094641
+- 13_Development/README.md 33daaa241bda4d947518786a3d78af9ea5b515edeb35e74927cee611fefa5670
+- AGENTS.md 9409d0ed4b38273b540346fc9be64e22c3a29105556a4f844603606833032018
+- MagicAdventure_GDD_V1.0.md 2b64c1f3b799e9bf07fbf026980ed63f306072c3eafb01e4c1f81f3d993a8fdf
+- MagicAdventure_GDD_V1.1.md 3a88b0128f28481305943d657ec591aaf3b192666ea404ff0440276f4328ca56
+- MagicAdventure_GDD_V1.2.md 95c68de6fb77e77e9684ab4a69e7a67beca75f629ef5fea81c19907175b1513b
+- README.md dc0300acaafe93e68062a5d22491f933107166d61163d48db9b2e41db30ae692
+- WorkHandoff.md a449a230dc3842c67639417e4efc80f246da6e12fe5b3934659964fea8c2d0ac

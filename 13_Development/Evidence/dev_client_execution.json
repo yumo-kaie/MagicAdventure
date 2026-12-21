@@ -1,0 +1,17 @@
+{
+  "name": "dev_client",
+  "start": "2026-12-21T09:33:18.373435+08:00",
+  "command": [
+    "D:\\MOD\\MagicAdventure\\13_Development\\MagicAdventureMod\\gradlew.bat",
+    "runClient",
+    "--console=plain",
+    "--no-daemon",
+    "-Dhttp.proxyHost=127.0.0.1",
+    "-Dhttp.proxyPort=10793",
+    "-Dhttps.proxyHost=127.0.0.1",
+    "-Dhttps.proxyPort=10793"
+  ],
+  "status": "Running",
+  "log": "D:\\MOD\\MagicAdventure\\13_Development\\RuntimeLogs\\dev_client.log",
+  "pid": 32328
+}

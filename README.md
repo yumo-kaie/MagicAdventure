@@ -1,3 +1,23 @@
+> 当前正式基线：GDD V1.2、需求V1.5、架构V1.0；P09已由负责人验收，39ADR=35Accepted/4ValidationRequired（004/005/007/008）。P10-B1已授权，仅最小工程及PV001；其余业务原型未执行。以下旧时态是历史记录。
+
+> 当前P09最终候选 2026-12-18T16:11:16+08:00：13/14资料完成待最终审核；前两批正式验收/第三批静态及34方向确认。39ADR（30Accepted/4VR/5Proposed），36AR/52AV运行未执行；193FR/88Alpha冻结保持。总体12_TechnicalArchitecture/MagicAdventure_TechnicalArchitecture_V1.0.md；完整报告09_AIReports/P09/P09Final_Execution_20261218_161116.md。P10仅规划，未工程/代码/安装/运行，无Git提交推送；停止待审。
+
+[P09最终待审报告](12_TechnicalArchitecture/Validation/P09FinalAcceptanceReport.md) · [总体架构候选](12_TechnicalArchitecture/MagicAdventure_TechnicalArchitecture_V1.0.md) · [P10输入规划](12_TechnicalArchitecture/Planning/P10InputPackage.md)
+
+## 历史入口（原时态保留）
+
+> 当前第三批 2026-12-18T15:10:44+08:00：P09-09～12资料完成待审；第一批正式验收/第二批静态审核及ADR013～024/ACR001确认已登记。突破按正式P09-11-DC-01：非每阶Boss/材料，击败Boss不等突破。193FR/88Alpha保持；34ADR、30AR、44AV（运行全未执行）。当前入口12_TechnicalArchitecture/README.md；报告09_AIReports/P09/P09Batch03_Execution_20261218_151044.md；未进入P09-13/14/P10，无Git提交/推送。
+
+[当前第三批完成报告](12_TechnicalArchitecture/P09Batch03CompletionReport.md) · [正式突破规则补充](00_ProjectManagement/BreakthroughClarification_P09-11.md)
+
+## 历史入口正文
+
+> 当前接续 2026-12-18T14:19:35+08:00：P08及P09第一批静态审核已获用户确认；本次P09-05～08详细架构文档交付待审核。ADR001～012方向已登记（8Accepted/4ValidationRequired），新增013～024为Proposed；193功能/88Alpha范围保持。当前架构入口[12_TechnicalArchitecture/README.md](12_TechnicalArchitecture/README.md)，[本批报告](12_TechnicalArchitecture/P09Batch02CompletionReport.md)。未创建工程/写Java/执行原型或游戏测试，未进入P09-09；下方旧阶段描述仅保留历史。
+
+> 当前阶段更新 2026-12-18T11:30:21+08:00：P08静态选型验收已获用户正式批准；本轮P09-01～04架构资料交付待ChatGPT审核。旧阶段时态保留追溯，未创建工程/写Java/运行原型，未P09-05或P10。
+
+P09架构资料见[技术架构入口](12_TechnicalArchitecture/README.md)，正式验收接续见[P08批准登记](12_TechnicalArchitecture/Overview/P08AcceptanceRecord.md)。
+
 > 当前V0.7：P08-01～18静态资料已获本轮用户确认；19/20本轮资料交付待ChatGPT最终审核。156项目/151发行/149依赖/83兼容；60确认根+22支持=82主声明集合；64MRK/31TR未关闭，71MV/31PV/270TC/48NFR均未执行。以下旧时态/旧数量为历史，当前以本节及FinalDependencyClosureReport为准。
 
 ## P08第八批当前接续

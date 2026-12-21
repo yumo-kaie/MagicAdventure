@@ -1,3 +1,91 @@
+# P10-B1 运行补证 20261221_095721
+
+P10-B1 三端工程验证通过，待 ChatGPT 审核及负责人批准。Minecraft 1.21.1、NeoForge 21.1.262、MagicAdventure 0.1.0-dev 一致。开发端和 Prism 均完成单人探针与保存退出，Prism 数值退出码未取得。独立服已正常停止，端口已释放。PV-001 已执行，验收状态仍为 NotAccepted。
+
+用户明确接受 EULA 后，仅将 runs/server/eula.txt 设为 true。实测监听 127.0.0.1:25585，正版验证开启，Query 和 RCON 关闭。首次控制台输入未生效，向隔离服单独发送 Ctrl+C 后保存了全部维度，Gradle 返回 1。第二次使用临时输入转发脚本，服务端确认 dedicated=true，探针成功，save-all 和 stop 均有回执，全部维度保存，退出码 0。未改项目构建配置。
+
+复现时在 MagicAdventureMod 下运行 gradlew.bat runServer --offline -I ../Evidence/stdin.gradle，待启动完成后依次输入 magicadventure_probe、save-all、stop。
+
+等待审核，不进入 B2。
+
+## 历史快照
+
+# P10-B1 运行补证 20261221_095303
+
+开发端和 Prism 均通过注册、公共初始化、集成服、探针及保存退出检查。独立服待用户明确接受 EULA，无法核对三端运行版本。本轮仅补充 P10-B1 运行证据。基线、构建和工程测试已获有条件通过。PV-001 部分执行，尚未整体验收。
+
+ClientRunVerification
+
+原 PID 32328 已结束，旧记录 Running 已失效，退出码未知。确认无活动客户端后重启 runClient。用户截图与 09:47:05 探针日志一致。09:47:18 保存所有维度，09:47:47 关闭，09:47:48 Gradle 退出码 0。使用 Prism 缓存补齐资源，按索引 17 核对 3890/3890 个 SHA1。
+
+运行日志摘录如下。
+
+入口有日志记录。
+
+公共初始化有日志记录。
+
+集成服有日志记录。
+
+探针有日志记录。
+
+世界保存有日志记录。
+
+客户端关闭请求有日志记录。
+
+PrismInstanceVerification
+
+09:43:32 通过 Prism 12.0.0 --launch MagicAdventure-Dev-1.21.1 启动。启动器下载资源出现 QNetworkReply::TimeoutError。补齐 23 个缺失对象后重新校验 3890/3890 个资源通过。用户截图与实例日志相符。探针、全维度保存、Stopping! 和游戏进程结束均已核实。日志无 ERROR/FATAL。未取得游戏数值退出码。保留日志原始时间。运行版本 MC 1.21.1 和 NeoForge 21.1.262。重新复制的唯一测试 JAR 与源文件 SHA256 相同，均为 9fe056a907d7ad621b8536c925159fe5ff1703488a3abae3684aa5057945595f。
+
+运行日志摘录如下。
+
+入口有日志记录。
+
+公共初始化有日志记录。
+
+集成服有日志记录。
+
+探针有日志记录。
+
+世界保存有日志记录。
+
+客户端关闭请求有日志记录。
+
+DedicatedServerVerification
+
+仅核对配置 127.0.0.1:25585，online-mode=true，RCON/Query 关闭。未收到 EULA 明确接受，保持 false，启动、探针、save-all 和 stop 未执行。
+
+未取得游戏运行证据。
+
+等待审核，不进入 B2。
+
+## 历史快照
+
+# 当前交接：P10-B1
+
+2026-12-21T09:33:50+08:00
+
+正式GDD V1.2/需求V1.5/架构V1.0；仅本轮基础工程授权。当前结论和未完成项见13_Development/P10Batch01CompletionReport.md及09_AIReports/P10/P10-B1_ArchitecturePublicationAndEngineering_20261221_093350.md。禁止自动stage/commit/push或进入B2。
+
+## 原交接历史
+
+> 当前P09最终候选 2026-12-18T16:11:16+08:00：13/14资料完成待最终审核；前两批正式验收/第三批静态及34方向确认。39ADR（30Accepted/4VR/5Proposed），36AR/52AV运行未执行；193FR/88Alpha冻结保持。总体12_TechnicalArchitecture/MagicAdventure_TechnicalArchitecture_V1.0.md；完整报告09_AIReports/P09/P09Final_Execution_20261218_161116.md。P10仅规划，未工程/代码/安装/运行，无Git提交推送；停止待审。
+
+## 原接续历史
+
+> 当前第三批 2026-12-18T15:10:44+08:00：P09-09～12资料完成待审；第一批正式验收/第二批静态审核及ADR013～024/ACR001确认已登记。突破按正式P09-11-DC-01：非每阶Boss/材料，击败Boss不等突破。193FR/88Alpha保持；34ADR、30AR、44AV（运行全未执行）。当前入口12_TechnicalArchitecture/README.md；报告09_AIReports/P09/P09Batch03_Execution_20261218_151044.md；未进入P09-13/14/P10，无Git提交/推送。
+
+## 历史接续（原时态保留）
+
+> 当前第二批 2026-12-18T14:19:35+08:00：P09-01～04静态审核通过；ADR001～012方向已确认（8Accepted/4ValidationRequired），P09-05～08架构资料完成待本批审核。22模块/21域、102活动依赖+1历史退役、24ADR/20AR/30AV；193FR/88Alpha/270TC/48NFR保留，所有实际验证未执行。
+
+当前入口：12_TechnicalArchitecture/README.md；本批业务报告：12_TechnicalArchitecture/P09Batch02CompletionReport.md；最新完整报告：09_AIReports/P09/P09Batch02_Execution_20261218_141935.md；待决：09_AIReports/PendingDecisions.md。旧时态见以下历史正文，不自动进入P09-09/P10。
+
+## 历史接续正文（原件保留）
+
+> 当前阶段更新 2026-12-18T11:30:21+08:00：P08静态选型验收已获用户正式批准；本轮P09-01～04架构资料交付待ChatGPT审核。旧阶段时态保留追溯，未创建工程/写Java/运行原型，未P09-05或P10。
+
+最新架构入口：12_TechnicalArchitecture/README.md。当前业务完成报告：12_TechnicalArchitecture/P09Batch01CompletionReport.md。已确认玩法和既有193/88范围不变；候选ADR待确认，复制/损坏/跨对象结算等核心假设须P10。
+
 > 当前V0.7：P08-01～18静态资料已获本轮用户确认；19/20本轮资料交付待ChatGPT最终审核。156项目/151发行/149依赖/83兼容；60确认根+22支持=82主声明集合；64MRK/31TR未关闭，71MV/31PV/270TC/48NFR均未执行。以下旧时态/旧数量为历史，当前以本节及FinalDependencyClosureReport为准。
 
 ## P08第八批当前接续

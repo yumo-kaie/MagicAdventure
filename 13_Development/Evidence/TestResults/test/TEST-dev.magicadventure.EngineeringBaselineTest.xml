@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="dev.magicadventure.EngineeringBaselineTest" tests="3" skipped="1" failures="0" errors="0" timestamp="2026-12-18T09:05:57.801Z" hostname="FD5PV" time="0.039">
+  <properties/>
+  <testcase name="failureSignalFixture()" classname="dev.magicadventure.EngineeringBaselineTest" time="0.021">
+    <skipped message="Assumption failed: only run by verifyFailureSignal" type="org.opentest4j.TestAbortedException">org.opentest4j.TestAbortedException: Assumption failed: only run by verifyFailureSignal
+	at org.junit.jupiter.api.Assumptions.throwAssumptionFailed(Assumptions.java:316)
+	at org.junit.jupiter.api.Assumptions.assumeTrue(Assumptions.java:115)
+	at dev.magicadventure.EngineeringBaselineTest.failureSignalFixture(EngineeringBaselineTest.java:40)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+</skipped>
+  </testcase>
+  <testcase name="expandedMetadataIsUsableAndHonest()" classname="dev.magicadventure.EngineeringBaselineTest" time="0.012"/>
+  <testcase name="bootstrapBytecodeTargetsJava21WithoutClientTypes()" classname="dev.magicadventure.EngineeringBaselineTest" time="0.003"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

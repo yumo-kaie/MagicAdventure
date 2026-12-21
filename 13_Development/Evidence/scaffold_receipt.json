@@ -1,0 +1,52 @@
+{
+  "time": "2026-12-18T16:33:59.185583+08:00",
+  "project": "D:\\MOD\\MagicAdventure\\13_Development\\MagicAdventureMod",
+  "mdk_commit": "6440947d1b46d8eab8a29258ab3be4d3bbf43caf",
+  "source": "https://raw.githubusercontent.com/NeoForgeMDKs/MDK-1.21.1-ModDevGradle/6440947d1b46d8eab8a29258ab3be4d3bbf43caf/",
+  "research_neoforge": "21.1.262",
+  "template_default_neoforge": "21.1.268",
+  "gradle": "9.2.1",
+  "moddevgradle": "2.0.150",
+  "distribution_sha256": "72f44c9f8ebcb1af43838f45ee5c4aa9c5444898b3468ab3f4af7b6076c5bc3f",
+  "wrapper_sha256": "423cb469ccc0ecc31f0e4e1c309976198ccb734cdcbb7029d4bda0f18f57e8d9",
+  "template_wrapper_sha256": "7d3a4ac4de1c32b59bc6a4eb8ecb8e612ccd0cf1ae1e99f66902da64df296172",
+  "wrapper_actual_source": "https://raw.githubusercontent.com/gradle/gradle/v9.2.1/gradle/wrapper/gradle-wrapper.jar",
+  "downloads": [
+    {
+      "path": "gradlew",
+      "sha256": "b187b4c52e749f5760afdd6fadc31b2a98ad35fb249bf0dff03b72650f320409",
+      "bytes": 8733,
+      "source": "https://raw.githubusercontent.com/NeoForgeMDKs/MDK-1.21.1-ModDevGradle/6440947d1b46d8eab8a29258ab3be4d3bbf43caf/gradlew"
+    },
+    {
+      "path": "gradlew.bat",
+      "sha256": "94102713eb8fb22d032397924c0f38ab2da783ba60d07054339f1190a0c4e2cd",
+      "bytes": 2843,
+      "source": "https://raw.githubusercontent.com/NeoForgeMDKs/MDK-1.21.1-ModDevGradle/6440947d1b46d8eab8a29258ab3be4d3bbf43caf/gradlew.bat"
+    },
+    {
+      "path": "gradle/wrapper/gradle-wrapper.jar",
+      "sha256": "423cb469ccc0ecc31f0e4e1c309976198ccb734cdcbb7029d4bda0f18f57e8d9",
+      "bytes": 45633,
+      "source": "https://raw.githubusercontent.com/gradle/gradle/v9.2.1/gradle/wrapper/gradle-wrapper.jar"
+    },
+    {
+      "path": "gradle/wrapper/gradle-wrapper.properties",
+      "sha256": "9efd7948359a68d9c80aa8d5df1717af1415c440b59d493040d3cfbd13885383",
+      "bytes": 252,
+      "source": "https://raw.githubusercontent.com/NeoForgeMDKs/MDK-1.21.1-ModDevGradle/6440947d1b46d8eab8a29258ab3be4d3bbf43caf/gradle/wrapper/gradle-wrapper.properties"
+    },
+    {
+      "path": "TEMPLATE_LICENSE.txt",
+      "sha256": "dac9ce41f6f46e455f31aea51c366f6ffd2a4be8486eb1b1cb4bd99afb584297",
+      "bytes": 1159,
+      "source": "https://raw.githubusercontent.com/NeoForgeMDKs/MDK-1.21.1-ModDevGradle/6440947d1b46d8eab8a29258ab3be4d3bbf43caf/TEMPLATE_LICENSE.txt"
+    },
+    {
+      "path": "src/main/java/com/example/examplemod/ExampleMod.java",
+      "sha256": "7f89a3df18e949a02a8043a70bb61334b2f8caccae7cb899edede407b0c5cf66",
+      "bytes": 6459,
+      "source": "https://raw.githubusercontent.com/NeoForgeMDKs/MDK-1.21.1-ModDevGradle/6440947d1b46d8eab8a29258ab3be4d3bbf43caf/src/main/java/com/example/examplemod/ExampleMod.java"
+    }
+  ]
+}

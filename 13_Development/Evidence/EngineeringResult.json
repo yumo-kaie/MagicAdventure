@@ -1,0 +1,274 @@
+{
+  "time": "2026-12-21T09:57:21.707993+08:00",
+  "executions": [
+    {
+      "name": "build_proxy",
+      "start": "2026-12-18T16:47:37.365572+08:00",
+      "end": "2026-12-18T16:47:45.975113+08:00",
+      "command": [
+        "D:\\MOD\\MagicAdventure\\13_Development\\MagicAdventureMod\\gradlew.bat",
+        "engineeringEnvironment",
+        "build",
+        "--stacktrace",
+        "-Dhttps",
+        ".proxyHost=127.0.0.1",
+        "-Dhttps",
+        ".proxyPort=10793",
+        "-Dhttp",
+        ".proxyHost=127.0.0.1",
+        "-Dhttp",
+        ".proxyPort=10793",
+        "--console=plain",
+        "--no-daemon"
+      ],
+      "exit": 1,
+      "log": "D:\\MOD\\MagicAdventure\\13_Development\\RuntimeLogs\\build_proxy.log",
+      "status": "Failed"
+    },
+    {
+      "name": "build_proxy_retry",
+      "start": "2026-12-18T16:47:50.972223+08:00",
+      "end": "2026-12-18T17:05:58.056315+08:00",
+      "command": [
+        "D:\\MOD\\MagicAdventure\\13_Development\\MagicAdventureMod\\gradlew.bat",
+        "engineeringEnvironment",
+        "build",
+        "--stacktrace",
+        "-Dhttps.proxyHost=127.0.0.1",
+        "-Dhttps.proxyPort=10793",
+        "-Dhttp.proxyHost=127.0.0.1",
+        "-Dhttp.proxyPort=10793",
+        "--console=plain",
+        "--no-daemon"
+      ],
+      "exit": 0,
+      "log": "D:\\MOD\\MagicAdventure\\13_Development\\RuntimeLogs\\build_proxy_retry.log",
+      "status": "Passed"
+    },
+    {
+      "name": "build_retry",
+      "start": "2026-12-18T16:44:58.822829+08:00",
+      "end": "2026-12-18T16:47:37.024584+08:00",
+      "command": [
+        "D:\\MOD\\MagicAdventure\\13_Development\\MagicAdventureMod\\gradlew.bat",
+        "engineeringEnvironment",
+        "tasks",
+        "build",
+        "--stacktrace",
+        "--console=plain",
+        "--no-daemon"
+      ],
+      "exit": 1,
+      "log": "D:\\MOD\\MagicAdventure\\13_Development\\RuntimeLogs\\build_retry.log",
+      "status": "Failed"
+    },
+    {
+      "name": "dev_client",
+      "start": "2026-12-21T09:33:18.373435+08:00",
+      "command": [
+        "D:\\MOD\\MagicAdventure\\13_Development\\MagicAdventureMod\\gradlew.bat",
+        "runClient",
+        "--console=plain",
+        "--no-daemon",
+        "-Dhttp.proxyHost=127.0.0.1",
+        "-Dhttp.proxyPort=10793",
+        "-Dhttps.proxyHost=127.0.0.1",
+        "-Dhttps.proxyPort=10793"
+      ],
+      "status": "ProcessGoneExitUnknown",
+      "log": "D:\\MOD\\MagicAdventure\\13_Development\\RuntimeLogs\\dev_client.log",
+      "pid": 32328,
+      "exit": null
+    },
+    {
+      "name": "failure_signal",
+      "start": "2026-12-21T09:32:40.744330+08:00",
+      "end": "2026-12-21T09:32:52.145778+08:00",
+      "command": [
+        "D:\\MOD\\MagicAdventure\\13_Development\\MagicAdventureMod\\gradlew.bat",
+        "verifyFailureSignal",
+        "--offline",
+        "--console=plain",
+        "--no-daemon"
+      ],
+      "exit": 1,
+      "log": "D:\\MOD\\MagicAdventure\\13_Development\\RuntimeLogs\\failure_signal.log",
+      "status": "Failed"
+    },
+    {
+      "name": "final_build",
+      "start": "2026-12-21T09:33:00.631102+08:00",
+      "end": "2026-12-21T09:33:09.896559+08:00",
+      "command": [
+        "D:\\MOD\\MagicAdventure\\13_Development\\MagicAdventureMod\\gradlew.bat",
+        "build",
+        "--offline",
+        "--console=plain",
+        "--no-daemon"
+      ],
+      "exit": 0,
+      "log": "D:\\MOD\\MagicAdventure\\13_Development\\RuntimeLogs\\final_build.log",
+      "status": "Passed"
+    },
+    {
+      "name": "initial_build",
+      "start": "2026-12-18T16:38:41.955270+08:00",
+      "end": "2026-12-18T16:40:42.229857+08:00",
+      "command": [
+        "D:\\MOD\\MagicAdventure\\13_Development\\MagicAdventureMod\\gradlew.bat",
+        "engineeringEnvironment",
+        "tasks",
+        "build",
+        "--stacktrace",
+        "--console=plain",
+        "--no-daemon"
+      ],
+      "exit": 1,
+      "log": "D:\\MOD\\MagicAdventure\\13_Development\\RuntimeLogs\\initial_build.log",
+      "status": "Failed"
+    },
+    {
+      "name": "wrapper_version",
+      "start": "2026-12-18T16:34:59.210523+08:00",
+      "end": "2026-12-18T16:44:11.078169+08:00",
+      "command": [
+        "D:\\MOD\\MagicAdventure\\13_Development\\MagicAdventureMod\\gradlew.bat",
+        "--version",
+        "--console=plain",
+        "--no-daemon"
+      ],
+      "exit": 0,
+      "log": "D:\\MOD\\MagicAdventure\\13_Development\\RuntimeLogs\\wrapper_version.log",
+      "status": "Passed"
+    },
+    {
+      "name": "client_resume",
+      "start": "2026-12-21T09:43:39.021708+08:00",
+      "end": "2026-12-21T09:47:48.609503+08:00",
+      "command": [
+        "D:\\MOD\\MagicAdventure\\13_Development\\MagicAdventureMod\\gradlew.bat",
+        "runClient",
+        "-Dhttps.proxyHost=127.0.0.1",
+        "-Dhttps.proxyPort=10793",
+        "--console=plain",
+        "--no-daemon"
+      ],
+      "exit": 0,
+      "log": "D:\\MOD\\MagicAdventure\\13_Development\\RuntimeLogs\\client_resume.log",
+      "status": "Passed"
+    },
+    {
+      "name": "dedicated_server",
+      "start": "2026-12-21T09:54:53.490084+08:00",
+      "command": [
+        "D:\\MOD\\MagicAdventure\\13_Development\\MagicAdventureMod\\gradlew.bat",
+        "runServer",
+        "--console=plain",
+        "--no-daemon"
+      ],
+      "status": "Exited",
+      "log": "D:\\MOD\\MagicAdventure\\13_Development\\RuntimeLogs\\dedicated_server.log",
+      "pid": 4372,
+      "consoleCommandsSent": [
+        "magicadventure_probe",
+        "save-all",
+        "stop"
+      ],
+      "end": "2026-12-21T09:56:03.546545+08:00",
+      "exit": 1
+    },
+    {
+      "name": "server_retry",
+      "start": "2026-12-21T09:56:12.557808+08:00",
+      "command": [
+        "D:\\MOD\\MagicAdventure\\13_Development\\MagicAdventureMod\\gradlew.bat",
+        "runServer",
+        "--console=plain",
+        "--no-daemon",
+        "--offline",
+        "-I",
+        "../Evidence\\stdin.gradle"
+      ],
+      "status": "Exited",
+      "log": "D:\\MOD\\MagicAdventure\\13_Development\\RuntimeLogs\\server_retry.log",
+      "pid": 11964,
+      "consoleCommandsSent": [
+        "magicadventure_probe",
+        "save-all",
+        "stop"
+      ],
+      "end": "2026-12-21T09:56:41.615064+08:00",
+      "exit": 0
+    }
+  ],
+  "jars": [
+    {
+      "path": "13_Development/MagicAdventureMod/build/libs/magicadventure-0.1.0-dev.jar",
+      "bytes": 3750,
+      "sha256": "9fe056a907d7ad621b8536c925159fe5ff1703488a3abae3684aa5057945595f",
+      "bytecodeMajor": 65,
+      "metadata": "modLoader=\"javafml\"\nloaderVersion=\"[4,)\"\nlicense=\"LicenseRef-MagicAdventure-Pending\"\n\n[[mods]]\nmodId=\"magicadventure\"\nversion=\"0.1.0-dev\"\ndisplayName=\"MagicAdventure\"\ndescription='''\nMagicAdventure engineering bootstrap. No RPG gameplay is implemented in P10-B1.\n'''\n\n[[dependencies.magicadventure]]\nmodId=\"neoforge\"\ntype=\"required\"\nversionRange=\"[21.1.262,21.2)\"\nordering=\"NONE\"\nside=\"BOTH\"\n\n[[dependencies.magicadventure]]\nmodId=\"minecraft\"\ntype=\"required\"\nversionRange=\"[1.21.1]\"\nordering=\"NONE\"\nside=\"BOTH\"\n"
+    }
+  ],
+  "testReports": [
+    {
+      "path": "build/test-results/test/TEST-dev.magicadventure.EngineeringBaselineTest.xml",
+      "tests": "3",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "1"
+    },
+    {
+      "path": "build/test-results/verifyFailureSignal/TEST-dev.magicadventure.EngineeringBaselineTest.xml",
+      "tests": "1",
+      "failures": "1",
+      "errors": "0",
+      "skipped": "0"
+    }
+  ],
+  "ClientRunVerification": {
+    "summary": "原 PID 32328 已结束，旧记录 Running 已失效，退出码未知。确认无活动客户端后重启 runClient。用户截图与 09:47:05 探针日志一致。09:47:18 保存所有维度，09:47:47 关闭，09:47:48 Gradle 退出码 0。使用 Prism 缓存补齐资源，按索引 17 核对 3890/3890 个 SHA1。\n\n运行日志摘录如下。\n\n入口有日志记录。\n\n公共初始化有日志记录。\n\n集成服有日志记录。\n\n探针有日志记录。\n\n世界保存有日志记录。\n\n客户端关闭请求有日志记录。",
+    "log": [
+      "Downloaded 3855 files with a total size of 44 MiB",
+      "[09:46:13] [modloading-worker-0/INFO] [de.ma.MagicAdventure/]: [MagicAdventure][PV-001] ENTRY_REGISTERED id=magicadventure version=0.1.0-dev",
+      "[09:46:13] [modloading-worker-0/INFO] [ne.ne.ne.co.NeoForgeMod/NEOFORGE-MOD]: NeoForge mod loading, version 21.1.262, for MC 1.21.1",
+      "[09:46:14] [Render thread/INFO] [de.ma.MagicAdventure/]: [MagicAdventure][PV-001] COMMON_SETUP_COMPLETED version=0.1.0-dev",
+      "[09:46:53] [Server thread/INFO] [de.ma.MagicAdventure/]: [MagicAdventure][PV-001] SERVER_STARTED dedicated=false version=0.1.0-dev",
+      "[09:47:05] [Server thread/INFO] [de.ma.MagicAdventure/]: [MagicAdventure][PV-001] PROBE_EXECUTED version=0.1.0-dev logicalServer=true",
+      "[09:47:15] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds",
+      "[09:47:18] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved",
+      "[09:47:47] [Render thread/INFO] [minecraft/Minecraft]: Stopping!",
+      "BUILD SUCCESSFUL in 4m 9s"
+    ],
+    "source": "13_Development\\RuntimeLogs\\client_resume.log"
+  },
+  "PrismInstanceVerification": {
+    "summary": "09:43:32 通过 Prism 12.0.0 --launch MagicAdventure-Dev-1.21.1 启动。启动器下载资源出现 QNetworkReply::TimeoutError。补齐 23 个缺失对象后重新校验 3890/3890 个资源通过。用户截图与实例日志相符。探针、全维度保存、Stopping! 和游戏进程结束均已核实。日志无 ERROR/FATAL。未取得游戏数值退出码。保留日志原始时间。运行版本 MC 1.21.1 和 NeoForge 21.1.262。重新复制的唯一测试 JAR 与源文件 SHA256 相同，均为 9fe056a907d7ad621b8536c925159fe5ff1703488a3abae3684aa5057945595f。\n\n运行日志摘录如下。\n\n入口有日志记录。\n\n公共初始化有日志记录。\n\n集成服有日志记录。\n\n探针有日志记录。\n\n世界保存有日志记录。\n\n客户端关闭请求有日志记录。",
+    "log": [
+      "[21Dec2026 01:51:52.906] [modloading-worker-0/INFO] [dev.magicadventure.MagicAdventure/]: [MagicAdventure][PV-001] ENTRY_REGISTERED id=magicadventure version=0.1.0-dev",
+      "[21Dec2026 01:51:52.910] [modloading-worker-0/INFO] [net.neoforged.neoforge.common.NeoForgeMod/NEOFORGE-MOD]: NeoForge mod loading, version 21.1.262, for MC 1.21.1",
+      "[21Dec2026 01:51:54.063] [Render thread/INFO] [dev.magicadventure.MagicAdventure/]: [MagicAdventure][PV-001] COMMON_SETUP_COMPLETED version=0.1.0-dev",
+      "[21Dec2026 01:52:19.475] [Server thread/INFO] [dev.magicadventure.MagicAdventure/]: [MagicAdventure][PV-001] SERVER_STARTED dedicated=false version=0.1.0-dev",
+      "[21Dec2026 01:52:27.250] [Server thread/INFO] [dev.magicadventure.MagicAdventure/]: [MagicAdventure][PV-001] PROBE_EXECUTED version=0.1.0-dev logicalServer=true",
+      "[21Dec2026 01:52:42.777] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving worlds",
+      "[21Dec2026 01:52:45.995] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage: All dimensions are saved",
+      "[21Dec2026 01:52:47.062] [Render thread/INFO] [net.minecraft.client.Minecraft/]: Stopping!"
+    ],
+    "source": "13_Development\\PrismInstances\\MagicAdventure-Dev-1.21.1\\minecraft\\logs\\latest.log"
+  },
+  "DedicatedServerVerification": {
+    "summary": "用户明确接受 EULA 后，仅将 runs/server/eula.txt 设为 true。实测监听 127.0.0.1:25585，正版验证开启，Query 和 RCON 关闭。首次控制台输入未生效，向隔离服单独发送 Ctrl+C 后保存了全部维度，Gradle 返回 1。第二次使用临时输入转发脚本，服务端确认 dedicated=true，探针成功，save-all 和 stop 均有回执，全部维度保存，退出码 0。未改项目构建配置。\n\n复现时在 MagicAdventureMod 下运行 gradlew.bat runServer --offline -I ../Evidence/stdin.gradle，待启动完成后依次输入 magicadventure_probe、save-all、stop。",
+    "log": [
+      "dedicated_server 2026-12-21T09:54:53.490084+08:00 → 2026-12-21T09:56:03.546545+08:00 exit=1\n[09:55:16] [modloading-worker-0/INFO] [de.ma.MagicAdventure/]: [MagicAdventure][PV-001] ENTRY_REGISTERED id=magicadventure version=0.1.0-dev\n[09:55:16] [modloading-worker-0/INFO] [ne.ne.ne.co.NeoForgeMod/NEOFORGE-MOD]: NeoForge mod loading, version 21.1.262, for MC 1.21.1\n[09:55:17] [modloading-sync-worker/INFO] [de.ma.MagicAdventure/]: [MagicAdventure][PV-001] COMMON_SETUP_COMPLETED version=0.1.0-dev\n[09:55:18] [Server thread/INFO] [minecraft/DedicatedServer]: Starting Minecraft server on 127.0.0.1:25585\n[09:55:19] [Server thread/INFO] [minecraft/DedicatedServer]: Preparing level \"p10-b1-isolated\"\n[09:55:23] [Server thread/INFO] [minecraft/DedicatedServer]: Done (4.761s)! For help, type \"help\"\n[09:55:23] [Server thread/INFO] [de.ma.MagicAdventure/]: [MagicAdventure][PV-001] SERVER_STARTED dedicated=true version=0.1.0-dev\n[09:56:01] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server\n[09:56:02] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved\nBUILD FAILED in 1m 9s",
+      "server_retry 2026-12-21T09:56:12.557808+08:00 → 2026-12-21T09:56:41.615064+08:00 exit=0\n[09:56:33] [modloading-worker-0/INFO] [de.ma.MagicAdventure/]: [MagicAdventure][PV-001] ENTRY_REGISTERED id=magicadventure version=0.1.0-dev\n[09:56:33] [modloading-worker-0/INFO] [ne.ne.ne.co.NeoForgeMod/NEOFORGE-MOD]: NeoForge mod loading, version 21.1.262, for MC 1.21.1\n[09:56:33] [modloading-sync-worker/INFO] [de.ma.MagicAdventure/]: [MagicAdventure][PV-001] COMMON_SETUP_COMPLETED version=0.1.0-dev\n[09:56:35] [Server thread/INFO] [minecraft/DedicatedServer]: Starting Minecraft server on 127.0.0.1:25585\n[09:56:35] [Server thread/INFO] [minecraft/DedicatedServer]: Preparing level \"p10-b1-isolated\"\n[09:56:36] [Server thread/INFO] [minecraft/DedicatedServer]: Done (1.162s)! For help, type \"help\"\n[09:56:36] [Server thread/INFO] [de.ma.MagicAdventure/]: [MagicAdventure][PV-001] SERVER_STARTED dedicated=true version=0.1.0-dev\n[09:56:39] [Server thread/INFO] [minecraft/MinecraftServer]: MagicAdventure 0.1.0-dev | PV-001 engineering fixture | logicalServer=true\n[09:56:39] [Server thread/INFO] [de.ma.MagicAdventure/]: [MagicAdventure][PV-001] PROBE_EXECUTED version=0.1.0-dev logicalServer=true\n[09:56:39] [Server thread/INFO] [minecraft/MinecraftServer]: Saved the game\n[09:56:39] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping the server\n[09:56:39] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server\n[09:56:39] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved\nBUILD SUCCESSFUL in 27s"
+    ],
+    "properties": [
+      "enable-query=false",
+      "enable-rcon=false",
+      "online-mode=true",
+      "server-ip=127.0.0.1",
+      "server-port=25585"
+    ]
+  },
+  "PV001": "Executed / NotAccepted"
+}

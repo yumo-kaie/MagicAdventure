@@ -1,0 +1,55 @@
+{
+  "time": "2026-12-21T09:33:28.922272+08:00",
+  "FR": 193,
+  "FR_IDsUnique": true,
+  "FRDescriptionsRevised": 9,
+  "UntouchedFR": 184,
+  "Alpha": 88,
+  "TC": 270,
+  "TCNotExecuted": 270,
+  "NFR": 48,
+  "Domains": {
+    "CORE": 7,
+    "PLAYER": 5,
+    "ATTR": 8,
+    "LEVEL": 7,
+    "RITUAL": 12,
+    "ELEMENT": 12,
+    "CLASS": 8,
+    "SKILL": 6,
+    "MAGIC": 7,
+    "SPELL": 18,
+    "RESEARCH": 15,
+    "CURSE": 13,
+    "CONTRACT": 15,
+    "COMBAT": 10,
+    "EQUIP": 9,
+    "WORLD": 20,
+    "BOSS": 10,
+    "MULTI": 11
+  },
+  "DesignStates": {
+    "Confirmed": 159,
+    "Pending": 12,
+    "Proposed": 16,
+    "Deferred": 6
+  },
+  "Priorities": {
+    "P0（建议）": 37,
+    "P1（建议）": 98,
+    "P2（建议）": 18,
+    "P3（建议）": 34,
+    "P4（建议）": 6
+  },
+  "ADR": {
+    "Accepted": 35,
+    "ValidationRequired": 4
+  },
+  "PV": 31,
+  "OtherPVNotExecuted": 30,
+  "FRDerivedDocuments": "all fields matched",
+  "DataFunctionDependencyGraph": "valid refs/no self/no cycle",
+  "GitHeadAndIndex": "unchanged",
+  "HistoricalBaselines": "unchanged",
+  "CSVTextCellRoundtrip": "PASS"
+}

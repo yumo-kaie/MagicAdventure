@@ -1,0 +1,19 @@
+{
+  "generated": "2026-12-21T09:33:50+08:00",
+  "zip": "D:\\MOD\\MagicAdventure\\09_AIReports\\P10_CurrentReview.zip",
+  "files": 277,
+  "bytes": 1174975,
+  "sha256": "a6c4ab88a486a9566f815bbaf98e14da05a359d138a425c0fad19a221ee7aead",
+  "CRC": "PASS",
+  "FileSet": "PASS",
+  "EntrySHA256": "PASS",
+  "MissingRequired": [],
+  "Git": {
+    "initialModifiedTracked": 8,
+    "initialUntracked": 287,
+    "currentModifiedTracked": 50,
+    "currentUntracked": 409
+  },
+  "WrapperNotIgnored": true,
+  "LatestReportExactCopy": true
+}

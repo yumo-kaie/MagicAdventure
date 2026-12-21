@@ -1,0 +1,169 @@
+{
+  "time": "2026-12-21T09:33:50.418784+08:00",
+  "executions": [
+    {
+      "name": "build_proxy",
+      "start": "2026-12-18T16:47:37.365572+08:00",
+      "end": "2026-12-18T16:47:45.975113+08:00",
+      "command": [
+        "D:\\MOD\\MagicAdventure\\13_Development\\MagicAdventureMod\\gradlew.bat",
+        "engineeringEnvironment",
+        "build",
+        "--stacktrace",
+        "-Dhttps",
+        ".proxyHost=127.0.0.1",
+        "-Dhttps",
+        ".proxyPort=10793",
+        "-Dhttp",
+        ".proxyHost=127.0.0.1",
+        "-Dhttp",
+        ".proxyPort=10793",
+        "--console=plain",
+        "--no-daemon"
+      ],
+      "exit": 1,
+      "log": "D:\\MOD\\MagicAdventure\\13_Development\\RuntimeLogs\\build_proxy.log",
+      "status": "Failed"
+    },
+    {
+      "name": "build_proxy_retry",
+      "start": "2026-12-18T16:47:50.972223+08:00",
+      "end": "2026-12-18T17:05:58.056315+08:00",
+      "command": [
+        "D:\\MOD\\MagicAdventure\\13_Development\\MagicAdventureMod\\gradlew.bat",
+        "engineeringEnvironment",
+        "build",
+        "--stacktrace",
+        "-Dhttps.proxyHost=127.0.0.1",
+        "-Dhttps.proxyPort=10793",
+        "-Dhttp.proxyHost=127.0.0.1",
+        "-Dhttp.proxyPort=10793",
+        "--console=plain",
+        "--no-daemon"
+      ],
+      "exit": 0,
+      "log": "D:\\MOD\\MagicAdventure\\13_Development\\RuntimeLogs\\build_proxy_retry.log",
+      "status": "Passed"
+    },
+    {
+      "name": "build_retry",
+      "start": "2026-12-18T16:44:58.822829+08:00",
+      "end": "2026-12-18T16:47:37.024584+08:00",
+      "command": [
+        "D:\\MOD\\MagicAdventure\\13_Development\\MagicAdventureMod\\gradlew.bat",
+        "engineeringEnvironment",
+        "tasks",
+        "build",
+        "--stacktrace",
+        "--console=plain",
+        "--no-daemon"
+      ],
+      "exit": 1,
+      "log": "D:\\MOD\\MagicAdventure\\13_Development\\RuntimeLogs\\build_retry.log",
+      "status": "Failed"
+    },
+    {
+      "name": "dev_client",
+      "start": "2026-12-21T09:33:18.373435+08:00",
+      "command": [
+        "D:\\MOD\\MagicAdventure\\13_Development\\MagicAdventureMod\\gradlew.bat",
+        "runClient",
+        "--console=plain",
+        "--no-daemon",
+        "-Dhttp.proxyHost=127.0.0.1",
+        "-Dhttp.proxyPort=10793",
+        "-Dhttps.proxyHost=127.0.0.1",
+        "-Dhttps.proxyPort=10793"
+      ],
+      "status": "Running",
+      "log": "D:\\MOD\\MagicAdventure\\13_Development\\RuntimeLogs\\dev_client.log",
+      "pid": 32328
+    },
+    {
+      "name": "failure_signal",
+      "start": "2026-12-21T09:32:40.744330+08:00",
+      "end": "2026-12-21T09:32:52.145778+08:00",
+      "command": [
+        "D:\\MOD\\MagicAdventure\\13_Development\\MagicAdventureMod\\gradlew.bat",
+        "verifyFailureSignal",
+        "--offline",
+        "--console=plain",
+        "--no-daemon"
+      ],
+      "exit": 1,
+      "log": "D:\\MOD\\MagicAdventure\\13_Development\\RuntimeLogs\\failure_signal.log",
+      "status": "Failed"
+    },
+    {
+      "name": "final_build",
+      "start": "2026-12-21T09:33:00.631102+08:00",
+      "end": "2026-12-21T09:33:09.896559+08:00",
+      "command": [
+        "D:\\MOD\\MagicAdventure\\13_Development\\MagicAdventureMod\\gradlew.bat",
+        "build",
+        "--offline",
+        "--console=plain",
+        "--no-daemon"
+      ],
+      "exit": 0,
+      "log": "D:\\MOD\\MagicAdventure\\13_Development\\RuntimeLogs\\final_build.log",
+      "status": "Passed"
+    },
+    {
+      "name": "initial_build",
+      "start": "2026-12-18T16:38:41.955270+08:00",
+      "end": "2026-12-18T16:40:42.229857+08:00",
+      "command": [
+        "D:\\MOD\\MagicAdventure\\13_Development\\MagicAdventureMod\\gradlew.bat",
+        "engineeringEnvironment",
+        "tasks",
+        "build",
+        "--stacktrace",
+        "--console=plain",
+        "--no-daemon"
+      ],
+      "exit": 1,
+      "log": "D:\\MOD\\MagicAdventure\\13_Development\\RuntimeLogs\\initial_build.log",
+      "status": "Failed"
+    },
+    {
+      "name": "wrapper_version",
+      "start": "2026-12-18T16:34:59.210523+08:00",
+      "end": "2026-12-18T16:44:11.078169+08:00",
+      "command": [
+        "D:\\MOD\\MagicAdventure\\13_Development\\MagicAdventureMod\\gradlew.bat",
+        "--version",
+        "--console=plain",
+        "--no-daemon"
+      ],
+      "exit": 0,
+      "log": "D:\\MOD\\MagicAdventure\\13_Development\\RuntimeLogs\\wrapper_version.log",
+      "status": "Passed"
+    }
+  ],
+  "jars": [
+    {
+      "path": "13_Development/MagicAdventureMod/build/libs/magicadventure-0.1.0-dev.jar",
+      "bytes": 3750,
+      "sha256": "9fe056a907d7ad621b8536c925159fe5ff1703488a3abae3684aa5057945595f",
+      "bytecodeMajor": 65,
+      "metadata": "modLoader=\"javafml\"\nloaderVersion=\"[4,)\"\nlicense=\"LicenseRef-MagicAdventure-Pending\"\n\n[[mods]]\nmodId=\"magicadventure\"\nversion=\"0.1.0-dev\"\ndisplayName=\"MagicAdventure\"\ndescription='''\nMagicAdventure engineering bootstrap. No RPG gameplay is implemented in P10-B1.\n'''\n\n[[dependencies.magicadventure]]\nmodId=\"neoforge\"\ntype=\"required\"\nversionRange=\"[21.1.262,21.2)\"\nordering=\"NONE\"\nside=\"BOTH\"\n\n[[dependencies.magicadventure]]\nmodId=\"minecraft\"\ntype=\"required\"\nversionRange=\"[1.21.1]\"\nordering=\"NONE\"\nside=\"BOTH\"\n"
+    }
+  ],
+  "testReports": [
+    {
+      "path": "build/test-results/test/TEST-dev.magicadventure.EngineeringBaselineTest.xml",
+      "tests": "3",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "1"
+    },
+    {
+      "path": "build/test-results/verifyFailureSignal/TEST-dev.magicadventure.EngineeringBaselineTest.xml",
+      "tests": "1",
+      "failures": "1",
+      "errors": "0",
+      "skipped": "0"
+    }
+  ]
+}

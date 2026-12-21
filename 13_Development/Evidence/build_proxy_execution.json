@@ -1,0 +1,24 @@
+{
+  "name": "build_proxy",
+  "start": "2026-12-18T16:47:37.365572+08:00",
+  "end": "2026-12-18T16:47:45.975113+08:00",
+  "command": [
+    "D:\\MOD\\MagicAdventure\\13_Development\\MagicAdventureMod\\gradlew.bat",
+    "engineeringEnvironment",
+    "build",
+    "--stacktrace",
+    "-Dhttps",
+    ".proxyHost=127.0.0.1",
+    "-Dhttps",
+    ".proxyPort=10793",
+    "-Dhttp",
+    ".proxyHost=127.0.0.1",
+    "-Dhttp",
+    ".proxyPort=10793",
+    "--console=plain",
+    "--no-daemon"
+  ],
+  "exit": 1,
+  "log": "D:\\MOD\\MagicAdventure\\13_Development\\RuntimeLogs\\build_proxy.log",
+  "status": "Failed"
+}

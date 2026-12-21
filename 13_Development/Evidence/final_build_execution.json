@@ -1,0 +1,15 @@
+{
+  "name": "final_build",
+  "start": "2026-12-21T09:33:00.631102+08:00",
+  "end": "2026-12-21T09:33:09.896559+08:00",
+  "command": [
+    "D:\\MOD\\MagicAdventure\\13_Development\\MagicAdventureMod\\gradlew.bat",
+    "build",
+    "--offline",
+    "--console=plain",
+    "--no-daemon"
+  ],
+  "exit": 0,
+  "log": "D:\\MOD\\MagicAdventure\\13_Development\\RuntimeLogs\\final_build.log",
+  "status": "Passed"
+}
